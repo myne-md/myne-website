@@ -1,0 +1,8 @@
+# Every path is owned by the maintainer until a second maintainer is added.
+* @kaya-env
+
+/.github/ @kaya-env
+/LICENSE @kaya-env
+/LICENSE-CONTENT @kaya-env
+/LICENSE-ASSETS @kaya-env
+/scripts/ @kaya-env

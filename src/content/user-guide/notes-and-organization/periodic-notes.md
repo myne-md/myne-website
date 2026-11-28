@@ -16,7 +16,7 @@ A periodic note is one note per stretch of time: a day, a week or a month. A jou
 
 Open the command palette and run **Open today's note**, **Open this week's note** or **Open this month's note**. The first time you run one in a given period, Myne creates that period's note; every time after, it reopens the same one. It is idempotent: you cannot end up with two notes for the same week by running it twice, and running the weekly command on Monday and again on Friday lands you in the same note.
 
-Earlier periods are reached by browsing the folder they are filed in. There is no calendar, no date picker and no previous/next arrow, by design. Each command always means **the current one**.
+Earlier periods are reached by browsing the folder they are filed in. The three commands take no date: there is no date picker and no previous/next arrow, by design, and each command always means **the current one**. The calendar is a separate surface over the notes that carry a date, and the periodic commands do not read it.
 
 ## Settings
 

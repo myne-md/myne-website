@@ -97,6 +97,7 @@ These are the default shortcuts for the rebindable commands, plus the one fixed 
 | Navigate back | ⌘[ | Ctrl [ |
 | Navigate forward | ⌘] | Ctrl ] |
 | Show graph view | ⌘⇧G | Ctrl Shift G |
+| Open the calendar | ⌘⇧K | Ctrl Shift K |
 | Show tasks | ⌘⇧T | Ctrl Shift T |
 | Toggle reading view | ⌘⇧E | Ctrl Shift E |
 | Toggle focus mode | ⌘⇧F | Ctrl Shift F |

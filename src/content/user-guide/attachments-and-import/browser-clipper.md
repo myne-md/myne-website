@@ -21,7 +21,7 @@ The Myne Clipper is a browser extension that saves a web page into your vault as
 The desktop side does not register the native-messaging host — the local bridge the extension uses to reach the app — until you ask it to. The setting ships off, so turn it on before you install or pair the extension; an extension installed while the host is unregistered has nothing to talk to, and pairing will not start.
 
 1. Open Settings from the gear in the bottom bar or with `⌘,`.
-2. Open **Settings → Browser extensions** and switch **Browser clipper** on. Turning it on registers the native-messaging host; turning it off removes it again.
+2. Open **Settings → Connections** and switch **Browser clipper** on. Turning it on registers the native-messaging host; turning it off removes it again.
 
 Then build the Myne Clipper from source and load it unpacked; there is no store listing and no published binary. The [repository](https://github.com/myne-md/myne-clipper) has the exact steps for Chrome, Edge and Firefox. The extension and the desktop app find each other through the registered host.
 

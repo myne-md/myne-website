@@ -28,7 +28,7 @@ Arranging is stored in the vault and syncs, so a layout you set on one device is
 | **Recent notes** | The notes you have opened on this device, most recent first |
 | **Quick capture** | Starts a note without leaving the surface |
 | **Today's tasks** | The tasks due today, from your task notes |
-| **Coming up** | What the calendar holds for the next week |
+| **Coming up** | What the calendar holds for the next week, from [the calendar](/user-guide/calendar/overview/) |
 | **Favourites** | The notes you starred |
 | **Reference sets** | The folders that hold files, so a file library is one press away |
 | **Saved views** | The views you saved in the library |

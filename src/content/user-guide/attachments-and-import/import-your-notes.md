@@ -16,7 +16,7 @@ If you are coming from Obsidian, Myne can import an existing vault (your notes, 
 
 ## Starting an import
 
-Myne offers the importer the first time you unlock a fresh vault. You can also start it any time from the command palette with **Import notes…**, or from Settings → Storage → Import. The importer opens on a source picker; after you choose Obsidian, the flow has three phases: set up, run, and review.
+Myne offers the importer the first time you unlock a fresh vault. You can also start it any time from the command palette with **Import notes…**, or from Settings → Storage, in the **Import and export** section. The importer opens on a source picker; after you choose Obsidian, the flow has three phases: set up, run, and review.
 
 ### 1. Set up
 

@@ -12,7 +12,7 @@ On a computer the calendar has four views over the same events: month, week, day
 
 **Month** lays the month out as a grid of days, Monday first. Each day holds up to three event chips; when a day has more, the last line reads **+N more** and opening that day shows the rest.
 
-The phone's month view is a dot grid instead: a dot marks a day with events, and picking a day lists its events below the grid rather than drawing chips inside the cell. On a computer, a day with nothing on it offers **Add an event on <date>** when you point at it, which opens the form on that date; the phone opens the composer when you tap an empty day or hour. On a computer, the day's own header is marked when it is today.
+The phone's month view is a dot grid instead: a dot marks a day with events, and picking a day lists its events below the grid rather than drawing chips inside the cell. On a computer, a day with nothing on it offers **Add an event on <date>** when you point at it, which opens the form on that date; on a phone, tapping a day in the month grid selects it for the list below, and tapping an empty hour in the week or day view opens the composer. On a computer, the day's own header is marked when it is today.
 
 ## Week and day
 

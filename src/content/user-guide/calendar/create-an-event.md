@@ -1,7 +1,7 @@
 ---
 title: "Create an event"
 category: "calendar"
-updated: 2026-11-28
+updated: 2026-11-29
 summary: "The event form on a computer and the sheet on a phone: title, start and end, all day or at a time, the calendar name that gives an event its colour, and the reminder lead and the horizon it has to fit inside."
 tags: ["calendar", "notes"]
 ---
@@ -29,13 +29,17 @@ The phone's sheet asks the same questions in fewer words: **What is it?**, **Sta
 
 ## Reminders
 
-A reminder fires before the start, by a lead you pick from the form's list, from a minute to a week. Three things bound what can actually arrive, and all three are settings rather than promises:
+A reminder fires before the start, by a lead you pick from the form's list, from a minute to a week. What can arrive depends on the client, and each client states its own tier rather than promising the other's:
 
-1. **The switch.** **Settings → Editor → Writing → Task reminders** decides whether this device sends them at all; it is on unless you turn it off. That panel also holds **Show task text**, which decides whether the notification carries the event's title or only that something is due, and **Exact timing**, which asks the operating system for a precise delivery rather than an approximate one. Those three are device settings, so a computer can send notifications while your phone stays quiet.
-2. **The horizon.** **Schedule ahead** decides how many days of reminders are registered at once: one, three, five or seven, a week by default. Myne can only register reminders while the vault is open and unlocked, so the row states where the current horizon reaches: **Reminders are registered through <date>. Open Myne before then to keep them coming.** A lead longer than the horizon is refused by the form with **A reminder reaches at most N days ahead. Pick a shorter lead** rather than stored and silently dropped.
+1. **The switch.** **Settings → Editor → Writing → Task reminders** decides whether this device reminds you at all; it is on unless you turn it off. It is a device setting, so each computer and each phone has its own answer.
+2. **The horizon.** **Schedule ahead** decides how far ahead reminders are armed: one, three, five or seven days, a week by default. Myne can only arm a reminder while the vault is open and unlocked, so a lead longer than the horizon is refused by the form with **A reminder reaches at most N days ahead. Pick a shorter lead** rather than stored and silently dropped.
 3. **The anchor for all-day events.** An all-day event has no time for a lead to count back from, so it fires at the time set in **Settings → Editor → Calendar → All-day reminder time**, 09:00 unless you change it. A timed event counts back from its own start instead.
 
-Pending reminders are the one part of this that leaves the vault's encrypted files: to be delivered while Myne is closed, a reminder's time and text have to be registered with your operating system, where they are the operating system's data and appear on a lock screen. That is why the horizon is short and why its length is yours to set. The panel states the same thing in its own words beside the switch.
+On a computer, reminders are in-app only in this build: the notice appears while Myne is open and unlocked, and nothing is registered with the operating system. Closing Myne means the reminder does not arrive; it is not delivered late. The panel says so beside the switch, and there is no "registered through" date because there is no registration to date.
+
+On a phone, the reminder is a local notification registered with the operating system, so it can arrive while Myne is closed. Registration happens only inside an unlocked session, which is why the phone states where the current horizon reaches: **Reminders are registered through <date>. Open Myne before then to keep them coming.** The phone's **Exact timing** row reports whether the platform delivers at the exact minute or only approximately, and offers to ask for the stricter permission when it does not.
+
+Only the phone's registrations leave the vault's encrypted files: the operating system holds the reminder's time and an opaque identifier, and draws a fixed **Myne — reminder** body with no note or event text. That is why the horizon is short and why its length is yours to set. A computer registers nothing, so nothing leaves it.
 
 ## Editing and removing
 

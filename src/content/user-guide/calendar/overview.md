@@ -1,7 +1,7 @@
 ---
 title: "Calendar"
 category: "calendar"
-updated: 2026-11-28
+updated: 2026-11-29
 summary: "The calendar over your notes: what an event actually is inside the vault, where the calendar opens, what happens to a note whose date does not read, and the one surface that leaves events out."
 tags: ["calendar", "notes", "basics"]
 ---
@@ -35,7 +35,7 @@ That is deliberate. The note claims to be an event, so a reader that silently dr
 - **The notes tree leaves events out.** Your sidebar list and the phone's notes list do not show them, because the calendar is where an event lives and is edited, and listing it twice gives one note two entries. Search, backlinks, the graph, exports and backups all still include it.
 - **The calendar is not a second store.** Removing an event means deleting its note, with the same consequences as deleting any note; see [Trash](/user-guide/notes-and-organization/trash/).
 - **No time zones.** An event is at its wall-clock time on every device. A schedule that means "wherever I am" needs a different tool, and Myne does not pretend an offset it never stored.
-- **Reminders have a horizon.** They are delivered by your operating system and only registered a few days ahead; [Create an event](/user-guide/calendar/create-an-event/#reminders) states the limit and why it exists.
+- **Reminders follow the client's tier.** On a computer they appear only while Myne is open and unlocked; on a phone they are registered as local notifications up to a short horizon. [Create an event](/user-guide/calendar/create-an-event/#reminders) states both tiers and why the phone's horizon exists.
 
 ## Shortcuts
 

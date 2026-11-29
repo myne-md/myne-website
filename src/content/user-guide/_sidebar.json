@@ -44,6 +44,19 @@
     ]
   },
   {
+    "slug": "calendar",
+    "label": "Calendar",
+    "description": "Draw the notes that carry a date on a timeline: month, week, day and agenda views, events with times and repeating rules, reminders that fit inside a registered horizon, and .ics files in and out.",
+    "intro": "overview",
+    "articles": [
+      "overview",
+      "views",
+      "create-an-event",
+      "repeating-events",
+      "import-and-export"
+    ]
+  },
+  {
     "slug": "editor-and-writing",
     "label": "Editor & writing",
     "description": "Write in the editor with view modes, focus mode, folding, multiple cursors, find and replace, slash commands, the selection toolbar, comments, spell check, display settings, note covers, saved views, and note export.",

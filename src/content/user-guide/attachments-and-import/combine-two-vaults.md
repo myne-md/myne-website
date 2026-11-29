@@ -18,7 +18,7 @@ This is not the same as restoring a backup. A restore **places** a whole vault o
 
 ## Starting the import
 
-Open **Import notes…** from the command palette, or Settings → Storage → Import. Choose **Myne vault** on the source picker.
+Open **Import notes…** from the command palette, or Settings → Storage, in the **Import and export** section. Choose **Myne vault** on the source picker.
 
 ### 1. Choose the backup and open it
 

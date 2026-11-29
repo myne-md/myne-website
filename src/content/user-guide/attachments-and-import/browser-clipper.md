@@ -1,14 +1,14 @@
 ---
 title: "Browser clipper"
 category: "attachments-and-import"
-updated: 2026-11-26
+updated: 2026-11-29
 summary: "Save web pages into your vault with the Myne Clipper browser extension. Turn on the Browser clipper setting, pair the extension to your open vault with a numeric challenge, clip a page or selection to the vault root as markdown with its images, and manage or unpair browsers from Connected extensions."
 tags: ["attachments", "import"]
 ---
 
 The Myne Clipper is a browser extension that saves a web page into your vault as a note. It talks to the desktop app over a local bridge rather than a network service, and it holds no keys: it can only create clip notes, and only while your vault is unlocked. This page covers installing the extension, pairing it to your open vault, what gets saved, and managing the browsers you have paired.
 
-![The Connected extensions section of the Browser extensions settings, where browsers paired with the clipper are listed and can be revoked.](./browser-clipper.png)
+![The Connected extensions section of the browser clipper settings, where browsers paired with the clipper are listed and can be revoked.](./browser-clipper.png)
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ The Myne Clipper is a browser extension that saves a web page into your vault as
 The desktop side does not register the native-messaging host — the local bridge the extension uses to reach the app — until you ask it to. The setting ships off, so turn it on before you install or pair the extension; an extension installed while the host is unregistered has nothing to talk to, and pairing will not start.
 
 1. Open Settings from the gear in the bottom bar or with `⌘,`.
-2. Open **Settings → Browser extensions** and switch **Browser clipper** on. Turning it on registers the native-messaging host; turning it off removes it again.
+2. Open **Settings → Connections** and switch **Browser clipper** on. Turning it on registers the native-messaging host; turning it off removes it again.
 
 Then build the Myne Clipper from source and load it unpacked; there is no store listing and no published binary. The [repository](https://github.com/myne-md/myne-clipper) has the exact steps for Chrome, Edge and Firefox. The extension and the desktop app find each other through the registered host.
 
@@ -50,7 +50,7 @@ Clips always save to the vault root. The extension cannot choose a folder or app
 
 ## Managing paired browsers
 
-The same **Browser extensions** panel lists the browsers you have paired, under **Connected extensions**. Each row shows the browser it runs in — for example **Chrome / Edge** or **Firefox** — and when it was connected. Chrome and Edge share a row because they cannot be told apart from the extension identifier alone.
+The same **Browser extensions** section lists the browsers you have paired, under **Connected extensions**, inside **Settings → Connections**. Each row shows the browser it runs in — for example **Chrome / Edge** or **Firefox** — and when it was connected. Chrome and Edge share a row because they cannot be told apart from the extension identifier alone.
 
 To disconnect a browser, choose **Revoke** on its row. Revoking is immediate and durable on the desktop side: the token is dropped, and that extension must pair again before it can clip. When nothing is paired, the section reads "No connected extensions."
 

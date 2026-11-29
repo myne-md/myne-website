@@ -60,6 +60,32 @@ text the same way it reads a note. It reads them; it cannot change them.
 You can also paste a file into the box, which is the faster route when the
 document is already on your clipboard.
 
+### A photo or a file from this device
+
+Some documents should be read once and not kept: a payslip, a letter, a page of a
+contract. **Take a photo or pick a file** in the same `+` menu reads one from the
+device and hands the run its text without making it an attachment. The chip says
+**Read on this device, never saved**, and that is the whole point of the lane: the
+file is not added to the attachment library, not written into the vault, not synced
+and not backed up. Close the conversation and nothing of it remains.
+
+It reads photos, PDFs and plain text. Anything else is refused by name: **<name> is
+not a file the agent can read. Photos, PDFs and plain text work**, and a file that
+fails mid-read says **That file could not be read. Nothing was sent**, so a run is
+never started on a document it did not receive. Reading takes a moment on the
+device, so while it runs the chip reads **Reading on this device** and pasting
+another file waits for it to finish.
+
+The four-file cap counts this route too. And the honest half of "never saved" is
+this: the file's bytes stay on the device, but its text is what the run reads, so
+it is sent wherever that run's text goes, and it counts towards the run's
+characters-sent figure exactly like note text. Until you turn on sync or name a
+remote AI provider, Myne runs entirely on your device; nothing leaves it. That is
+[Where your AI runs](/user-guide/ai/where-your-ai-runs/)'s subject, not this one's.
+
+The phone carries the same lane, so a photo taken while you are away from your
+computer reaches a run the same way.
+
 Two things about the text rather than the file. Each document is read up to
 **20,000 characters**; past that the run sees the beginning and the text says so
 in as many words, so it cannot answer as though it had read the end. And the

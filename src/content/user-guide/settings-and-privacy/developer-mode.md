@@ -1,14 +1,14 @@
 ---
 title: "Developer mode"
 category: "settings-and-privacy"
-updated: 2026-10-15
-summary: "Developer mode reveals the settings Myne keeps out of the way by default: the AI, Network and CLI panels, and Vim keyboard mode in the Editor panel. It is set per vault and per device, takes effect immediately, and turning it back off only hides those settings again."
+updated: 2026-11-29
+summary: "Developer mode reveals the settings Myne keeps out of the way by default: the AI and Network panels, the CLI section in Connections, and Vim keyboard mode in the Editor panel. It is set per vault and per device, takes effect immediately, and turning it back off only hides those settings again."
 tags: ["settings", "security", "privacy"]
 ---
 
 Developer mode reveals the settings Myne keeps out of the way by default: the ones where you leave the path Myne vouches for, and the power-user tools most people never need. It is a switch in the About panel, it is set per vault on the device you set it on, and turning it back off hides those settings again without turning any of them off.
 
-![The About settings panel scrolled to the Developer mode switch, which reveals the AI, Network and CLI panels.](./developer-mode.png)
+![The About settings panel scrolled to the Developer mode switch, which reveals the AI and Network panels and the CLI section in Connections.](./developer-mode.png)
 
 ## Prerequisites
 
@@ -22,17 +22,20 @@ The setting is per device: switching it on here does not switch it on anywhere e
 
 ## What it reveals
 
-Turning it on adds a **Developer** section at the bottom of the settings rail, holding three panels:
+Turning it on adds a **Developer** section at the bottom of the settings rail, holding two panels:
 
 - **AI** — Myne's experimental AI features. AI is off until you opt in, and nothing is sent anywhere until you name a provider. See [Where your AI runs](/user-guide/ai/where-your-ai-runs/).
 - **Network** — the option to send Myne's sync traffic through Tor. See [Routing sync through Tor](/user-guide/settings-and-privacy/route-sync-through-tor/).
-- **CLI** — terminal access, the door that lets the `myne` command on this machine read and change an unlocked vault, plus the folders it never sees and its rate limit. See [The myne command-line client](/user-guide/command-line/the-myne-cli/).
 
-It also reveals one setting that stays in the panel where its topic lives, rather than moving into the Developer section:
+It also reveals one section in a panel that stays where it is:
+
+- **CLI**, inside **Connections** — terminal access, the door that lets the `myne` command on this machine read and change an unlocked vault, plus the folders it never sees and its rate limit. See [The myne command-line client](/user-guide/command-line/the-myne-cli/).
+
+And one setting that stays in the panel where its topic lives:
 
 - **Vim keyboard mode**, in the **Editor** panel. See [Vim mode](/user-guide/editor-and-writing/vim-mode/).
 
-Look for a Vim setting in Editor, then, and for a terminal setting in CLI. The CLI surface used to sit inside Privacy; it is a panel of its own now because it is a whole client rather than one switch, and Privacy keeps the controls about what somebody looking at this machine can see.
+Look for a Vim setting in Editor, then, and for a terminal setting in the CLI section of Connections. The CLI surface used to sit inside Privacy and then in the Developer section; it is a section of Connections now because it is a whole client rather than one switch, and Connections is the one place that answers what else can reach the vault.
 
 ## Turning it back off
 

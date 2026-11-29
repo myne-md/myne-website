@@ -8,7 +8,7 @@ tags: ["ai", "memory", "privacy"]
 
 Myne's assistant starts out knowing nothing about you. It learns one fact at a time, as you correct it, and a vault you have kept for a year still reaches it as a blank slate. **Teach Myne your vault** is the way to change that once: Myne reads the shape of your notes, proposes a few memory entries, and writes only the ones you accept.
 
-You will find it in **Settings → AI → Memory**, and once as an offer in the chat panel the first time it applies to you.
+You will find it in **Settings → AI → Advanced**, under **Memory**, and once as an offer in the chat panel the first time it applies to you.
 
 ## What it reads, and what it sends
 
@@ -44,7 +44,7 @@ Entries are written as **your own** memory. The assistant cannot rewrite them la
 
 ## Where the entries live
 
-After a pass, open **Settings → AI → Memory**. The entries appear under **From your vault**, separate from anything you or the assistant added before, with the date the seed was created and the number of entries. They are ordinary memory entries from then on: the assistant reads them at the start of every run, and you can edit or delete any one of them.
+After a pass, open **Settings → AI → Advanced** and find the list under **Memory**. The entries appear under **From your vault**, separate from anything you or the assistant added before, with the date the seed was created and the number of entries. They are ordinary memory entries from then on: the assistant reads them at the start of every run, and you can edit or delete any one of them.
 
 **Remove all** removes the whole group in one action and leaves everything else untouched.
 

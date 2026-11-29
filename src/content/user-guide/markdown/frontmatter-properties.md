@@ -1,7 +1,7 @@
 ---
 title: "Frontmatter and properties"
 category: "markdown"
-updated: 2026-10-15
+updated: 2026-11-29
 summary: "How YAML frontmatter at the top of a note defines properties, which properties Myne recognizes, and how they affect the note."
 tags: ["markdown", "notes"]
 ---
@@ -44,12 +44,29 @@ Myne writes thirteen fields of its own. You rarely touch them directly; actions 
 | `template` | `true` means the note is a template | the template actions |
 | `archived` | present means the note is in the Archive; its value records when you archived it | the archive and restore-from-archive actions; see [Archive](/user-guide/notes-and-organization/archive/) |
 | `folder_index` | `true` means the note is its folder's folder note | the folder-note actions; see [Folder notes](/user-guide/notes-and-organization/folder-notes/) |
-| `kind` | the note's type — `task` for a note-task, `drawing` for a drawing | the actions that declare a note a task or create a drawing; see [Tasks](/user-guide/notes-and-organization/tasks/) |
+| `kind` | the note's type — `task` for a note-task, `drawing` for a drawing, `event` for a calendar event | the actions that declare a note a task, create a drawing or create an event; see [Tasks](/user-guide/notes-and-organization/tasks/) and [Calendar](/user-guide/calendar/overview/) |
 | `done` | present means a note-task is complete; its value records when | ticking a note-task off |
 | `cover` | the note's cover image, as a reference to an attachment in your vault | the cover actions; see [Note covers](/user-guide/editor-and-writing/note-covers/) |
 | `deleted`, `conflict`, `conflict_of` | sync bookkeeping: a note deleted on another device, and the two halves of a conflict copy | the sync engine; see [Sync & devices](/user-guide/sync-and-devices/) |
 
 Several of these are **value-strict**, which protects you from accidents: `trashed`, `archived`, `deleted` and `done` only count when their value is a real timestamp, and `template`, `folder_index` and `conflict` only count when the value is exactly `true`. So your own `template: maybe` or `trashed: someday` won't quietly hide a note. `cover` is value-strict in its own way: it counts only when it holds exactly one attachment reference written by Myne, so a filename or a web address typed there is left alone and shows no cover. A note is at most one of archived or trashed: archiving a note clears any `trashed`, and trashing an archived note clears its `archived`. Neither archiving nor restoring from the Archive touches `updated`, since moving a note in or out of the Archive is not a content edit. The `folder` value is **virtual**: it is recorded inside the encrypted note, not as a real directory on disk, which is why your folder structure travels with the note even to another editor.
+
+### Event fields
+
+An event is a note whose `kind` is exactly `event` and whose `start` reads. The event form writes these fields; a hand-edited note is read with the same rules:
+
+| Field | What it records |
+|---|---|
+| `start` | the date the event starts, optionally followed by a wall-clock time (`2026-11-28 09:00`). A date with no time is an all-day event |
+| `end` | optional; the same shape as `start`, and it cannot precede the start |
+| `calendar` | the calendar name that gives the event its colour and is the unit **Calendars shown** hides |
+| `uid` | the identity an imported `.ics` event arrived with; a hand-created event has none |
+| `repeat` | the recurrence rule, in the canonical English vocabulary; an unrecognised rule is reported, not rewritten |
+| `remind` | a relative lead such as `30m`, `2h` or `1d` |
+| `skip` | the dates a series does not occur on, as a comma-separated list |
+| `override` | the dates whose start time differs from the rule's, as `date time` pairs |
+
+An event with no readable `start`, or with an end before its start, appears in the calendar's unreadable group rather than being hidden or repaired; see [Calendar](/user-guide/calendar/overview/).
 
 ## Your own fields are kept
 

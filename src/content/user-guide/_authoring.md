@@ -17,9 +17,9 @@
 
 ## 1. Voice rules (PRODUCT.md projection)
 
-Anchored to the main-repo `PRODUCT.md` "careful engineer to careful engineer"
-voice (per `myne-website/AGENTS.md`). Do not paraphrase `PRODUCT.md` here —
-follow it. The load-bearing rules for guide copy:
+Anchored to the `myne-agents` companion's `PRODUCT.md` "careful engineer to
+careful engineer" voice (per `myne-website/AGENTS.md`). Do not paraphrase
+`PRODUCT.md` here — follow it. The load-bearing rules for guide copy:
 
 - **Sentence case** for headings and UI references.
 - **No hype words** — never "unbreakable", "bulletproof", "military-grade",

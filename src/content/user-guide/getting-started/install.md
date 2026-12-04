@@ -78,7 +78,7 @@ downloaded file.
 
 Historical binaries distributed before the source-only switch are not
 maintained and are not a current download channel. The application repository's
-`SOURCE-OFFER.md` explains how to request the corresponding source for one of
+`LICENSING.md` explains how to request the corresponding source for one of
 those binaries.
 
 ## Limits

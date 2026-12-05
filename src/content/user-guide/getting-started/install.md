@@ -1,24 +1,26 @@
 ---
 title: "Install Myne"
 category: "getting-started"
-updated: 2026-11-25
-summary: "How Myne is distributed: source only, with no prebuilt installers. What you need to build a desktop, web or mobile client, which platforms the project tests, and where the guarantees stop."
+updated: 2026-12-05
+summary: "How Myne is distributed: source only, with a nightly Nix package that pins the CI AppImage. What you need to build a desktop, web or mobile client, which platforms the project tests, and where the guarantees stop."
 tags: ["basics", "security"]
 ---
 
-Myne is **source-only**. There are no installers, no app-store listings, no
-prebuilt packages and no binary update channel. The source is the deliverable:
-you build the client on the machine that will run it, with your own toolchain.
+Myne is **source-only**, with one Nix-only exception: the repository flake
+exposes a nightly package that pins the AppImage the CI nightly job publishes.
+There are no stable installers, no app-store listings and no binary update
+channel. Every other install path builds the client on the machine that will run
+it, with your own toolchain.
 
 This article covers what that means in practice, what you need, and which parts
 of the build the project actually tests.
 
 ## What source-only means
 
-There is nothing to download and run. Myne publishes no `.dmg`, `.deb`, `.rpm`,
-AppImage, Flatpak, snap, Arch package, `.apk`, `.ipa` or Windows installer, and
-no store listing. The desktop and mobile clients are built from the application
-repository:
+There is nothing to download and run, except the Nix flake's nightly package.
+Myne publishes no stable `.dmg`, `.deb`, `.rpm`, AppImage, Flatpak, snap, Arch
+package, `.apk`, `.ipa` or Windows installer, and no store listing. The desktop
+and mobile clients are built from the application repository:
 
 - `https://github.com/myne-md/myne` — desktop client, web client and mobile
   clients, with the build instructions in its `README.md` and `AGENTS.md`
@@ -51,8 +53,10 @@ pnpm web:build            # browser client under web/
 ```
 
 The mobile clients build through their own Tauri targets; see `mobile/README.md`
-in the same repository. The flake is a development shell only (`nix develop`),
-with no `packages` or `apps` output.
+in the same repository. The flake also exposes the nightly Nix package
+(`nix build .#default`), which pins the published nightly AppImage for NixOS; it
+is the only prebuilt Nix path and there is no stable binary Nix package.
+`nix develop` remains the development shell.
 
 ## What is verified
 
@@ -71,10 +75,12 @@ with no `packages` or `apps` output.
 
 ## Updating and verifying
 
-There is no vendor update channel. To update, pull the source and rebuild. Keep
-your own copy of the build you rely on. Because you build from source, the
-verification is the source and your toolchain, not a publisher signature on a
-downloaded file.
+There is no vendor update channel. To update a source build, pull the source and
+rebuild. The Nix nightly package tracks its pin (`nix flake update` plus a
+rebuild); it is a Nix-only convenience, not a general update channel. Keep your
+own copy of the build you rely on. Because a source build comes from your
+checkout and toolchain, the verification is the source and the toolchain, not a
+publisher signature on a downloaded file.
 
 Historical binaries distributed before the source-only switch are not
 maintained and are not a current download channel. The application repository's

@@ -56,7 +56,9 @@ pnpm web:build            # browser client under web/
 The mobile clients build through their own Tauri targets; see `mobile/README.md`
 in the same repository. The flake also exposes a source-built Nix package
 (`nix build .#default`) that compiles the desktop client and its sidecars on
-NixOS; there is no prebuilt binary and no stable Nix package. `nix develop`
+NixOS; there is no prebuilt binary and no stable Nix package. From another
+flake: `inputs.myne.url = "github:myne-md/myne/develop";` and
+`inputs.myne.packages.${pkgs.stdenv.hostPlatform.system}.default`. `nix develop`
 remains the development shell.
 
 ## What is verified

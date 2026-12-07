@@ -211,7 +211,7 @@ articles reuse the exact wording.
 > Until you turn on sync or name a remote AI provider, Myne runs entirely on your device; nothing leaves it.
 
 **Two** opt-ins move data off the device, and both are off until the user turns
-them on. Sync is **off by default** and opt-in (self-host is Phase 1; the managed
+them on. Sync is **off by default** and opt-in (self-host ships in v1.0; the managed
 hosted service is an invite beta — `decisions.md` 2026-07-18). Naming a **remote**
 AI provider is the second, added by `decisions.md` 2026-08-09 "User-named AI
 providers, local and remote", which superseded the fully-local AI condition; the

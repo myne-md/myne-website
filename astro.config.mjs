@@ -55,7 +55,7 @@ export default defineConfig({
     // a mechanism that does not
     // exist is not a quieter version of the page — it is a claim, so those four
     // are gone, and the "never have" inventory the law-enforcement page carried
-    // moved to `docs/self-host-policy.md`. /privacy/ is deliberately NOT in this
+    // moved to `self-host-policy.md`. /privacy/ is deliberately NOT in this
     // list: it is still live and still linked. SiteFooter.astro's header carries
     // the full reasoning.
     sitemap({

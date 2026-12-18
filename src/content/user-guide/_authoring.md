@@ -148,12 +148,12 @@ Paste into every content-slice PR description and check every article against it
 - [ ] **(ii) Voice** — matches `PRODUCT.md` "careful engineer to careful
       engineer" (block 1).
 - [ ] **(iii) Spec non-contradiction** — no conflict with
-      `docs/spec/protocol.md` or `docs/spec/account-number.md`.
+      `docs/spec/protocol.md` or `account-number.md`.
 - [ ] **(iv) Terminology wall** — block 3 table + verb reservation honored.
 - [ ] **(v) Anti-feature honesty** — no plaintext mode, no email recovery, no
       telemetry, no sync promise; unshipped layers use the honest-limitation
       note (block 8).
-- [ ] **(vi) Glossary-canonical terms** — concept names match `docs/glossary.md`.
+- [ ] **(vi) Glossary-canonical terms** — concept names match `glossary.md`.
 
 guide-golive re-runs the consolidated table over ALL articles as the binding
 gate, plus the pre-alpha-drift recheck and the screenshot-freshness recheck.

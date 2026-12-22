@@ -100,35 +100,6 @@ html.motion-ready [data-motion].is-in {
   will-change: auto;
 }
 
-/* ================================================================ spotlight
-   A card that answers the pointer. The script writes `--mx`/`--my` in px on
-   the element; everything else is CSS, so a card opts in with one attribute and
-   no per-card code. The light is DERIVED from --accent-rgb, so it is the
-   theme's own colour in both palettes rather than a second palette to keep. */
-[data-spotlight] {
-  position: relative;
-  isolation: isolate;
-}
-[data-spotlight]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity var(--duration-slow) var(--ease-standard);
-  background: radial-gradient(
-    240px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(var(--accent-rgb) / 0.14),
-    transparent 68%
-  );
-}
-[data-spotlight]:hover::after,
-[data-spotlight]:focus-within::after {
-  opacity: 1;
-}
-
 /* ============================================================= first paint
    The opening components arrive instead of existing. Armed by `motion-enter`
    for the length of the sequence only (see `choreograph()`), so this cannot

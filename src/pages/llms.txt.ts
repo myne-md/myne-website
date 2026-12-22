@@ -26,7 +26,7 @@ Myne is a notes app — desktop-first, with an open-source sync server and an op
 
 ## Core
 - [Home](${origin}/): What Myne is and how it seals your notes.
-- [Compare](${origin}/#capab): How Myne lines up against Obsidian, Standard Notes, Joplin, and Notesnook.
+- [Compare](${origin}/#compare): How Myne lines up against Obsidian, Standard Notes, Joplin, and Notesnook.
 - [Features](${origin}/features/): What is actually in it: collaboration on a shared vault, the on-device assistant, meeting notes recorded and transcribed on the device, encryption, the graph, search, and a sync server you can run yourself, each with the limits it stops at.
 - [Run the browser client](https://myne.md/user-guide/getting-started/run-your-own-browser-client/): the desktop-browser client is built from source and served yourself. A window onto a synced vault, so it requires sync. Creating a vault, recovering one with a recovery phrase, resetting a forgotten password and adding a device with the phrase all work there. A browser joining an ACCOUNT THAT ALREADY EXISTS stays pending until one of your other devices approves it; a browser that creates the account, or recovers it with the phrase, is approved as the first device. Alpha.
 - [User guide](${origin}/user-guide/): The manual for the encrypted desktop app — getting started, the editor, organizing notes, markdown, attachments, search, settings, and recovery.

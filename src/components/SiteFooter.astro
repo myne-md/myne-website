@@ -1,176 +1,303 @@
 ---
 /*
- * The site footer — wordmark, section links, social column, legal row.
- *
- * It lived inline in `index.astro` until the legal pages shipped without any
- * footer at all: a reader who reached /privacy from a search result had no way
- * back into the site and no sight of the other legal documents. Extracting it
- * is what makes "every page ends the same way" true by construction rather
- * than by nine copies staying in sync.
- *
- * The section links are absolute (`/#capab`, not `#capab`) so they work from a
- * legal page as well as from the landing page, where the browser treats them
- * as a same-document fragment navigation and just scrolls. GlassNav's links
- * are absolute for the same reason.
- *
- * The slim one-line footer on six pages is left alone, for two different
- * reasons that were originally stated as one. /security, /spec and /download
- * carry a per-page right-hand tag ("acknowledgment-only · no bounty yet",
- * "spec status · draft · v0.1", "checksums signed · open") that this footer
- * has no slot for. /releases, /roadmap and /themes carry StatusBadge +
- * VersionBadge, byte-identical to the pair below — nothing stops them adopting
- * this footer, they are simply not migrated yet.
- *
- * NO IMPRESSUM LINK HERE, and it is not an oversight. impressum.astro's own
- * banner ("NOT LINKED, NOT INDEXED, ON PURPOSE") and astro.config.mjs's
- * sitemap filter both say the address is still a placeholder, and that an
- * incomplete Impressum is a WORSE position than a missing one because it is
- * the classic Abmahnung target precisely for looking compliant. The footer
- * link, the sitemap filter and the page's `robots` prop were designed to drop
- * together when the ladungsfähige Anschrift lands.
- * Advertising the page from ten pages while its address is missing does not
- * satisfy § 5 DDG — reachability is not the element that is missing — it only
- * enlarges the surface of the gap.
- *
- * THE OTHER LEGAL LINKS ARE GONE TOO, as of 2026-10-16, and the pages behind
- * them were DELETED on 2026-10-17. /terms/ and /nutzungsbedingungen/ are the
- * hosted-sync beta terms, and the offering they are the terms of is closed;
- * /law-enforcement/, /behoerdenanfragen/, /notice/ and /meldung/ said what a
- * server Myne operates holds and how to notify it about content, and Myne
- * operates no such server (the 0696 decision entry in the main repo). The last
- * four were removed rather than unlinked, because a page describing a mechanism
- * that does not exist is not a quieter version of the page — it is a claim; the
- * "never have" inventory moved to `self-host-policy.md`, where the reader
- * is the operator. The privacy policy DOES stay linked: it is still a live
- * document (the app stores require one), it still covers the app and the
- * download origin, and it is the page a reader is likeliest to want. Terms and
- * the Impressum still build and still carry their own notices; they are
- * `robots="noindex,nofollow"` and excluded in the astro.config sitemap filter.
- *
- * Coverage, stated honestly because "six pages still lack it" understates it:
- * 133 of 143 built pages have no legal row at all, including the whole
- * /user-guide/ subtree and /ledger/. Two shared layouts would cover most of
- * that in one edit (UserGuideShellLayout, LedgerFeedLayout).
+ * The site footer: brand block, four link columns, a full-bleed faint grey
+ * cipher field and the legal row. Every page ends the same way.
  */
 import StatusBadge from "./StatusBadge.astro";
 import VersionBadge from "./VersionBadge.astro";
 ---
 
-<footer style="padding:60px var(--gutter) 30px;">
-  <div style="max-width:var(--content-max);margin:0 auto;">
-    <div
-      class="mono up foot-nav"
-      style="display:grid;grid-template-columns:repeat(6,1fr);gap:18px;font-size:11px;color:var(--ink-3);border-top:1px solid rgb(var(--line-rgb) / 0.1);border-bottom:1px solid rgb(var(--line-rgb) / 0.1);padding:22px 0;"
-    >
-      <a href="/features/" style="color:inherit;text-decoration:none;">Features</a>
-      <a href="/#capab" style="color:inherit;text-decoration:none;">Compare</a>
-      <a href="/#commit" style="color:inherit;text-decoration:none;">FAQ</a>
-      <a
-        href="/user-guide/getting-started/welcome/"
-        style="color:inherit;text-decoration:none;">Guide</a
-      >
-      <a href="/themes/" style="color:inherit;text-decoration:none;">Themes</a>
-      {/* Last, and only here: /press is for someone who was told it exists, so
-          it does not earn a slot in the top nav but has to be findable from
-          every page. */}
-      <a href="/press/" style="color:inherit;text-decoration:none;">Press</a>
-    </div>
-    <div
-      style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;gap:24px;flex-wrap:wrap;"
-    >
-      {/* A logo, not a section. `aria-hidden` keeps it out of the heading
-          outline: on the landing page a decorative final heading was a
-          flourish, but nine legal documents now end with it, and those are
-          exactly the documents people navigate structurally. The visual result
-          is unchanged. */}
-      <h2
-        aria-hidden="true"
-        style="font-size:clamp(72px,18vw,260px);line-height:0.8;font-weight:800;letter-spacing:-0.03em;"
-      >
-        Myne
-      </h2>
-      <div
-        class="mono up"
-        style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--ink-4);text-align:right;"
-      >
-        <a
-          href="https://github.com/myne-md"
-          style="color:inherit;text-decoration:none;">GitHub</a
-        >
-        <a
-          href="https://social.myne.md/@myne"
-          rel="me"
-          style="color:inherit;text-decoration:none;">Mastodon</a
-        >
-        <a
-          href="https://x.com/myne_md"
-          rel="me noopener"
-          style="color:inherit;text-decoration:none;">X</a
-        >
-        <a
-          href="https://bsky.app/profile/myne.md"
-          rel="me noopener"
-          style="color:inherit;text-decoration:none;">Bluesky</a
-        >
-        <a
-          href="https://www.reddit.com/r/myne_md/"
-          rel="me noopener"
-          style="color:inherit;text-decoration:none;">Reddit</a
-        >
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="foot-top">
+      <div>
+        <a class="foot-brand" href="/#top" aria-label="Myne home">
+          <svg width="21" height="21" viewBox="0 0 32 32" fill="none" aria-hidden="true"
+            ><path
+              d="M8 22 V10 L16 18 L24 10 V22"
+              stroke="currentColor"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+          Myne
+        </a>
+        <p class="foot-tag">Your notes. Sealed.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Product</h4>
+          <a href="/features/">Features</a>
+          <a href="/#compare">Compare</a>
+          <a href="/security/">Security</a>
+          <a href="/spec/">Spec</a>
+        </div>
+        <div class="foot-col">
+          <h4>Guide</h4>
+          <a href="/user-guide/getting-started/welcome/">Welcome</a>
+          <a href="/user-guide/getting-started/install/">Install</a>
+          <a href="/user-guide/getting-started/create-your-vault/">Create a vault</a>
+        </div>
+        <div class="foot-col">
+          <h4>Project</h4>
+          <a href="https://github.com/myne-md">GitHub</a>
+          <a href="/themes/">Themes</a>
+          <a href="/press/">Press</a>
+        </div>
+        <div class="foot-col">
+          <h4>Elsewhere</h4>
+          <a href="https://social.myne.md/@myne" rel="me">Mastodon</a>
+          <a href="https://x.com/myne_md" rel="me noopener">X</a>
+          <a href="https://bsky.app/profile/myne.md" rel="me noopener">Bluesky</a>
+          <a href="https://www.reddit.com/r/myne_md/" rel="me noopener">Reddit</a>
+        </div>
       </div>
     </div>
-    <!-- The clearance below is NOT decorative spacing — it is the wordmark's
-         descender, and a flat `margin-top:26px` put this row underneath it.
-
-         The "Myne" h2 above is `font-size:clamp(72px,18vw,260px)` with
-         `line-height:0.8`, i.e. a line box deliberately SHORTER than the
-         glyphs. Measured in the browser at 1600px: font-size 260px, box
-         208px, natural line box 299px — so the half-leading is negative and
-         the tail of the "y" paints 45.5px BELOW the h2's border box, while
-         this row started only 26px below it. Net 19.5px of overlap, and the
-         descender landed on top of "Terms".
-
-         It was always this way; the legal links only made it visible,
-         because the copyright text alone did not sit under the "y".
-
-         The fix goes here rather than on the h2 on purpose. Giving the h2
-         padding (or a line-height that contains its own ink) would work,
-         but the flex row is `align-items:flex-end` and the social column
-         is flush with the h2's box bottom — measured difference exactly
-         0px — so growing that box drags the social links down with it and
-         breaks an alignment nobody asked us to change.
-
-         The overhang is 0.175 × font-size (45.5/260, measured), and
-         font-size is itself a clamp, so the clearance has to be one too:
-         0.175 × clamp(72px,18vw,260px) = clamp(12.6px,3.15vw,45.5px), plus
-         the 26px this row was always meant to have. Change one of these two
-         clamps and the other needs recomputing. -->
-    <div
-      class="mono up"
-      style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:clamp(40px,calc(3.15vw + 26px),72px);font-size:10px;color:var(--ink-4);"
-    >
-      <span
-        >© 2026 · AGPL-3.0-only · CC-BY-4.0 docs · <a
-          href="/privacy/"
-          style="color:inherit;text-decoration:none;border-bottom:1px solid rgb(var(--line-rgb) / 0.2);"
-          >Privacy</a
-        ></span
-      ><StatusBadge /><VersionBadge />
+  </div>
+  <div class="foot-art" aria-hidden="true">
+    <canvas class="foot-canvas"></canvas>
+  </div>
+  <div class="footer-inner">
+    <div class="foot-bottom">
+      <span>&copy; 2026 Myne. Code under AGPL-3.0-only, docs under CC-BY-4.0.</span>
+      <div class="foot-meta">
+        <StatusBadge />
+        <VersionBadge />
+        <nav aria-label="Footer">
+          <a href="/privacy/">Privacy</a>
+          <a class="foot-top-link" href="/#top">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+      </div>
     </div>
   </div>
 </footer>
 
 <style is:global>
-  /* Footer link grid: seven across is too tight on a phone. */
-  @media (max-width: 760px) {
-    .foot-nav {
-      grid-template-columns: repeat(3, 1fr) !important;
-      gap: 14px 16px !important;
+  .footer {
+    position: relative;
+    padding: 56px 0 24px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .footer-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  .foot-top,
+  .foot-bottom {
+    text-shadow:
+      0 0 18px var(--bg),
+      0 0 6px var(--bg);
+  }
+  .foot-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 56px;
+    align-items: flex-start;
+  }
+  .foot-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+  }
+  .foot-tag {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(118px, auto));
+    gap: 48px;
+  }
+  .foot-col h4 {
+    margin: 2px 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .foot-col a {
+    display: block;
+    width: fit-content;
+    padding: 5px 0;
+    font-size: 14px;
+    color: var(--text-2);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left calc(100% - 4px);
+    background-size: 0% 1px;
+    transition:
+      color 160ms ease,
+      background-size 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .foot-col a:hover {
+    color: var(--text);
+    background-size: 100% 1px;
+  }
+  .foot-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 100%);
+  }
+  .foot-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .foot-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .foot-meta .status-badge {
+    margin-left: 0;
+  }
+  .foot-meta nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .foot-bottom a {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+  .foot-bottom a:hover {
+    color: var(--text);
+  }
+  .foot-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .foot-top-link span {
+    display: inline-block;
+    transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .foot-top-link:hover span {
+    transform: translateY(-2px);
+  }
+  @media (max-width: 900px) {
+    .foot-top {
+      flex-direction: column;
+      gap: 38px;
+    }
+    .foot-cols {
+      width: 100%;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 24px;
     }
   }
-  @media (max-width: 460px) {
-    .foot-nav {
-      grid-template-columns: repeat(2, 1fr) !important;
-    }
+  @media (max-width: 620px) {
+    .foot-art { opacity: 0.8; }
+  }
+  @media (max-width: 560px) {
+    .footer { padding-top: 44px; }
+    .foot-cols { gap: 24px 18px; }
+    .foot-col a { padding: 9px 0; }
+    .foot-bottom { gap: 14px 18px; }
+    .foot-meta { gap: 12px 16px; }
+    .foot-meta nav { gap: 16px; }
   }
 </style>
+
+<script>
+  const instances = new Map<HTMLElement, { redraw: () => void }>();
+
+  function initFooters() {
+    document.querySelectorAll<HTMLElement>(".foot-art").forEach((art) => {
+      if (instances.has(art)) return;
+      const foundCanvas = art.querySelector<HTMLCanvasElement>(".foot-canvas");
+      if (!foundCanvas) return;
+      const foundCtx = foundCanvas.getContext("2d");
+      if (!foundCtx) return;
+      const canvas: HTMLCanvasElement = foundCanvas;
+      const ctx: CanvasRenderingContext2D = foundCtx;
+      const root = document.documentElement;
+
+      let W = 0;
+      let H = 0;
+      let dpr = 1;
+
+      function draw() {
+        if (!W || !H) return;
+        ctx.clearRect(0, 0, W, H);
+        const light = root.dataset.theme === "light";
+        const rgb = light ? "102,102,95" : "143,143,138";
+        const cell = 17;
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const cols = Math.ceil(W / cell);
+        const rows = Math.ceil(H / cell);
+        for (let iy = 0; iy <= rows; iy++) {
+          for (let ix = 0; ix <= cols; ix++) {
+            const h = Math.sin(ix * 12.9898 + iy * 78.233) * 43758.5453;
+            const frac = h - Math.floor(h);
+            const band = 0.5 + 0.5 * Math.sin(ix * 0.42 + iy * 0.27);
+            if (frac > 0.16 + band * 0.26) continue;
+            const h2 = Math.sin(ix * 39.346 + iy * 11.135) * 24634.6345;
+            const f2 = h2 - Math.floor(h2);
+            const ch = f2 > 0.5 ? "1" : "0";
+            const yFactor = 0.55 + 0.45 * (iy / Math.max(1, rows));
+            const alpha = (0.045 + f2 * 0.105) * yFactor;
+            ctx.fillStyle = `rgba(${rgb},${alpha.toFixed(3)})`;
+            ctx.fillText(ch, ix * cell + cell / 2, iy * cell + cell / 2);
+          }
+        }
+      }
+
+      function resize() {
+        const r = art.getBoundingClientRect();
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = Math.max(1, Math.round(r.width));
+        H = Math.max(1, Math.round(r.height));
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = `${W}px`;
+        canvas.style.height = `${H}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+
+      window.addEventListener("resize", resize);
+      if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(art);
+      resize();
+      instances.set(art, { redraw: draw });
+    });
+  }
+
+  window.addEventListener("myne:themechange", () => {
+    instances.forEach((i) => i.redraw());
+  });
+  initFooters();
+  document.addEventListener("astro:page-load", initFooters);
+</script>

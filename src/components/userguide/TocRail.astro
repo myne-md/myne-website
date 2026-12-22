@@ -20,7 +20,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
     aria-label="On this page"
   >
     <p class="ug-eyebrow">
-      {variant === "mobile" ? "On this page — tap to jump" : "On this page"}
+      {variant === "mobile" ? "On this page, tap to jump" : "On this page"}
     </p>
     <ul class="ug-toc__list">
       {items.map((h) => (

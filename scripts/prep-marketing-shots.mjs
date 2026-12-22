@@ -159,6 +159,9 @@ const expected = new Set([
 ]);
 for (const f of readdirSync(OUT)) {
   if (expected.has(f)) continue;
+  // Hero use-case posters/recordings are written by the usecase capture pass,
+  // not this mapping; a marketing re-shoot must not delete them.
+  if (f.startsWith("usecase-")) continue;
   if (f.includes("-light") !== suffix.startsWith("-light")) continue;
   unlinkSync(join(OUT, f));
   console.log("  removed stale:", f);

@@ -1,0 +1,532 @@
+---
+/*
+ * Hero use-case carousel: one app recording at a time, no side previews.
+ * Each case has a dark and a light recording plus a matching poster; the
+ * theme decides which pair plays. The progress segments fill smoothly and
+ * advance on their own unless the reader pauses, the carousel is offscreen or
+ * reduced motion is requested. Hover and focus do not stop it.
+ */
+import ShotFrame from "./ShotFrame.astro";
+
+interface UseCase {
+  id: string;
+  name: string;
+  desc: string;
+  posterDark: string;
+  posterLight: string;
+  videoDark: string;
+  videoLight: string;
+}
+
+const cases: UseCase[] = [
+  {
+    id: "personal",
+    name: "Personal",
+    desc: "A calm home for notes, tasks, and the links between them.",
+    posterDark: "/app/usecase-personal-dark.webp",
+    posterLight: "/app/usecase-personal-light.webp",
+    videoDark: "/app/usecase-personal-dark.mp4",
+    videoLight: "/app/usecase-personal-light.mp4",
+  },
+  {
+    id: "agents",
+    name: "Agents",
+    desc: "Ask an agent to read, draft, and update notes inside your vault.",
+    posterDark: "/app/usecase-agents-dark.webp",
+    posterLight: "/app/usecase-agents-light.webp",
+    videoDark: "/app/usecase-agents-dark.mp4",
+    videoLight: "/app/usecase-agents-light.mp4",
+  },
+  {
+    id: "teams",
+    name: "Teams",
+    desc: "Share a vault with the people you work with. Comments, cursors, one note.",
+    posterDark: "/app/usecase-teams-dark.webp",
+    posterLight: "/app/usecase-teams-light.webp",
+    videoDark: "/app/usecase-teams-dark.mp4",
+    videoLight: "/app/usecase-teams-light.mp4",
+  },
+  {
+    id: "research",
+    name: "Research",
+    desc: "Follow backlinks and the graph from a source to the idea it sparked.",
+    posterDark: "/app/usecase-research-dark.webp",
+    posterLight: "/app/usecase-research-light.webp",
+    videoDark: "/app/usecase-research-dark.mp4",
+    videoLight: "/app/usecase-research-light.mp4",
+  },
+];
+---
+
+<section
+  class="ucc"
+  data-ucc
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="How people use Myne"
+>
+  <div class="ucc-frame">
+    <ShotFrame ratio="1100 / 720">
+      {
+        cases.map((c, i) => (
+          <div
+            class:list={["ucc-slide", { "is-active": i === 0 }]}
+            data-ucc-slide
+            data-index={i}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${cases.length}: ${c.name}`}
+            aria-hidden={i === 0 ? undefined : "true"}
+          >
+            <img
+              class="ucc-poster"
+              src={c.posterDark}
+              data-shot="dark"
+              width="1100"
+              height="720"
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              alt={`Myne for ${c.name.toLowerCase()}: ${c.desc}`}
+            />
+            <img
+              class="ucc-poster"
+              src={c.posterLight}
+              data-shot="light"
+              width="1100"
+              height="720"
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              alt={`Myne for ${c.name.toLowerCase()}: ${c.desc}`}
+            />
+            <video
+              class="ucc-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-shot="dark"
+              data-src={c.videoDark}
+              poster={c.posterDark}
+              width="1100"
+              height="720"
+              aria-hidden="true"
+            />
+            <video
+              class="ucc-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-shot="light"
+              data-src={c.videoLight}
+              poster={c.posterLight}
+              width="1100"
+              height="720"
+              aria-hidden="true"
+            />
+          </div>
+        ))
+      }
+    </ShotFrame>
+  </div>
+
+  <div class="ucc-meta">
+    <div class="ucc-copy" aria-live="polite">
+      {
+        cases.map((c, i) => (
+          <div class:list={["ucc-cap", { "is-active": i === 0 }]} data-ucc-cap>
+            <p>{c.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="ucc-controls">
+      <div class="ucc-segs" role="tablist" aria-label="Use cases">
+        {
+          cases.map((c, i) => (
+            <button
+              type="button"
+              class:list={["ucc-seg", { "is-active": i === 0 }]}
+              role="tab"
+              aria-selected={i === 0 ? "true" : "false"}
+              aria-label={`Show ${c.name}`}
+              data-ucc-go={i}
+            >
+              <span class="ucc-seg-track" aria-hidden="true">
+                <span class="ucc-seg-fill" data-ucc-fill />
+              </span>
+              <span class="ucc-seg-label">{c.name}</span>
+            </button>
+          ))
+        }
+      </div>
+      <button type="button" class="ucc-pause" data-ucc-pause aria-label="Pause carousel">
+        <svg class="ucc-ico-pause" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="ucc-ico-play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ucc {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  .ucc-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 500ms cubic-bezier(0.2, 0, 0, 1),
+      visibility 500ms;
+  }
+  .ucc-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .ucc-poster,
+  .ucc-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ucc-video {
+    z-index: 1;
+  }
+  .ucc-meta {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .ucc-copy {
+    display: grid;
+    width: 100%;
+    text-align: center;
+  }
+  .ucc-cap {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 300ms ease,
+      visibility 300ms;
+  }
+  .ucc-cap.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .ucc-cap p {
+    margin: 0 auto;
+    max-width: 58ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-2);
+    text-wrap: balance;
+  }
+  .ucc-controls {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 720px;
+  }
+  .ucc-segs {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ucc-seg {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: color 180ms ease;
+  }
+  .ucc-seg:hover,
+  .ucc-seg.is-active {
+    color: var(--text);
+  }
+  .ucc-seg-track {
+    display: block;
+    height: 4px;
+    border-radius: 3px;
+    background: var(--line-2);
+    overflow: hidden;
+  }
+  .ucc-seg-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .ucc-seg-label {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ucc-pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--ghost-line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      color 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+  .ucc-pause:hover {
+    color: var(--text);
+    border-color: var(--muted);
+    background: var(--surface);
+  }
+  .ucc-pause svg {
+    width: 14px;
+    height: 14px;
+  }
+  .ucc-ico-play {
+    display: none;
+  }
+  .ucc-pause[aria-pressed="true"] .ucc-ico-pause {
+    display: none;
+  }
+  .ucc-pause[aria-pressed="true"] .ucc-ico-play {
+    display: block;
+  }
+  @media (max-width: 560px) {
+    .ucc-meta {
+      margin-top: 16px;
+      gap: 14px;
+    }
+    .ucc-controls {
+      gap: 10px;
+    }
+    .ucc-segs {
+      gap: 6px;
+    }
+    .ucc-seg-label {
+      font-size: 11px;
+    }
+    .ucc-pause {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>
+
+<script>
+  const DURATION = 7000;
+
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>("[data-ucc]").forEach((root) => {
+      if (root.dataset.uccReady) return;
+      root.dataset.uccReady = "1";
+      const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-ucc-slide]"));
+      const caps = Array.from(root.querySelectorAll<HTMLElement>("[data-ucc-cap]"));
+      const segs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ucc-go]"));
+      const pauseBtn = root.querySelector<HTMLButtonElement>("[data-ucc-pause]");
+      if (!slides.length || !segs.length) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let active = 0;
+      let manualPaused = reduce;
+      let offscreen = false;
+      let raf = 0;
+      let startedAt = 0;
+      let elapsed = 0;
+
+      const theme = () =>
+        document.documentElement.dataset.theme === "light" ? "light" : "dark";
+
+      function loadVideo(slide: HTMLElement) {
+        const v = slide.querySelector<HTMLVideoElement>(
+          `video[data-shot="${theme()}"]`,
+        );
+        if (!v) return null;
+        const src = v.dataset.src;
+        if (src && !v.getAttribute("src")) {
+          v.src = src;
+          v.load();
+        }
+        return v;
+      }
+
+      function syncVideos() {
+        slides.forEach((slide, i) => {
+          slide.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
+            const isActive = i === active && v.dataset.shot === theme();
+            if (!isActive) {
+              v.pause();
+              return;
+            }
+            if (!manualPaused && !offscreen) {
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        });
+        if (!manualPaused && !offscreen) {
+          const v = loadVideo(slides[active]!);
+          v?.play().catch(() => {});
+        }
+      }
+
+      function paintProgress(p: number) {
+        segs.forEach((seg, i) => {
+          const fill = seg.querySelector<HTMLElement>("[data-ucc-fill]");
+          if (!fill) return;
+          fill.style.transform = `scaleX(${i === active ? p : i < active ? 1 : 0})`;
+        });
+      }
+
+      function tick(now: number) {
+        if (manualPaused || offscreen) {
+          raf = 0;
+          return;
+        }
+        if (!startedAt) startedAt = now;
+        elapsed = now - startedAt;
+        const p = Math.min(1, elapsed / DURATION);
+        paintProgress(p);
+        if (p >= 1) {
+          go((active + 1) % slides.length);
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      function startClock() {
+        if (raf || manualPaused || offscreen) return;
+        startedAt = performance.now() - elapsed;
+        raf = requestAnimationFrame(tick);
+      }
+
+      function stopClock() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      }
+
+      function syncPauseButton() {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute("aria-pressed", manualPaused ? "true" : "false");
+        pauseBtn.setAttribute(
+          "aria-label",
+          manualPaused ? "Play carousel" : "Pause carousel",
+        );
+      }
+
+      function go(next: number) {
+        active = ((next % slides.length) + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("is-active", i === active);
+          slide.setAttribute("aria-hidden", i === active ? "false" : "true");
+        });
+        caps.forEach((cap, i) => cap.classList.toggle("is-active", i === active));
+        segs.forEach((seg, i) => {
+          const on = i === active;
+          seg.classList.toggle("is-active", on);
+          seg.setAttribute("aria-selected", on ? "true" : "false");
+          seg.tabIndex = on ? 0 : -1;
+        });
+        elapsed = 0;
+        startedAt = 0;
+        stopClock();
+        paintProgress(0);
+        syncVideos();
+        startClock();
+      }
+
+      segs.forEach((seg, i) => {
+        seg.addEventListener("click", () => go(i));
+        seg.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const dir = e.key === "ArrowRight" ? 1 : -1;
+            const next = (i + dir + slides.length) % slides.length;
+            go(next);
+            segs[next]?.focus();
+          }
+        });
+      });
+
+      pauseBtn?.addEventListener("click", () => {
+        manualPaused = !manualPaused;
+        syncPauseButton();
+        if (manualPaused) {
+          stopClock();
+          syncVideos();
+        } else {
+          startClock();
+          syncVideos();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopClock();
+          syncVideos();
+        } else {
+          startClock();
+          syncVideos();
+        }
+      });
+      if (typeof IntersectionObserver !== "undefined") {
+        new IntersectionObserver(
+          (entries) => {
+            offscreen = !entries[0]?.isIntersecting;
+            if (offscreen) {
+              stopClock();
+              syncVideos();
+            } else {
+              startClock();
+              syncVideos();
+            }
+          },
+          { threshold: 0.15 },
+        ).observe(root);
+      }
+      window.addEventListener("myne:themechange", () => syncVideos());
+
+      syncPauseButton();
+      paintProgress(0);
+      go(0);
+    });
+  }
+
+  initCarousels();
+  document.addEventListener("astro:page-load", initCarousels);
+</script>

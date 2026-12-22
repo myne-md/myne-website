@@ -48,33 +48,45 @@ const { ratio } = Astro.props;
     position: relative;
     width: 100%;
   }
-  /* The accent wash behind the frame: the same token the hero's cursor glow
-     uses, so the two read as one light source rather than two. */
   .shot__glow {
     position: absolute;
-    inset: -8% -14% 6% -12%;
+    inset: 12% 4% -6% 4%;
     pointer-events: none;
     background: radial-gradient(
-      58% 52% at 42% 44%,
-      rgb(var(--accent-rgb) / 0.12),
-      rgb(var(--accent-rgb) / 0.04) 52%,
-      transparent 76%
+      closest-side,
+      rgb(var(--glow) / 0.06),
+      transparent 72%
     );
+    filter: blur(26px);
   }
   .shot__window {
     position: relative;
-    border: 1px solid rgb(var(--line-rgb) / 0.16);
-    border-radius: var(--radius-3);
-    background: var(--paper-2);
-    overflow: hidden;
-    box-shadow: var(--shadow-3);
+    padding: 10px;
+    border: 1px solid var(--frame-line);
+    border-radius: 28px;
+    background: var(--frame-bg);
+    box-shadow:
+      inset 0 1px 0 var(--frame-hi),
+      var(--shadow-strong),
+      0 0 90px rgb(var(--glow) / 0.06);
   }
-  /* The capture's own top edge is the app's toolbar, so the surface starts at
-     the frame's inner edge with nothing drawn above it. */
   .shot__surface {
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    border-radius: 19px;
+    background: var(--surface);
+  }
+  @media (max-width: 560px) {
+    .shot__window {
+      padding: 6px;
+      border-radius: 20px;
+    }
+    .shot__surface {
+      border-radius: 14px;
+    }
   }
 </style>

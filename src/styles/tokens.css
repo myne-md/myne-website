@@ -1,31 +1,12 @@
 /* =========================================================================
    Myne: Color + Type Tokens.
 
-   The default (`:root`) is DARK, matching the brand register the whole site
-   ships in. `:root[data-theme="light"]` is the light theme, taken from the
-   canonical light ramp in the main repo's docs/design/colors_and_type.css.
-
-   Dark is the CSS default on purpose: a reader with JS off, or a first paint
-   before the theme script runs, gets the dark site rather than a flash of a
-   palette nobody asked for. The runtime writes the attribute explicitly,
-   data-theme="dark" or data-theme="light" (lib/theme.mjs applyTheme), and a
-   bare `:root` with no attribute is dark too, which is what the no-JS path
-   leaves in place.
-
-   Semantic aliases (--bg-*, --fg-*, --fg-display) are redeclared inside each
-   theme block rather than only once, because their mapping to the raw ramp is
-   NOT identical between themes: the dark ledger/guide have always drawn body
-   copy at --ink-2 (#c4c4c0) and display copy at --ink-1 (#e6e6e4), while the
-   light canon maps --fg-1 to --ink-1 and --fg-display to --ink-0. Sharing one
-   alias block would have moved every dark prose page's body text a step
-   brighter, which the theme switch is not allowed to do.
+   The default (`:root`) is DARK (AMOLED black), the brand register the site
+   ships in. `:root[data-theme="light"]` is the clean white light theme.
+   The 2026-12 redesign moved the palette from warm paper to AMOLED/white and
+   keeps the older semantic names (`--paper`, `--ink-*`, `--line-rgb`, ...)
+   mapped onto the new ramp so every page follows the same tokens.
    ========================================================================= */
-
-/* @font-face rules live in ./styles/fonts.css, self-hosted Inter +
-   JetBrains Mono (latin subset) bundled from @fontsource, no Google Fonts CDN.
-   That file is imported by LandingLayout, which every live page renders
-   through, so the families named below always resolve to the bundled webfonts
-   (with the system stack as fallback). */
 
 :root {
   /* -- Type families --------------------------------------------------- */
@@ -36,7 +17,7 @@
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   /* -- Type scale ----------------------------------------------------- */
-  --text-xs:    11px;
+  --text-xs:    12px;
   --text-sm:    13px;
   --text-base:  14px;
   --text-md:    16px;
@@ -46,50 +27,42 @@
   --text-3xl:   36px;
   --text-4xl:   48px;
 
-  --leading-tight:   1.15;
-  --leading-snug:    1.3;
+  --leading-tight:   1.05;
+  --leading-snug:    1.25;
   --leading-normal:  1.5;
   --leading-relaxed: 1.65;
   --leading-mono:    1.4;
 
-  --tracking-tight:  -0.015em;
+  --tracking-tight:  -0.03em;
   --tracking-normal: 0em;
   --tracking-wide:   0.02em;
-  --tracking-caps:   0.08em;
+  --tracking-caps:   0.04em;
 
   --weight-regular:  400;
   --weight-medium:   500;
   --weight-semibold: 600;
-  --weight-bold:     700;
+  --weight-bold:     600;
 
-  /* -- Color: DARK (default) -----------------------------------------
-     Exactly the ramp the site has always shipped. `--line-rgb` is the
-     single source for every hairline: the landing uses sixteen different
-     white alphas, so they are written `rgb(var(--line-rgb) / a)` and the
-     alpha survives the flip to light untouched. Same technique for
-     --accent-rgb (washes), --ink-rgb, --scrim-rgb and --particle-*-rgb. */
-  --paper:    #0a0a0a;
-  --paper-2:  #101010;
-  --paper-3:  #1a1a1a;
-  --ink-0:    #f2f2ef;
-  --ink-1:    #e6e6e4;
-  --ink-2:    #c4c4c0;
-  --ink-3:    #8a8a86;
-  --ink-4:    #54544f;
+  /* -- Color: DARK (AMOLED) ------------------------------------------- */
+  --paper:    #000000;
+  --paper-2:  #0d0d0c;
+  --paper-3:  #141413;
+  --ink-0:    #ebebe7;
+  --ink-1:    #ebebe7;
+  --ink-2:    #c2c2bd;
+  --ink-3:    #8f8f8a;
+  --ink-4:    #8f8f8a;
 
   --line-rgb: 255 255 255;
   --ink-rgb:  230 230 228;
-  --scrim-rgb: 10 10 10;
-  /* The page colour as a triple, for gradients/shadows that must FADE TO THE
-     PAGE rather than darken it: the hero's copy cloud, the glassy nav tint,
-     the 404 vignette. Distinct from --scrim-rgb, which is a true overlay and
-     stays dark in both themes. */
-  --paper-rgb: 10 10 10;
+  --scrim-rgb: 0 0 0;
+  --paper-rgb: 0 0 0;
 
   --line-1:   rgb(var(--line-rgb) / 0.1);
   --line-2:   rgb(var(--line-rgb) / 0.18);
   --line-3:   rgb(var(--line-rgb) / 0.3);
 
+  --bg:       var(--paper);
   --bg-1:     var(--paper);
   --bg-2:     var(--paper-2);
   --bg-3:     var(--paper-3);
@@ -98,19 +71,38 @@
   --fg-3:     var(--ink-3);
   --fg-display: var(--ink-1);
 
+  /* -- Redesign surface + ink tokens ----------------------------------- */
+  --surface:     #0d0d0c;
+  --surface-2:   #141413;
+  --surface-rgb: 13 13 12;
+  --line:        #1f1e1c;
+  --line-2:      #2c2b28;
+  --line-soft:   rgba(255, 255, 255, 0.07);
+  --text:        #ebebe7;
+  --text-2:      #c2c2bd;
+  --muted:       #8f8f8a;
+  --glow:        138 164 208;
+  --frame-bg:    #0b0b0c;
+  --frame-line:  rgba(255, 255, 255, 0.20);
+  --frame-hi:    rgba(255, 255, 255, 0.10);
+  --card-line:   rgba(255, 255, 255, 0.13);
+  --ghost-line:  rgba(255, 255, 255, 0.24);
+  --trust:       #a6a6a1;
+  --shadow-strong: 0 30px 90px rgba(0, 0, 0, 0.55);
+
   /* -- Color: accent (iron-blue) ------------------------------------- */
   --accent:        #8aa4d0;
   --accent-rgb:    138 164 208;
   --accent-hover:  #a6bce0;
   --accent-press:  #c0d2ee;
   --accent-soft:   rgb(var(--accent-rgb) / 0.12);
-  --accent-on:     #0a0a0a;
+  --accent-on:     #08090b;
 
   /* -- Color: state -------------------------------------------------- */
   --danger-rgb:    217 144 134;
   --danger:        rgb(var(--danger-rgb));
   --danger-soft:   rgb(var(--danger-rgb) / 0.12);
-  --warning-rgb:   194 163 94;
+  --warning-rgb:   216 183 106;
   --warning:       rgb(var(--warning-rgb));
   --warning-soft:  rgb(var(--warning-rgb) / 0.12);
   --success-rgb:   127 184 154;
@@ -120,20 +112,15 @@
   --info-soft:     var(--accent-soft);
 
   /* -- Color: selection + scrollbar + canvas ------------------------- */
-  --selection-bg: #e6e6e4;
-  --selection-fg: #0a0a0a;
-  --scrollbar-track: #0a0a0a;
-  --scrollbar-thumb: #2a2a2a;
-  --scrollbar-thumb-hover: #383838;
+  --selection-bg: #ebebe7;
+  --selection-fg: #000000;
+  --scrollbar-track: #000000;
+  --scrollbar-thumb: #2a2a28;
+  --scrollbar-thumb-hover: #3a3936;
 
-  /* RGB triples the hero canvas / cursor glow read at runtime (lib/theme.mjs
-     reads them with getComputedStyle) so the JS art follows the theme. */
   --particle-a-rgb: 232 231 225;
   --particle-b-rgb: 214 226 247;
   --particle-c-rgb: 236 235 231;
-  /* Blend mode for the cursor glow: `screen` lights a dark page up, `multiply`
-     darkens a light one; the same radial gradient needs the opposite operator
-     to stay visible. */
   --blend-glow: screen;
 
   --ring:        0 0 0 2px var(--bg-1), 0 0 0 4px var(--accent);
@@ -144,9 +131,9 @@
   --shadow-3: 0 8px 16px rgba(11,11,9,0.08), 0 16px 40px rgba(11,11,9,0.12);
 
   /* -- Geometry + motion (theme-independent) ------------------------- */
-  --radius-1: 3px;
-  --radius-2: 6px;
-  --radius-3: 10px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --radius-3: 20px;
   --radius-pill: 999px;
 
   --space-0:  0;
@@ -165,94 +152,42 @@
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 260ms;
-  /* The site's expressive half. `--ease-standard` and friends above are the
-     CHROME curve: state changes on a control, where anything springy reads as
-     lag. These are the curves for things that arrive: a section entering, a
-     card landing, a route swapping. Two different jobs, so two different
-     tokens rather than one curve asked to do both. */
   --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring:    cubic-bezier(0.34, 1.32, 0.64, 1);
   --duration-enter: 620ms;
   --duration-exit:  320ms;
 
-  /* -- Chrome metrics (theme-independent) -----------------------------
-     One number per chrome dimension. They are tokens rather than literals
-     because they have to AGREE: the fixed bar's height, the distance from
-     the top of the document to a page's first line, and the sticky offset
-     the guide's sidebar and rail use are three spellings of the same
-     measurement.
-
-     The failure when they disagree is measured, not theoretical. The bar
-     was 55px on the landing and 68px on the guide (its search button is 32px
-     where ThemeToggle's own negative margin pulled the other routes' row
-     back to 19px), so the gap under the bar changed on every navigation. And
-     the guide pinned its sidebar at `top: 84px` while the page's own top
-     offset was 96px, so the sidebar slid up 12px the moment the reader began
-     to scroll, before its sticky behaviour had anything to do.
-
-     `--gutter` and `--content-max` are here for the same reason: the bar,
-     the footer and every section have to land their edges on one line. */
-  --nav-h:       60px;
-  /* Derived, not restated: the comment above names this pair as the failure when
-     they disagree, and two independent literals is how they disagree. */
+  /* -- Chrome metrics (theme-independent) ----------------------------- */
+  --nav-h:       72px;
   --page-top:    calc(var(--nav-h) + 44px);
   --gutter:      28px;
   --content-max: 1280px;
 
-  /* -- Device-frame colours (theme-independent, deliberately) ----------
-     The marketing frames in `AppShowcase.astro` draw a phone around a CAPTURE
-     of the app, and every capture is the app's dark palette. So this group is
-     fixed in both themes on purpose: a frame that followed the page would draw
-     a light bezel around a dark screen the moment a reader chose the light
-     theme.
-
-     The three macOS traffic-light colours were here too, for the window strip
-     the hero used to draw above the capture. That strip is gone (a capture is
-     not a window), and the colours went with it rather than sitting here
-     waiting for a caller. */
   --phone-bg:   #181816;
   --phone-line: #262624;
 }
 
 /* =========================================================================
-   Light theme: the canonical light ramp, opted into by lib/theme.mjs
-   setting data-theme="light" on <html>. `--line-*` inherit from the dark
-   block and resolve against the light `--line-rgb` (custom-property
-   substitution is lazy, so they do not need restating).
+   Light theme: clean white, opted into by lib/theme.mjs setting
+   data-theme="light" on <html>.
    ========================================================================= */
 :root[data-theme="light"] {
-  --paper:    #fbfbfa;
-  --paper-2:  #f4f4f2;
-  --paper-3:  #ecebe7;
-  --ink-0:    #0b0b09;
+  --paper:    #ffffff;
+  --paper-2:  #f5f5f6;
+  --paper-3:  #eeeef1;
+  --ink-0:    #1a1a17;
   --ink-1:    #1a1a17;
   --ink-2:    #3a3934;
-  --ink-3:    #6b6a64;
-  --ink-4:    #5f5e58;
-  /* --ink-4 is the muted step and carries real text (footer links, guide
-     breadcrumb and updated line, small captions), so the light value is tuned
-     to clear WCAG AA on --paper (#fbfbfa) AND on the tinted surfaces those
-     labels actually sit on. --paper-2, --paper-3 and the accent wash a chip
-     takes when it is selected. The first value here, #6f6e68, was measured
-     against --paper alone and landed at 4.35:1 on the selected chip's
-     --accent-soft and 4.46:1 on a card's --paper-2, both under AA. The dark
-     value stays the shipped #54544f: the dark look is not allowed to move, and
-     that contrast is pre-existing rather than new.
+  --ink-3:    #66665f;
+  --ink-4:    #66665f;
 
-     DIVERGENCE, stated rather than silent: `--warning-rgb` below is darker than
-     the main repo's `docs/design/colors_and_type.css`, which still declares the
-     old one. The screen side is right on the merits (it cleared AA only after
-     the change), and the canon owes that value in the main repo, which this
-     branch cannot edit. `--ink-4` itself has NO canon counterpart: the canon's
-     ink ramp ends at ink-3, and this fourth step is website-local, so there is
-     nothing there for the light value to diverge from. */
-
-  --line-rgb:  11 11 9;
+  --line-rgb:  22 22 20;
   --ink-rgb:   26 26 23;
-  --scrim-rgb: 11 11 9;
-  --paper-rgb: 251 251 250;
+  --scrim-rgb: 0 0 0;
+  --paper-rgb: 255 255 255;
 
+  --bg:       var(--paper);
   --bg-1:     var(--paper);
   --bg-2:     var(--paper-2);
   --bg-3:     var(--paper-3);
@@ -260,6 +195,24 @@
   --fg-2:     var(--ink-2);
   --fg-3:     var(--ink-3);
   --fg-display: var(--ink-0);
+
+  --surface:     #f5f5f6;
+  --surface-2:   #eeeef1;
+  --surface-rgb: 245 245 246;
+  --line:        #e5e5e9;
+  --line-2:      #d3d3d9;
+  --line-soft:   rgba(22, 22, 20, 0.07);
+  --text:        #1a1a17;
+  --text-2:      #3a3934;
+  --muted:       #66665f;
+  --glow:        44 74 122;
+  --frame-bg:    #f7f7f8;
+  --frame-line:  #d8d8de;
+  --frame-hi:    rgba(255, 255, 255, 0.85);
+  --card-line:   #e1e1e6;
+  --ghost-line:  #b0b0ba;
+  --trust:       #5b5b55;
+  --shadow-strong: 0 30px 80px rgba(24, 28, 40, 0.12);
 
   --accent:        #2c4a7a;
   --accent-rgb:    44 74 122;
@@ -271,11 +224,7 @@
   --danger-rgb:    138 42 35;
   --danger:        rgb(var(--danger-rgb));
   --danger-soft:   #f5e7e5;
-  /* Darker than the canon's #8a6a1f, which was measured on --paper only: the
-     comparison table's `partial` cell sits on a tinted row and read 4.04:1 at
-     12px. Same treatment as --ink-4 above, and it is the one colour of the
-     three state steps that carries small text on a tinted ground. */
-  --warning-rgb:   116 87 20;
+  --warning-rgb:   122 93 23;
   --warning:       rgb(var(--warning-rgb));
   --warning-soft:  #f5efde;
   --success-rgb:   47 96 72;
@@ -285,8 +234,8 @@
   --info-soft:     var(--accent-soft);
 
   --selection-bg: #1a1a17;
-  --selection-fg: #fbfbfa;
-  --scrollbar-track: #fbfbfa;
+  --selection-fg: #ffffff;
+  --scrollbar-track: #ffffff;
   --scrollbar-thumb: #c8c7c1;
   --scrollbar-thumb-hover: #a3a29c;
 
@@ -307,20 +256,7 @@
    Semantic type styles
    ========================================================================= */
 
-/* =========================================================================
-   Marketing shots: one capture per theme, one painted.
-   `AppShowcase.astro` renders each app screenshot twice, the app's own light
-   palette and its own dark one, captured from the same build, and this pair of
-   rules decides which one is a box at all. Two reasons it is here rather than in
-   that component's scoped style: the theme is an attribute on `html`, which a
-   scoped selector can only reach through `:global(...)` and the client-side CSS
-   pipeline DROPPED that form (served HTML carried both rules, the running
-   document carried neither, and a dark and a light capture painted on top of
-   each other); and `display: none` rather than a script that swaps `src`, so the
-   choice is made during the pre-paint pass and the wrong theme never flashes.
-   A hidden lazy image is also never fetched, so a dark reader pays for one set
-   of bytes and only fetches the other if they switch.
-   ========================================================================= */
+/* Marketing shots: one capture per theme, one painted. */
 html[data-theme="light"] [data-shot="dark"] {
   display: none;
 }
@@ -399,9 +335,8 @@ html:not([data-theme="light"]) [data-shot="light"] {
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
   letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
   font-weight: var(--weight-semibold);
-  color: var(--fg-3);
+  color: var(--accent);
 }
 
 .t-mono {

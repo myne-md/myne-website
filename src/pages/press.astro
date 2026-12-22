@@ -95,19 +95,19 @@ const MILESTONES = [
 ];
 
 const cardStyle =
-  "border:1px solid rgb(var(--line-rgb) / 0.12);border-radius:12px;padding:20px;background:var(--paper-2);";
-const eyebrow = "font-size:11px;color:var(--accent);margin-bottom:12px;";
+  "border:1px solid var(--card-line);border-radius:20px;padding:22px;background:var(--surface);";
+const eyebrow = "font-size:12px;font-weight:600;color:var(--accent);margin-bottom:12px;";
 const h2 =
-  "font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;";
+  "font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-0.028em;line-height:1.1;color:var(--text);";
 const body =
-  "margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-3);";
-const sectionStyle = "padding:44px var(--gutter);border-top:1px solid rgb(var(--line-rgb) / 0.12);";
-const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;";
+  "margin-top:12px;font-size:15px;line-height:1.7;color:var(--text-2);";
+const sectionStyle = "padding:48px var(--gutter);border-top:1px solid var(--line-soft);";
+const mono = "font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;";
 ---
 
 <LandingLayout title={title} description={description} canonical={canonical} ogImage={ogImage}>
   <div
-    style="font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink-1);background:var(--paper);min-height:100vh;"
+    style="font-family:var(--font-sans);color:var(--text);background:var(--bg);min-height:100vh;"
   >
     <GlassNav active="press" />
 
@@ -116,19 +116,19 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
       <div style="max-width:820px;margin:0 auto;">
         <div class="mono up" style={eyebrow}>Press</div>
         <h1
-          style="font-size:clamp(34px,5vw,58px);line-height:1.0;font-weight:700;letter-spacing:-0.035em;"
+          style="font-size:clamp(36px,5vw,60px);line-height:1.0;font-weight:600;letter-spacing:-0.038em;color:var(--text);"
         >
           What to call it, and what to
           <br />put next to your words.
         </h1>
-        <p style="margin-top:22px;max-width:66ch;font-size:16px;line-height:1.65;color:var(--ink-3);">
+        <p style="margin-top:22px;max-width:66ch;font-size:17px;line-height:1.65;color:var(--text-2);">
           Descriptions you can copy, the facts at a glance, stills of the real
           product, and the marks with their terms. Everything here is either
           dated or checkable against the tagged source in the repository.
         </p>
-        <p style="margin-top:14px;font-size:13px;line-height:1.7;color:var(--ink-4);">
+        <p style="margin-top:14px;font-size:13px;line-height:1.7;color:var(--muted);">
           Writing about it and want to check a claim first? Mail{" "}
-          <a href="mailto:press@myne.md" style="color:var(--accent);text-decoration:none;">press@myne.md</a>.
+          <a href="mailto:press@myne.md" style="color:var(--accent);">press@myne.md</a>.
         </p>
       </div>
     </section>
@@ -151,7 +151,7 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
             BOILERPLATE.map((entry) => (
               <div style={cardStyle} data-boilerplate={entry.id}>
                 <div style="display:flex;align-items:center;gap:12px;">
-                  <span class="mono up" style={`${mono}color:var(--ink-4);`}>{entry.label}</span>
+                  <span class="mono up" style={`${mono}color:var(--muted);`}>{entry.label}</span>
                   <button
                     type="button"
                     class="press-copy mono up"
@@ -179,42 +179,42 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
         <div class="mono up" style={eyebrow}>At a glance</div>
         <h2 style={h2}>The facts, with nothing behind them.</h2>
         <dl class="press-facts" style="margin-top:22px;display:grid;grid-template-columns:10ch 1fr;gap:10px 18px;font-size:14px;line-height:1.6;">
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Product</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Product</dt>
           <dd style="margin:0;color:var(--ink-2);">A local-first, end-to-end encrypted notes app.</dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Platforms</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Platforms</dt>
           <dd style="margin:0;color:var(--ink-2);">
             macOS 11 or later (Apple Silicon), Windows 10 or later (x86_64), Linux
             (x86_64 and arm64), iOS, Android, and a browser client.
           </dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Licence</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Licence</dt>
           <dd style="margin:0;color:var(--ink-2);">
             AGPL-3.0-only for the application, CC-BY-4.0 for the specifications, so an
             independent client can be built from them.
           </dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Status</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Status</dt>
           <dd style="margin:0;color:var(--ink-2);">Alpha. Expect rough edges.</dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>First release</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>First release</dt>
           <dd style="margin:0;color:var(--ink-2);">1 August 2026 (v0.1.0).</dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Current</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Current</dt>
           <dd style="margin:0;color:var(--ink-2);">
             v0.19.0, tagged in the source repository.
           </dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Self-hosting</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Self-hosting</dt>
           <dd style="margin:0;color:var(--ink-2);">
             The sync server is open source and runs on a machine you control; the
             vault is a folder of files, so leaving with your notes is copying it.
           </dd>
 
-          <dt class="mono up" style={`${mono}color:var(--ink-4);`}>Contact</dt>
+          <dt class="mono up" style={`${mono}color:var(--muted);`}>Contact</dt>
           <dd style="margin:0;color:var(--ink-2);">
-            <a href="mailto:press@myne.md" style="color:var(--accent);text-decoration:none;">press@myne.md</a>{" "}
-            for press, <a href="/security/" style="color:var(--accent);text-decoration:none;">security@myne.md</a> for vulnerabilities.
+            <a href="mailto:press@myne.md" style="color:var(--accent);">press@myne.md</a>{" "}
+            for press, <a href="/security/" style="color:var(--accent);">security@myne.md</a> for vulnerabilities.
           </dd>
         </dl>
       </div>
@@ -228,12 +228,12 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
         <ul style="margin-top:22px;list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;">
           {MILESTONES.map((m) => (
             <li style="display:grid;grid-template-columns:16ch 1fr;gap:18px;font-size:14px;line-height:1.65;">
-              <span class="mono" style="color:var(--ink-4);font-size:11px;">{m.date}</span>
+              <span class="mono" style="color:var(--muted);font-size:11px;">{m.date}</span>
               <span style="color:var(--ink-2);">{m.what}</span>
             </li>
           ))}
           <li style="display:grid;grid-template-columns:16ch 1fr;gap:18px;font-size:14px;line-height:1.65;">
-            <span class="mono" style="color:var(--ink-4);font-size:11px;">source-only</span>
+            <span class="mono" style="color:var(--muted);font-size:11px;">source-only</span>
             <span style="color:var(--ink-2);">
               v0.19.0 is the current source release. Build it from the tagged
               tree; no installers are published.
@@ -263,7 +263,7 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
                 style="width:100%;height:auto;border-radius:8px;border:1px solid rgb(var(--line-rgb) / 0.12);"
               />
               <div style="margin-top:12px;font-size:13px;font-weight:600;color:var(--ink-1);">{still.label}</div>
-              <div class="mono" style="margin-top:4px;font-size:10px;color:var(--ink-4);">{still.note}</div>
+              <div class="mono" style="margin-top:4px;font-size:10px;color:var(--muted);">{still.note}</div>
               <div style="margin-top:10px;display:flex;gap:14px;">
                 <a class="mono up" href={`/app/${still.name}.webp`} style="font-size:9.5px;color:var(--accent);text-decoration:none;">dark ↓</a>
                 {still.name !== "p-encryption" && (
@@ -293,7 +293,7 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
           {BRAND.map((asset) => (
             <a href={asset.href} style={`${cardStyle}display:block;text-decoration:none;`}>
               <div style="font-size:14px;font-weight:600;color:var(--ink-1);">{asset.label}</div>
-              <div class="mono" style="margin-top:6px;font-size:10px;color:var(--ink-4);">{asset.note}</div>
+              <div class="mono" style="margin-top:6px;font-size:10px;color:var(--muted);">{asset.note}</div>
               <div class="mono up" style="margin-top:12px;font-size:9.5px;color:var(--accent);">download ↓</div>
             </a>
           ))}
@@ -301,7 +301,7 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
 
         <div style="margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
           <div style={cardStyle}>
-            <div class="mono up" style={`${mono}color:var(--ink-4);`}>You may, without asking</div>
+            <div class="mono up" style={`${mono}color:var(--muted);`}>You may, without asking</div>
             <ul style="margin:12px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">
               <li>Use the marks to refer to Myne, in articles, reviews, tutorials and talks.</li>
               <li>Reproduce a mark unmodified to link to or illustrate the project.</li>
@@ -309,7 +309,7 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
             </ul>
           </div>
           <div style={cardStyle}>
-            <div class="mono up" style={`${mono}color:var(--ink-4);`}>Ask first</div>
+            <div class="mono up" style={`${mono}color:var(--muted);`}>Ask first</div>
             <ul style="margin:12px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.7;color:var(--ink-2);">
               <li>Using a mark, or a similar name, for another product, service or domain.</li>
               <li>Implying endorsement or official status that does not exist.</li>
@@ -318,10 +318,10 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
             </ul>
           </div>
         </div>
-        <p style="margin-top:16px;font-size:12px;line-height:1.7;color:var(--ink-4);">
+        <p style="margin-top:16px;font-size:12px;line-height:1.7;color:var(--muted);">
           These are common-law marks asserted through use; Myne holds no
           registered trademark. Unsure about a use? Ask{" "}
-          <a href="mailto:press@myne.md" style="color:var(--accent);text-decoration:none;">press@myne.md</a>{" "}
+          <a href="mailto:press@myne.md" style="color:var(--accent);">press@myne.md</a>{" "}
           and it is answered before your piece runs, not after.
         </p>
       </div>
@@ -333,13 +333,13 @@ const mono = "font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace
         <div class="mono up" style={eyebrow}>Contact</div>
         <h2 style={h2}>One address.</h2>
         <p style={body}>
-          <a href="mailto:press@myne.md" style="color:var(--accent);text-decoration:none;font-size:16px;">press@myne.md</a>
+          <a href="mailto:press@myne.md" style="color:var(--accent);font-size:16px;">press@myne.md</a>
           — for interviews, a claim you want checked, a build you cannot install,
           or a screenshot you would like from a surface that is not here yet.
         </p>
-        <p style="margin-top:10px;font-size:13px;line-height:1.7;color:var(--ink-4);">
+        <p style="margin-top:10px;font-size:13px;line-height:1.7;color:var(--muted);">
           Vulnerabilities do not go to that address: report them through{" "}
-          <a href="/security/" style="color:var(--accent);text-decoration:none;">/security</a>,
+          <a href="/security/" style="color:var(--accent);">/security</a>,
           which reaches the same people with the right urgency.
         </p>
       </div>

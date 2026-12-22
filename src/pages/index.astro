@@ -2,231 +2,162 @@
 import LandingLayout from "../layouts/LandingLayout.astro";
 import GlassNav from "../components/GlassNav.astro";
 import AppShowcase from "../components/AppShowcase.astro";
+import UseCaseCarousel from "../components/UseCaseCarousel.astro";
 import FeaturesBento from "../components/FeaturesBento.astro";
-import VaultListing from "../components/VaultListing.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import Icon from "../components/Icon.astro";
 import { absoluteOg } from "../lib/og";
 
-const title = "Myne — Your notes. Sealed.";
+const title = "Myne | Your notes. Sealed.";
 const description =
-  "Myne is a privacy-first markdown notes app that encrypts every byte before it leaves your device, asks for no email, and stores only ciphertext at rest — quietly, by default.";
+  "Myne is a privacy-first markdown notes app that encrypts every byte before it leaves your device, asks for no email, and stores only ciphertext at rest, quietly by default.";
 const ogImage = absoluteOg("home", Astro.site!);
 
+const features = [
+  {
+    title: "Yours in plain files.",
+    body: "Every note opens in any editor. Export the whole vault whenever you like.",
+    href: "/features/",
+    cta: "See what you get",
+    dark: "/app/p-portable.webp",
+    light: "/app/p-portable-light.webp",
+    alt: "The export menu open over a note in Myne.",
+    reverse: false,
+  },
+  {
+    title: "Notes that connect.",
+    body: "Backlinks, unlinked mentions and a map of your vault, built in.",
+    href: "/features/#graph",
+    cta: "See the graph",
+    dark: "/app/p-graph.webp",
+    light: "/app/p-graph-light.webp",
+    alt: "The graph view of a vault, with notes as dots and links as lines.",
+    reverse: true,
+  },
+  {
+    title: "Markdown that keeps up.",
+    body: "Code, diagrams, checklists and links, rendered as you write.",
+    href: "/features/",
+    cta: "See the editor",
+    dark: "/app/p-markdown.webp",
+    light: "/app/p-markdown-light.webp",
+    alt: "A note with a rendered flowchart in the Myne editor.",
+    reverse: false,
+  },
+];
+
+const cmpRows: [string, string, string, string, string, string][] = [
+  ["Encrypted by default", "yes", "no", "yes", "no", "yes"],
+  ["Encrypts titles and structure too", "yes", "no", "yes", "partial", "yes"],
+  ["Plain markdown files", "yes", "yes", "no", "no", "no"],
+  ["Backlinks and graph, built in", "yes", "yes", "partial", "no", "partial"],
+  ["Live co-editing, built in", "yes", "no", "no", "no", "no"],
+  ["Audio recording with transcription", "partial", "no", "no", "no", "no"],
+  ["No email at signup", "yes", "yes", "partial", "yes", "no"],
+  ["User-held recovery, no reset", "yes", "partial", "partial", "partial", "partial"],
+  ["Zero-knowledge sync", "partial", "partial", "yes", "partial", "yes"],
+  ["Self-hostable sync", "partial", "no", "yes", "yes", "partial"],
+  ["Open-source full stack", "yes", "no", "yes", "yes", "yes"],
+  ["One integrated app", "yes", "yes", "yes", "yes", "yes"],
+  ["No plaintext mode for notes", "yes", "no", "yes", "no", "yes"],
+  ["No feature paywall", "yes", "yes", "partial", "yes", "partial"],
+];
 ---
 
 <LandingLayout title={title} description={description} ogImage={ogImage}>
-  <div
-    data-root
-    style="font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink-1);background:var(--paper);overflow-x:clip;"
-  >
-    <!-- Cursor glow: a soft light that follows the pointer everywhere except
-         the hero, whose own 01 field already carries the glow.
-
-         Turned DOWN deliberately (was 0.06 / 0.022 at 460px). At that strength
-         it read as a haze over the comparison table and the FAQ, which are the
-         two surfaces on this page a reader has to actually read; `screen` over
-         dark lifts black text's surroundings and the table's hairlines washed
-         out. The light is now a hint that the page is alive, not a lens. -->
-    <div
-      data-cursorglow
-      style="position:fixed;top:0;left:0;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:70;opacity:0;transform:translate3d(-9999px,-9999px,0) translate(-50%,-50%);background:radial-gradient(circle closest-side, rgb(var(--particle-c-rgb) / 0.018), rgb(var(--particle-c-rgb) / 0.006) 45%, transparent 70%);mix-blend-mode:var(--blend-glow);transition:opacity .35s ease;"
-    ></div>
-    <!-- TOP BAR -->
+  <div class="landing" data-root>
     <GlassNav active="home" spy />
 
-    <!-- ===================== HERO ===================== -->
-    <!-- The copy keeps its column and the empty right half now carries the
-         product: the desktop app in a window with the phone beside it, both
-         frames captured from the running clients (AppShowcase.astro says where).
-         The section's own height is left to its content — it used to be a fixed
-         100vh on the inner box, which cannot hold the shot once the grid stacks
-         on a phone. -->
-    <section
-      id="top"
-      style="position:relative;min-height:100vh;overflow:hidden;padding:0 var(--gutter);"
-    >
-      <canvas
-        data-noise
-        style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;opacity:0.9;-webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 100%);mask-image:linear-gradient(to bottom,#000 52%,transparent 100%);"
-      ></canvas>
-      <div class="hero-inner">
-        <div class="hero-grid">
-          <div class="hero-copy" style="position:relative;">
-            <h1
-              class="up"
-              style="font-size:clamp(40px,5.6vw,82px);line-height:0.96;font-weight:800;letter-spacing:-0.01em;"
-            >
-              Your notes.<br /><span class="mono" data-sealed>Sealed</span>.
-            </h1>
-            <p
-              class="mono"
-              style="margin-top:22px;max-width:46ch;font-size:13px;line-height:1.7;color:var(--ink-3);"
-            >
-              Myne is a privacy-first markdown notes app that encrypts every byte
-              before it leaves your device, asks for no email, and stores only
-              ciphertext at rest — quietly, by default.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;">
-              <a
-                href="https://github.com/myne-md/myne"
-                class="up"
-                style="background:var(--ink-1);color:var(--paper);text-decoration:none;padding:13px 22px;font-size:11px;font-weight:700;letter-spacing:0.08em;"
-                >Build from source</a
-              >
-              <a
-                href="/spec/"
-                class="up"
-                style="background:transparent;color:var(--ink-1);text-decoration:none;padding:13px 22px;font-size:11px;font-weight:700;letter-spacing:0.08em;border:1px solid rgb(var(--line-rgb) / 0.2);"
-                >Read the spec</a
-              >
-            </div>
-          </div>
-
-          <AppShowcase
-            dark="/app/desktop.webp"
-            light="/app/desktop-light.webp"
-            eager
-            alt="The Myne desktop app with a note open in the editor, the note list and folders beside it on the left, and the note's links and backlinks on the right."
-            phone={{
-              dark: "/app/phone.webp",
-              light: "/app/phone-light.webp",
-              alt: "Myne on a phone: a note with tags and a to-do list.",
-            }}
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== MANIFESTO (pinned word reveal) ===================== -->
-    <section data-manifesto style="position:relative;height:300vh;background:var(--paper);">
-      <div
-        style="position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 6vw;"
-      >
-        <h2
-          class="mono"
-          style="font-size:clamp(26px,4.6vw,62px);line-height:1.28;font-weight:500;letter-spacing:-0.01em;max-width:20ch;text-align:left;"
-          data-words
-        >
-          We can't read your notes. The server can't. We didn't build a way to.
-          That is the entire point.
-        </h2>
-      </div>
-    </section>
-
-    <!-- ===================== FEATURES (bento) ===================== -->
-    <!-- Sits directly below the manifesto, so the reader meets what the app
-         does before the comparison. It carries its own responsive rules; the
-         page's mobile block below leaves it alone.
-         The "How it works" section (a wireframe globe plus the four-step
-         pipeline) used to sit here and was deleted: all four steps restated
-         claims the bento's Encryption and Sync server cards already make in
-         the same words, and the page carried three copies of "the server holds
-         ciphertext". The concrete KDF parameters it was the only place to
-         state live in /spec/, which the hero links. -->
-    <FeaturesBento />
-
-    <!-- ===================== COMPARISON ===================== -->
-    <section id="capab" style="padding:100px var(--gutter);">
-      <div style="max-width:var(--content-max);margin:0 auto;">
-        <div data-motion="rise" style="max-width:620px;margin-bottom:40px;">
-          <span class="mono up" style="font-size:11px;color:var(--ink-3);"
-            >Why not the workarounds</span
-          >
-          <h2
-            style="margin-top:14px;font-size:clamp(28px,3.8vw,50px);font-weight:600;letter-spacing:-0.03em;line-height:1.04;"
-          >
-            The stack you're duct-taping, in one app.
-          </h2>
-        </div>
-        <div data-motion="clip" class="cmp-scroll" tabindex="0" role="region" aria-label="Feature comparison, scrollable">
-        <div
-          class="cmp-card"
-          style="border:1px solid rgb(var(--line-rgb) / 0.12);border-radius:12px;overflow:hidden;background:var(--paper-2);"
-        >
-          {/* A real table, not a grid of divs. The cells are ticks, crosses and
-              "partial" with no text of their own, so a screen reader can only
-              make sense of them through row and column association; the div grid
-              this replaced announced 78 cells in one stream. `table-layout:
-              fixed` plus the colgroup is what keeps the label column at twice
-              the width of each tool column, which the old inline
-              grid-template-columns did by hand. */}
-          <table class="cmp-table">
-            <caption class="cmp-sr">
-              Feature comparison: Myne against Obsidian, Standard Notes, Joplin
-              and Notesnook, at each tool's default configuration.
-            </caption>
-            <colgroup>
-              <col style="width:33.334%" />
-              <col span="5" style="width:13.333%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col"><span class="cmp-sr">Feature</span></th>
-                <th scope="col" class="is-myne">Myne</th>
-                <th scope="col">Obsidian</th>
-                <th scope="col">Standard Notes</th>
-                <th scope="col">Joplin</th>
-                <th scope="col">Notesnook</th>
-              </tr>
-            </thead>
-            <tbody data-cmp-rows></tbody>
-          </table>
-        </div>
-        </div>
-        <p class="mono" style="margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--ink-4);max-width:90ch;">
-          Each tool is judged at its <strong>default configuration</strong>, from
-          its own documentation, in October 2026.{" "}
-          <span style="color:var(--warning);">Partial</span> means a claim that
-          holds with a condition, or one Myne still owes: on the Myne column those
-          are zero-knowledge sync (in hardening, on a server you run yourself,
-          since Myne offers no hosted instance), self-hosted sync (built and run
-          from source), and meeting recording (behind Developer mode while its
-          capture path is verified). No vendor here publishes a reproducible
-          build, so that is not scored.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================== FAQ ===================== -->
-    <section id="commit" style="padding:96px var(--gutter);">
-      <div
-        class="faq-grid"
-        style="max-width:var(--content-max);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:start;"
-      >
-        <div data-motion="rise">
-          <h2
-            style="font-size:clamp(30px,4vw,56px);font-weight:700;letter-spacing:-0.03em;line-height:1.02;"
-          >
-            Frequently asked<br /><span style="color:var(--ink-4);"
-              >questions</span
-            >
-          </h2>
-          <p
-            style="margin-top:20px;font-size:14px;line-height:1.7;color:var(--ink-3);"
-          >
-            No vault is worth much if you can't understand it. Straight answers,
-            including the uncomfortable ones.
+    <main>
+      <section class="hero" id="top">
+        <canvas id="cursor-cipher" aria-hidden="true"></canvas>
+        <div class="wrap hero-inner">
+          <h1 class="hero-title" aria-label="Your notes. Sealed.">
+            Your notes. <span class="sealed" id="sealed">Sealed.</span>
+          </h1>
+          <p class="hero-sub">
+            A quiet markdown notes app that encrypts every note before it leaves
+            your device. No email, no analytics, and the server only ever holds
+            ciphertext.
           </p>
-          <!-- The column is a whole half of the row now, so it carries more than
-               a heading and a line of copy. This is the one exit: a reader who
-               is here has a question, and the guide is where the answer is
-               written out with screenshots rather than in one paragraph. -->
-          <div class="faq-guide">
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/user-guide/getting-started/install/"
+              >Get started</a
+            >
+            <a class="btn btn-ghost" href="#features">See how it works</a>
+          </div>
+          <div class="hero-stage">
+            <UseCaseCarousel />
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-label="Features">
+        <div class="wrap">
+          {features.map((f) => (
+            <article class:list={["feature", f.reverse && "reverse"]}>
+              <div class="feature-copy">
+                <h2>{f.title}</h2>
+                <p>{f.body}</p>
+                <a class="link" href={f.href}>
+                  {f.cta}
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"
+                    ><path
+                      d="M5 12h13M12 5l7 7-7 7"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"></path></svg
+                  >
+                </a>
+              </div>
+              <div class="visual">
+                <AppShowcase dark={f.dark} light={f.light} alt={f.alt} w={1400} h={916} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="manifesto" data-manifesto aria-label="Privacy statement">
+        <div class="manifesto-pin">
+          <h2
+            class="quote"
+            data-words
+            aria-label="We can't read your notes. The server can't. We didn't build a way to."
+          >
+            We can't read your notes. The server can't. We didn't build a way to.
+          </h2>
+        </div>
+      </section>
+
+      <FeaturesBento />
+
+      <section class="mobile" aria-label="Mobile app">
+        <div class="wrap mobile-inner">
+          <div class="mobile-copy">
+            <span class="mobile-eyebrow">Mobile</span>
+            <h2>The same vault, in your pocket.</h2>
             <p>
-              The user guide takes the same ground step by step: your first
-              unlock, a note from nothing, turning sync on, and getting the whole
-              vault back out as plain files.
+              Myne runs on iOS, Android and the web, and on macOS, Windows and Linux. Open the
+              same sealed notes on your phone, read them offline, and sync ciphertext through a
+              server you choose. Nothing is decrypted on the way.
             </p>
-            <a class="faq-guide__go" href="/user-guide/getting-started/welcome/">
-              <span>Open the user guide</span>
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
+            <div class="platform-row" aria-label="Supported platforms">
+              <span>iOS</span>
+              <span>Android</span>
+              <span>Web</span>
+              <span>macOS</span>
+              <span>Windows</span>
+              <span>Linux</span>
+            </div>
+            <a class="link" href="/user-guide/getting-started/install/">
+              See the mobile guide
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"
                 ><path
                   d="M5 12h13M12 5l7 7-7 7"
+                  fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
@@ -234,687 +165,1270 @@ const ogImage = absoluteOg("home", Astro.site!);
               >
             </a>
           </div>
-          <p
-            class="mono"
-            style="margin-top:22px;font-size:12px;line-height:1.6;color:var(--ink-4);"
-          >
-            Still have a question?<br />
-            <a
-              href="mailto:info@myne.md"
-              style="color:var(--accent);text-decoration:none;"
-              >info@myne.md</a
-            >
-          </p>
-        </div>
-        <div data-faq></div>
-      </div>
-    </section>
-
-    <!-- ===================== CTA ===================== -->
-    <section id="contact" style="padding:90px var(--gutter) 60px;">
-      <div
-        data-motion="rise"
-        class="cta-grid"
-        style="max-width:var(--content-max);margin:0 auto;border:1px dashed rgb(var(--line-rgb) / 0.2);padding:56px 48px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;"
-      >
-        <div>
-          <h2
-            class="up"
-            style="font-size:clamp(26px,3.4vw,46px);line-height:1.02;font-weight:700;"
-          >
-            Write like no one's watching.<br />Because no one else can read a word.
-          </h2>
-          <p
-            style="margin-top:16px;max-width:46ch;font-size:12.5px;line-height:1.7;color:var(--ink-3);"
-          >
-            Your notes deserve more than a privacy policy. In Myne the
-            encryption is always on, and it never asks you to do anything.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;">
-            <a
-              href="/spec/"
-              class="up"
-              style="background:var(--ink-1);color:var(--paper);text-decoration:none;padding:13px 22px;font-size:11px;font-weight:700;letter-spacing:0.08em;"
-              >Read the spec</a
-            >
-            <a
-              href="https://github.com/myne-md"
-              class="up"
-              style="background:transparent;color:var(--ink-1);text-decoration:none;padding:13px 22px;font-size:11px;font-weight:700;letter-spacing:0.08em;border:1px solid rgb(var(--line-rgb) / 0.2);"
-              >View source</a
-            >
+          <div class="phone-stage">
+            <div class="phone-frame">
+              <img
+                src="/app/phone.webp"
+                data-shot="dark"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+                alt="Myne on a phone: a note with tags and a to-do list."
+              />
+              <img
+                src="/app/phone-light.webp"
+                data-shot="light"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+                alt="Myne on a phone: a note with tags and a to-do list."
+              />
+            </div>
           </div>
         </div>
-        <VaultListing />
-      </div>
-    </section>
+      </section>
 
-    <!-- ===================== FOOTER ===================== -->
+      <section class="compare" id="compare" aria-label="Comparison">
+        <div class="wrap">
+          <div class="compare-inner">
+            <div class="sec-head">
+              <h2>How it compares.</h2>
+              <p>Default settings, checked against each project's own documentation.</p>
+            </div>
+            <div class="cmp-card">
+              <div class="cmp-scroll" tabindex="0" role="region" aria-label="Feature comparison">
+                <table class="cmp-table">
+                  <caption class="sr-only">
+                    Feature comparison of Myne against Obsidian, Standard Notes, Joplin and
+                    Notesnook, at each tool's default configuration.
+                  </caption>
+                  <colgroup>
+                    <col style="width:31%" />
+                    <col span="5" style="width:13.8%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span class="sr-only">Feature</span></th>
+                      <th scope="col" class="is-myne">Myne</th>
+                      <th scope="col">Obsidian</th>
+                      <th scope="col">Standard Notes</th>
+                      <th scope="col">Joplin</th>
+                      <th scope="col">Notesnook</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cmpRows.map((r) => (
+                      <tr>
+                        <th scope="row">{r[0]}</th>
+                        {r.slice(1).map((v, i) => (
+                          <td class:list={[{ "is-myne": i === 0 }]}>
+                            {v === "yes" && (
+                              <>
+                                <span class="sr-only">Yes</span>
+                                <svg class="ic yes" viewBox="0 0 24 24" aria-hidden="true"
+                                  ><path
+                                    d="M5 12.5l4.2 4.2L19 7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"></path></svg
+                                >
+                              </>
+                            )}
+                            {v === "no" && (
+                              <>
+                                <span class="sr-only">No</span>
+                                <svg class="ic no" viewBox="0 0 24 24" aria-hidden="true"
+                                  ><path
+                                    d="M6 6l12 12M18 6L6 18"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.1"
+                                    stroke-linecap="round"></path></svg
+                                >
+                              </>
+                            )}
+                            {v === "partial" && <span class="partial">Partial</span>}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="cmp-note">
+              Each tool is judged at its default configuration, from its own documentation, in
+              October 2026. Partial means a claim that holds with a condition, or one Myne still
+              owes: zero-knowledge sync (in hardening, on a server you run yourself, since Myne
+              offers no hosted instance), self-hosted sync (built and run from source), and
+              meeting recording (behind Developer mode while its capture path is verified). No
+              vendor here publishes a reproducible build, so that is not scored.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq" aria-label="Questions and answers">
+        <div class="wrap">
+          <div class="faq-inner">
+            <div class="sec-head">
+              <h2>Questions, answered.</h2>
+              <p>
+                No vault is worth much if you can't understand it. Straight answers, including
+                the uncomfortable ones.
+              </p>
+            </div>
+            <div class="faq-list">
+              <details open>
+                <summary>
+                  What if I lose my password?
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body"><p class="answer">
+                  With your 24-word recovery phrase you re-derive your key and you're back in.
+                  Lose both and the data is gone. There is no reset link, because a reset link
+                  is a backdoor.
+                </p></div>
+              </details>
+              <details>
+                <summary>
+                  Can you read my notes?
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body"><p class="answer">
+                  No. Encryption happens on your device with a key we never receive. The sync
+                  server stores and routes ciphertext only.
+                </p></div>
+              </details>
+              <details>
+                <summary>
+                  Is it actually open source?
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body"><p class="answer">
+                  Client, server and protocol spec are all open. AGPL-3.0-only for code,
+                  CC-BY-4.0 for docs. No open core, no proprietary build.
+                </p></div>
+              </details>
+              <details>
+                <summary>
+                  What if Myne shuts down?
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body"><p class="answer">
+                  Your notes are plain markdown after decryption, so they open in any editor.
+                  The server is open source too, so you can keep syncing by hosting it yourself.
+                </p></div>
+              </details>
+              <details>
+                <summary>
+                  Is it ready to use?
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-body"><p class="answer">
+                  It works, and it is not ready for you. Myne is in alpha: the spec and the
+                  threat model are public and still in draft. Expect breakage rather than polish.
+                </p></div>
+              </details>
+            </div>
+            <p class="faq-foot">
+              Still have a question? <a href="mailto:info@myne.md">info@myne.md</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="open" id="open" aria-label="Open source">
+        <div class="wrap open-inner">
+          <div class="open-copy">
+            <h2>Open source, top to bottom.</h2>
+            <p>
+              The client, the sync server and the protocol spec are all open. Read the code,
+              run your own server, or check the claims against the threat model.
+            </p>
+            <p class="closing">
+              An open-source notes app where your files stay plain markdown after decryption,
+              where backlinks and graph are first-class, where signup takes no email, and
+              where sync is a server you run yourself.
+            </p>
+            <div class="open-links">
+              <a class="btn btn-contrast" href="/user-guide/getting-started/install/"
+                >Get started</a
+              >
+              <a class="btn btn-outline" href="https://github.com/myne-md">View source</a>
+              <a class="link" href="/spec/">
+                Read the spec
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"
+                  ><path
+                    d="M5 12h13M12 5l7 7-7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path></svg
+                >
+              </a>
+            </div>
+          </div>
+          <div class="oss-ill" data-oss-ill>
+            <div class="oss-flow" role="group" aria-label="How a note moves through the open-source stack">
+              <button type="button" class="oss-node is-active" data-oss-node="client" aria-pressed="true">
+                <span class="oss-node__icon"><Icon name="laptop" size={18} /></span>
+                <span class="oss-node__text"><b>Client</b><em>Plaintext lives here</em></span>
+              </button>
+              <div class="oss-wire" aria-hidden="true">
+                <span class="oss-wire__line"></span>
+                <span class="oss-wire__bits"><i>01</i><i>10</i><i>01</i></span>
+              </div>
+              <button type="button" class="oss-node" data-oss-node="server" aria-pressed="false">
+                <span class="oss-node__icon"><Icon name="server" size={18} /></span>
+                <span class="oss-node__text"><b>Sync server</b><em>Yours to run</em></span>
+              </button>
+              <div class="oss-wire" aria-hidden="true">
+                <span class="oss-wire__line"></span>
+                <span class="oss-wire__bits"><i>v1</i><i>01</i><i>v1</i></span>
+              </div>
+              <button type="button" class="oss-node" data-oss-node="spec" aria-pressed="false">
+                <span class="oss-node__icon"><Icon name="file-text" size={18} /></span>
+                <span class="oss-node__text"><b>Protocol spec</b><em>Public and versioned</em></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <SiteFooter />
   </div>
-
-  <!-- Mobile layout overrides. Inline styles win over classes, so the grid
-       collapses use !important — scoped to ≤760px, desktop is untouched. -->
-  <style is:global>
-    /* The "Sealed" wordmark renders in the mono face: its fixed-width glyphs
-       keep the encrypt/decrypt scramble from reflowing the line. */
-    [data-sealed] {
-      letter-spacing: 0.01em;
-    }
-
-    /* Hero shell: the copy column keeps its measure and the product shot takes
-       the space beside it. `min-height` with its own padding rather than a fixed
-       `height: 100vh`, the fixed height cannot hold the shot once the grid
-       stacks on a phone, and it clipped rather than scrolling. */
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: var(--content-max);
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: var(--page-top) 0 64px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
-      gap: 48px;
-      align-items: center;
-    }
-
-
-    /* ---- feature comparison table ---------------------------------------
-       A real <table> (see the markup comment): the cell contents are a tick, a
-       cross or "partial", so row/column association is the only thing that
-       makes them readable, and `table-layout: fixed` is what holds the label
-       column at twice the tool width. The surfaces are the pages' existing
-       tokens, unchanged from the grid this replaced. */
-    .cmp-table {
-      width: 100%;
-      table-layout: fixed;
-      border-collapse: collapse;
-    }
-    .cmp-table thead th {
-      padding: 16px 14px;
-      border-bottom: 1px solid rgb(var(--line-rgb) / 0.1);
-      border-left: 1px solid rgb(var(--line-rgb) / 0.1);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-2);
-      text-align: center;
-    }
-    .cmp-table thead th:first-child {
-      padding: 16px 18px;
-      border-left: 0;
-    }
-    .cmp-table thead th.is-myne {
-      background: rgb(var(--accent-rgb) / 0.14);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .cmp-table tbody th,
-    .cmp-table tbody td {
-      padding: 14px;
-      border-left: 1px solid rgb(var(--line-rgb) / 0.1);
-      text-align: center;
-    }
-    .cmp-table tbody th {
-      padding: 14px 18px;
-      border-left: 0;
-      font-size: 13.5px;
-      font-weight: 400;
-      color: var(--ink-1);
-      text-align: left;
-    }
-    .cmp-table tbody td.is-myne {
-      background: rgb(var(--accent-rgb) / 0.08);
-    }
-    .cmp-table tbody tr:not(:last-child) > * {
-      border-bottom: 1px solid rgb(var(--line-rgb) / 0.1);
-    }
-    /* The table's own header cell and caption, said once to a screen reader and
-       never drawn: the column header row is the tool names, so the corner cell
-       needs the word the columns are a list of. */
-    .cmp-sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* A diffuse dark cloud behind the hero copy: it locally suppresses the 01
-       field so the text stays legible, then dissolves smoothly back into the
-       binary on every side, soft radial falloff, no box edge. Same colour as
-       the page (#0a0a0a), so it never reads as a visible blob, only as the
-       binary fading out behind the words. */
-    .hero-copy::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      pointer-events: none;
-      inset: -48% -58% -46% -42%;
-      /* Fully opaque core so the cursor-driven 01 glow can't light up behind
-         the text; then a soft falloff that dissolves into the binary. */
-      background: radial-gradient(
-        62% 58% at 34% 50%,
-        rgb(var(--paper-rgb) / 1) 0%,
-        rgb(var(--paper-rgb) / 1) 28%,
-        rgb(var(--paper-rgb) / 0.55) 52%,
-        rgb(var(--paper-rgb) / 0) 74%
-      );
-    }
-    @media (max-width: 760px) {
-      .hero-copy::before {
-        inset: -32% -30% -34% -26%;
-        background: radial-gradient(
-          78% 60% at 42% 46%,
-          rgb(var(--paper-rgb) / 1) 0%,
-          rgb(var(--paper-rgb) / 1) 34%,
-          rgb(var(--paper-rgb) / 0.5) 60%,
-          rgb(var(--paper-rgb) / 0) 82%
-        );
-      }
-    }
-
-    @media (max-width: 1079px) {
-      /* The hero stacks: copy first, then the shot full width beneath it. The
-         shot needs about 300px of column to stay legible, and at this width a
-         side-by-side split would leave it less than that. */
-      .hero-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 40px;
-      }
-      .hero-inner {
-        padding: 92px 0 48px;
-      }
-    }
-
-    @media (max-width: 760px) {
-
-      /* Wide comparison table scrolls horizontally instead of crushing
-         its six columns. */
-      .cmp-scroll {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .cmp-scroll .cmp-card {
-        min-width: 640px;
-      }
-
-      /* FAQ + CTA two-column splits stack. */
-      .faq-grid {
-        grid-template-columns: 1fr !important;
-        gap: 28px !important;
-      }
-      .cta-grid {
-        grid-template-columns: 1fr !important;
-        gap: 28px !important;
-        padding: 32px 22px !important;
-      }
-    }
-  /* The FAQ intro's exit: a hairline on the left, no box, so it reads as part of
-     the paragraph above it rather than as a second card. Only the link is
-     accent, and only the arrow moves on hover, because the sentence beside it
-     is the reason to follow it. */
-  .faq-guide {
-    margin-top: 26px;
-    padding-left: 16px;
-    border-left: 1px solid rgb(var(--line-rgb) / 0.22);
-  }
-  .faq-guide p {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.7;
-    color: var(--ink-3);
-  }
-  .faq-guide__go {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .faq-guide__go svg {
-    transition: transform var(--duration-exit) var(--ease-out-quint);
-  }
-  .faq-guide__go:hover svg,
-  .faq-guide__go:focus-visible svg {
-    transform: translateX(3px);
-  }
-  </style>
 </LandingLayout>
 
+<style is:global>
+  .landing {
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: clip;
+  }
+  .landing .wrap {
+    max-width: 1312px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+  .landing .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .landing .ico {
+    width: 16px;
+    height: 16px;
+  }
+  .landing .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    transition: color 160ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .landing .link svg {
+    transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .landing .link:hover { color: var(--accent-hover); }
+  .landing .link:hover svg { transform: translateX(3px); }
+
+  /* ---- hero ------------------------------------------------------------ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 132px 0 112px;
+    scroll-margin-top: 86px;
+  }
+  #cursor-cipher {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    -webkit-mask-image: linear-gradient(to bottom, black 64%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 64%, transparent 100%);
+  }
+  #cursor-cipher.is-on { opacity: 1; }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .hero-inner { position: relative; text-align: center; }
+  .hero-inner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -10px;
+    width: min(1000px, 96vw);
+    height: 440px;
+    transform: translateX(-50%);
+    background: var(--bg);
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.97;
+    pointer-events: none;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: clamp(56px, 7.4vw, 108px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    color: var(--text);
+    text-shadow: 0 0 28px var(--bg), 0 0 60px var(--bg);
+  }
+  .sealed {
+    display: inline-block;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .hero-sub {
+    margin: 28px auto 0;
+    max-width: 660px;
+    font-size: 19px;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    color: var(--text-2);
+    text-wrap: balance;
+    text-shadow: 0 0 18px var(--bg), 0 0 38px var(--bg);
+  }
+  .hero-cta {
+    margin-top: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-stage {
+    margin: 58px auto 0;
+    max-width: 1020px;
+  }
+
+  /* ---- feature rows ---------------------------------------------------- */
+  .features { padding: 24px 0 20px; scroll-margin-top: 86px; }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 84px;
+    align-items: center;
+    padding: 72px 0;
+  }
+  .feature.reverse .visual { order: -1; }
+  .feature-copy { max-width: 470px; }
+  .feature-copy h2 {
+    margin: 0;
+    font-size: clamp(34px, 3.6vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.038em;
+    font-weight: 600;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .feature-copy p {
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+    max-width: 44ch;
+  }
+  .feature-copy .link { margin-top: 26px; }
+  .visual { position: relative; min-width: 0; }
+
+  /* ---- mobile showcase ------------------------------------------------ */
+  .mobile { padding: 24px 0 104px; }
+  .mobile-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 84px;
+    align-items: center;
+  }
+  .mobile-copy { max-width: 520px; }
+  .mobile-eyebrow {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .mobile-copy h2 {
+    margin: 14px 0 0;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.038em;
+    font-weight: 600;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .mobile-copy p {
+    margin: 18px 0 0;
+    max-width: 48ch;
+    font-size: 17px;
+    line-height: 1.62;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+  }
+  .platform-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .platform-row span {
+    padding: 6px 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    background: var(--surface);
+  }
+  .mobile-copy .link { margin-top: 26px; }
+  .phone-stage { display: flex; justify-content: center; }
+  .phone-frame {
+    width: min(300px, 74vw);
+    padding: 8px;
+    border-radius: 38px;
+    border: 1px solid var(--frame-line);
+    background: var(--frame-bg);
+    box-shadow:
+      inset 0 1px 0 var(--frame-hi),
+      var(--shadow-strong),
+      0 0 100px rgb(var(--glow) / 0.08);
+  }
+  .phone-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface);
+  }
+
+  /* ---- manifesto ------------------------------------------------------- */
+  .manifesto { position: relative; height: 300vh; }
+  .manifesto-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6vw;
+  }
+  .quote {
+    margin: 0 auto;
+    max-width: 1184px;
+    text-align: center;
+    font-size: clamp(34px, 4.8vw, 66px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ---- comparison ------------------------------------------------------ */
+  .compare { padding: 30px 0 116px; scroll-margin-top: 86px; }
+  .compare-inner { max-width: 1100px; margin: 0 auto; }
+  .sec-head { text-align: center; max-width: 700px; margin: 0 auto; }
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.038em;
+    font-weight: 600;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .sec-head p {
+    margin: 18px auto 0;
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+    text-wrap: balance;
+  }
+  .cmp-card {
+    margin-top: 46px;
+    border-radius: 24px;
+    border: 1px solid var(--card-line);
+    background: var(--surface);
+    overflow: hidden;
+    contain: paint;
+    box-shadow: inset 0 1px 0 var(--frame-hi), 0 30px 90px rgba(0, 0, 0, 0.45);
+  }
+  html[data-theme="light"] .cmp-card {
+    box-shadow: inset 0 1px 0 var(--frame-hi), 0 26px 80px rgba(0, 0, 0, 0.09);
+  }
+  .cmp-scroll { overflow-x: auto; }
+  .cmp-table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .cmp-table thead th {
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cmp-table thead th:first-child {
+    width: 31%;
+    padding-left: 28px;
+    text-align: left;
+  }
+  .cmp-table thead th.is-myne {
+    background: rgb(var(--glow) / 0.08);
+    color: var(--accent);
+  }
+  .cmp-table tbody th {
+    padding: 15px 12px 15px 28px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    text-align: left;
+  }
+  .cmp-table tbody td {
+    padding: 13px 10px;
+    border-left: 1px solid var(--line-soft);
+    text-align: center;
+  }
+  .cmp-table tbody td.is-myne { background: rgb(var(--glow) / 0.055); }
+  .cmp-table tbody tr + tr > * { border-top: 1px solid var(--line-soft); }
+  .cmp-table tbody tr:hover th { color: var(--accent); }
+  .ic { width: 16px; height: 16px; vertical-align: middle; }
+  .ic.yes { color: var(--text-2); }
+  .is-myne .ic.yes { color: var(--accent); }
+  .ic.no { color: var(--muted); }
+  .partial {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--warning);
+  }
+  .cmp-note {
+    margin: 18px 4px 0;
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: var(--trust);
+    max-width: 98ch;
+  }
+
+  /* ---- FAQ ------------------------------------------------------------- */
+  .faq { padding: 20px 0 112px; scroll-margin-top: 86px; }
+  .faq-inner { max-width: 820px; margin: 0 auto; }
+  .faq-list { margin-top: 44px; }
+  .faq details {
+    margin-top: 10px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--card-line);
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+  .faq details:first-child { margin-top: 0; }
+  .faq details:hover { border-color: var(--line-2); }
+  .faq details[open] { border-color: var(--line-2); }
+  .faq summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: block;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    color: var(--accent);
+    font-size: 0;
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease;
+  }
+  .plus::before,
+  .plus::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 1.6px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .faq details[open] .plus {
+    transform: rotate(45deg);
+    background: var(--accent-soft);
+  }
+  .faq details[data-faq-ready] .faq-body {
+    height: 0;
+    overflow: hidden;
+    transition: height 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq details[data-faq-ready] .faq-body { transition: none; }
+  }
+  .faq .answer {
+    padding: 0 24px 22px;
+    margin: 0;
+    max-width: 68ch;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-2);
+  }
+  .faq-foot {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .faq-foot a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .faq-foot a:hover { color: var(--accent-hover); }
+
+  /* ---- merged open source + closing ----------------------------------- */
+  .open { padding: 24px 0 124px; scroll-margin-top: 86px; }
+  .open-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 84px;
+    align-items: start;
+  }
+  .open-copy h2 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.038em;
+    font-weight: 600;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .open-copy p {
+    margin: 20px 0 0;
+    max-width: 48ch;
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+  }
+  .open-copy p.closing {
+    margin-top: 26px;
+    max-width: 54ch;
+    font-size: 18px;
+    line-height: 1.62;
+    letter-spacing: -0.008em;
+  }
+  .open-links {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .oss-ill {
+    width: 100%;
+    max-width: 540px;
+    justify-self: end;
+  }
+  .oss-flow {
+    display: flex;
+    flex-direction: column;
+  }
+  .oss-node {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--card-line);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+  .oss-node:hover {
+    border-color: var(--ghost-line);
+    color: var(--text);
+  }
+  .oss-node.is-active {
+    border-color: rgb(var(--accent-rgb) / 0.55);
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+  .oss-node:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .oss-node__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text-2);
+  }
+  .oss-node.is-active .oss-node__icon {
+    border-color: rgb(var(--accent-rgb) / 0.4);
+    color: var(--accent);
+  }
+  .oss-node__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .oss-node__text b {
+    font-size: 15px;
+    font-weight: 600;
+    color: inherit;
+  }
+  .oss-node__text em {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .oss-wire {
+    position: relative;
+    height: 38px;
+    margin-left: 29px;
+    width: 1px;
+  }
+  .oss-wire__line {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: var(--line-2);
+  }
+  .oss-wire__bits {
+    position: absolute;
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .oss-wire__bits i {
+    font-style: normal;
+    display: block;
+  }
+  @media (max-width: 1080px) {
+    .feature { gap: 48px; }
+    .open-inner { gap: 48px; }
+  }
+  @media (max-width: 900px) {
+    .landing .wrap { padding-left: 24px; padding-right: 24px; }
+    .hero { padding: 108px 0 88px; }
+    .hero-inner { padding: 0 24px; }
+    .feature { grid-template-columns: 1fr; gap: 34px; padding: 48px 0; }
+    .feature.reverse .visual { order: 0; }
+    .feature-copy { max-width: 560px; }
+    .manifesto-pin { padding: 0 24px; }
+    .mobile { padding-bottom: 84px; }
+    .mobile-inner { grid-template-columns: 1fr; gap: 44px; }
+    .mobile-copy { max-width: 560px; }
+    .open { padding-bottom: 88px; }
+    .open-inner { grid-template-columns: 1fr; gap: 40px; }
+    .oss-ill { justify-self: start; max-width: 600px; }
+    .compare { padding-bottom: 82px; }
+    .faq { padding-bottom: 82px; }
+  }
+  @media (max-width: 560px) {
+    .hero-title { font-size: clamp(42px, 12vw, 58px); }
+    .hero-sub { font-size: 17px; }
+    .hero-stage { margin-top: 42px; }
+    .phone-frame { width: min(300px, 78vw); }
+    .account { white-space: normal; word-break: break-word; }
+    .quote { font-size: clamp(30px, 8.8vw, 42px); }
+    .faq summary { padding: 18px; }
+    .faq .answer { padding: 0 18px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .landing .link svg,
+    .plus { transition: none; }
+  }
+</style>
+
 <script>
-  // Ported from the Claude Design v13 prototype (DCLogic.componentDidMount).
-  // Plain DOM + canvas, no framework. Module scope keeps locals off window.
-  const $ = (s: string) => document.querySelector(s);
-  const $$ = (s: string) => Array.from(document.querySelectorAll(s));
   const reduce =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Canvas colours cannot use var() because the 2D context does not resolve
-  // custom properties, so the palette's RGB triples are read from the document
-  // runtime and re-read when the theme switch fires myne:themechange. The
-  // values are published by styles/tokens.css as space-separated triples;
-  // comma form is what rgba() wants.
-  const tri = (v: string) => v.trim().replace(/\s+/g, ",");
-  const readTokens = () => {
-    const cs = getComputedStyle(document.documentElement);
-    return {
-      accent: tri(cs.getPropertyValue("--accent-rgb")),
-      particleA: tri(cs.getPropertyValue("--particle-a-rgb")),
-      particleB: tri(cs.getPropertyValue("--particle-b-rgb")),
-      particleC: tri(cs.getPropertyValue("--particle-c-rgb")),
-    };
-  };
-  let T = readTokens();
-  window.addEventListener("myne:themechange", () => {
-    T = readTokens();
-  });
-  // Markup colours (inline styles in generated HTML) DO take var(), so they
-  // are written as the token itself and re-resolve on every theme change.
-  const accent = "var(--accent)";
-
-  let manCheck: (() => void) | null = null;
-  let nRaf = 0;
-
-  // ---------- reveals ----------
-  // Owned by scripts/motion.ts together with the rest of the site's motion, so
-  // this page cannot drift out of step with the other routes. What it still
-  // needs locally is the hook into the manifesto's scroll progress: that check
-  // used to ride on the reveal pass, which no longer exists here.
-  const revealCheck = () => {
-    if (manCheck) manCheck();
-  };
-  window.addEventListener("scroll", revealCheck, { passive: true });
-  window.addEventListener("resize", revealCheck, { passive: true });
-  revealCheck();
-  requestAnimationFrame(revealCheck);
-  [0, 150, 500, 1000].forEach((d) => setTimeout(revealCheck, d));
-
-  // ---------- manifesto word reveal ----------
-  const mclamp = (v: number, a: number, b: number) =>
-    Math.max(a, Math.min(b, v));
-  const man = $("[data-manifesto]") as HTMLElement | null;
-  const wordsEl = $("[data-words]") as HTMLElement | null;
-  if (wordsEl && man) {
-    const text = wordsEl.textContent!.trim();
-    const parts = text.split(/\s+/);
-    wordsEl.textContent = "";
-    const spans = parts.map((w) => {
-      const s = document.createElement("span");
-      s.textContent = w + " ";
-      s.style.opacity = "0.16";
-      // The highlight is scroll-driven (user-controlled), not an autonomous
-      // animation, so it stays under reduce-motion, but drop the easing so
-      // opacity snaps instead of animating.
-      s.style.transition = reduce ? "none" : "opacity .3s ease";
-      wordsEl.appendChild(s);
-      return s;
-    });
-    manCheck = () => {
-      const total = man.offsetHeight - window.innerHeight;
-      const r = man.getBoundingClientRect();
-      const p = total > 0 ? mclamp(-r.top / total, 0, 1) : 0;
-      const lit = mclamp((p - 0.06) / 0.82, 0, 1) * spans.length;
-      spans.forEach((s, i) => {
-        s.style.opacity = i < lit ? "1" : i < lit + 1.6 ? "0.5" : "0.16";
-      });
-    };
-    // revealCheck is a no-op under reduce-motion, so drive manCheck from its
-    // own listeners too, otherwise the highlight never updates on the many
-    // phones that ship with Reduce Motion enabled.
-    window.addEventListener("scroll", manCheck, { passive: true });
-    window.addEventListener("resize", manCheck, { passive: true });
-    manCheck();
-  }
-
-  // ---------- comparison rows ----------
-  const cmp = $("[data-cmp-rows]") as HTMLElement | null;
-  if (cmp) {
-    const Y = '<span style="color:var(--success);font-weight:600;">✓</span>';
-    const N = '<span style="color:var(--ink-4);">—</span>';
-    // "partial" is deliberately a WORD, not a symbol: paired with the footnote
-    // it is the one cell a reader has to look up, and a half-glyph would make
-    // it a puzzle. Its definition lives in the footnote, which is also where
-    // the Myne column's three partials are named.
-    const P = '<span style="color:var(--warning);font-size:12px;">partial</span>';
-    // Columns: label, Myne, Obsidian, Standard Notes, Joplin, Notesnook.
-    //
-    // Every competitor cell was re-checked against that tool's own docs and
-    // pricing in October 2026, and three of them moved LEFT after that check:
-    // Joplin does end-to-end encrypt the sync target (opt-in, off by default),
-    // Standard Notes does encrypt titles and tags, Notesnook does require an
-    // email (it is the salt in their key derivation), and Joplin's backlinks
-    // and graph are plugins rather than built-ins. A table that flatters us by
-    // misdescribing a competitor is a legal risk for this project, not a
-    // marketing win, and the footnote says what baseline each cell assumes:
-    // DEFAULT configuration, with Obsidian's add-ons stated rather than scored.
-    //
-    // "Signed builds" is one row rather than "reproducible, signed" because
-    // those are two different claims with three different answers, and the old
-    // single cell scored Notesnook "partial" for a reproducible-build check
-    // F-Droid records as FAILED. No vendor publishes a reproducible desktop
-    // build; every vendor signs something. See the footnote.
-    const rows = [
-      ["Encrypted by default", Y, N, Y, N, Y],
-      ["Encrypts titles & structure too", Y, N, Y, P, Y],
-      ["Plain markdown files", Y, Y, N, N, N],
-      ["Backlinks & graph, built-in", Y, Y, P, N, P],
-      // Two rows that only Myne answers YES/PARTIAL. Both were verified against
-      // the four vendors' own help pages rather than their marketing (October
-      // 2026): Obsidian's Sync markets real-time updating while its help page
-      // says it "does not yet support collaborative live editing on the same
-      // file"; its shared-vault team editing merges on sync, so the "live"
-      // qualifier is what makes the cell a NO rather than a YES. Obsidian and
-      // Joplin both record audio and neither transcribes it, so the row tests
-      // the pair rather than the recorder alone.
-      ["Live co-editing, built-in", Y, N, N, N, N],
-      ["Audio recording with transcription", P, N, N, N, N],
-      ["No email at signup", Y, Y, P, Y, N],
-      ["User-held recovery, no reset", Y, P, P, P, P],
-      ["Zero-knowledge sync", P, P, Y, P, Y],
-      ["Self-hostable sync", P, N, Y, Y, P],
-      ["Open-source full stack", Y, N, Y, Y, Y],
-      ["One integrated app", Y, Y, Y, Y, Y],
-      ["No plaintext mode for notes", Y, N, Y, N, Y],
-      ["No feature paywall", Y, Y, P, Y, P],
-    ];
-    rows.forEach((r) => {
-      const tr = document.createElement("tr");
-      const th = document.createElement("th");
-      th.scope = "row";
-      th.textContent = r[0];
-      tr.append(th);
-      for (let i = 1; i <= 5; i++) {
-        const td = document.createElement("td");
-        if (i === 1) td.className = "is-myne";
-        td.innerHTML = r[i];
-        tr.append(td);
-      }
-      cmp.append(tr);
-    });
-  }
-
-  // ---------- hero noise canvas (char map) ----------
-  const clamp = (v: number, a: number, b: number) =>
-    Math.max(a, Math.min(b, v));
-  const noise = $("[data-noise]") as HTMLCanvasElement | null;
-  if (noise) {
-    const ctx = noise.getContext("2d")!;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    // Touch devices never get the cursor glow that reveals the field on
-    // desktop, so the faint base alpha reads as blank on a phone. Lift the
-    // base contrast on no-hover (coarse-pointer) devices so the 01s show.
-    const noHover =
-      !!window.matchMedia && window.matchMedia("(hover: none)").matches;
-    const fieldBoost = noHover ? 2.1 : 1;
-    const GL = "01";
-    let W = 0,
-      H = 0,
-      cols = 0,
-      rows = 0,
-      grid: { c: string; on: boolean }[] = [];
+  // ---- hero 01 field with a cursor spotlight ----------------------------
+  (function () {
+    const heroFound = document.querySelector<HTMLElement>(".hero");
+    const canvasFound = document.getElementById("cursor-cipher") as HTMLCanvasElement | null;
+    if (!heroFound || !canvasFound) return;
+    const ctxFound = canvasFound.getContext("2d");
+    if (!ctxFound) return;
+    const hero: HTMLElement = heroFound;
+    const canvas: HTMLCanvasElement = canvasFound;
+    const ctx: CanvasRenderingContext2D = ctxFound;
+    const root = document.documentElement;
     const CELL = 15;
-    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
-    const resize = () => {
-      const b = noise.getBoundingClientRect();
-      W = b.width;
-      H = b.height;
-      noise.width = W * dpr;
-      noise.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const R = 262;
+    let W = 0;
+    let H = 0;
+    let dpr = 1;
+    let cols = 0;
+    let rows = 0;
+    let chars = new Uint8Array(0);
+    let on = new Uint8Array(0);
+    let cx = -9999;
+    let cy = -9999;
+    let tx = -9999;
+    let ty = -9999;
+    let visible = false;
+    let raf = 0;
+    let lastFlick = 0;
+
+    const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+    function build() {
       cols = Math.ceil(W / CELL);
       rows = Math.ceil(H / CELL);
-      grid = new Array(cols * rows);
-      for (let i = 0; i < grid.length; i++)
-        grid[i] = { c: GL[(Math.random() * 2) | 0], on: Math.random() < 0.5 };
+      const n = cols * rows;
+      chars = new Uint8Array(n);
+      on = new Uint8Array(n);
+      for (let i = 0; i < n; i++) {
+        chars[i] = Math.random() < 0.5 ? 0 : 1;
+        on[i] = Math.random() < 0.5 ? 1 : 0;
+      }
+    }
+
+    function draw() {
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      if (cx < -1000) return;
+      const light = root.dataset.theme === "light";
+      const rgbA = light ? "40,40,36" : "232,231,225";
+      const rgbC = light ? "26,26,23" : "236,235,231";
+      const gx0 = Math.max(0, Math.floor((cx - R) / CELL));
+      const gx1 = Math.min(cols - 1, Math.floor((cx + R) / CELL));
+      const gy0 = Math.max(0, Math.floor((cy - R) / CELL));
+      const gy1 = Math.min(rows - 1, Math.floor((cy + R) / CELL));
       ctx.font = "11px 'JetBrains Mono', monospace";
       ctx.textBaseline = "top";
-    };
-    resize();
-    window.addEventListener("resize", resize);
-    const moveTarget = noise.parentElement || noise;
-    moveTarget.addEventListener("mousemove", (e) => {
-      const b = noise.getBoundingClientRect();
-      mouse.tx = (e as MouseEvent).clientX - b.left;
-      mouse.ty = (e as MouseEvent).clientY - b.top;
-      // Snap on first entry so the glow doesn't glide in from off-canvas.
-      if (!mouse.active) {
-        mouse.x = mouse.tx;
-        mouse.y = mouse.ty;
-        mouse.active = true;
-      }
-    });
-    moveTarget.addEventListener("mouseleave", () => {
-      mouse.active = false;
-      mouse.x = mouse.y = mouse.tx = mouse.ty = -9999;
-    });
-    // Glyphs re-randomize on a calm ~70ms cadence; the cursor glow eases
-    // toward the pointer and is redrawn every frame while hovering so it
-    // visibly tracks the mouse instead of jumping in 70ms steps.
-    const R = 200;
-    let flickerLast = 0;
-    const draw = (t: number) => {
-      const flick = t - flickerLast > 70;
-      if (flick) {
-        flickerLast = t;
-        for (let i = 0; i < grid.length; i++)
-          if (Math.random() < 0.06) grid[i].c = GL[(Math.random() * 2) | 0];
-      }
-      if (mouse.active) {
-        mouse.x += (mouse.tx - mouse.x) * 0.25;
-        mouse.y += (mouse.ty - mouse.y) * 0.25;
-      }
-      // Full redraw every frame while hovering (smooth tracking); otherwise
-      // only on the flicker tick to keep the idle cost low.
-      if (mouse.active || flick) {
-        ctx.clearRect(0, 0, W, H);
-        for (let y = 0; y < rows; y++) {
-          for (let x = 0; x < cols; x++) {
-            const cell = grid[y * cols + x];
-            const px = x * CELL,
-              py = y * CELL;
-            // Cover the whole hero and fade the field downward.
-            const dens = clamp((1 - y / rows) * 0.8 + 0.2, 0, 1);
-            const a =
-              (cell.on ? 0.04 + dens * 0.18 : 0.02 + dens * 0.05) * fieldBoost;
-            const d = Math.hypot(px - mouse.x, py - mouse.y);
-            if (d < R) {
-              const a2 = clamp(a + (1 - d / R) * 0.62, 0, 0.82);
-              ctx.fillStyle = "rgba(" + T.particleC + "," + a2.toFixed(3) + ")";
-            } else {
-              ctx.fillStyle = "rgba(" + T.particleA + "," + a.toFixed(3) + ")";
-            }
-            ctx.fillText(cell.c, px, py);
-          }
+      ctx.textAlign = "left";
+      for (let gy = gy0; gy <= gy1; gy++) {
+        const py = gy * CELL;
+        const dy = py - cy;
+        for (let gx = gx0; gx <= gx1; gx++) {
+          const px = gx * CELL;
+          const dx = px - cx;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= R) continue;
+          const idx = gy * cols + gx;
+          const dens = clamp((1 - gy / rows) * 0.8 + 0.2, 0, 1);
+          const base = on[idx] ? 0.04 + dens * 0.18 : 0.02 + dens * 0.05;
+          const fall = 1 - d / R;
+          const edge = fall * fall * (3 - 2 * fall);
+          const a = Math.min(0.82, base + fall * 0.62) * edge;
+          if (a < 0.004) continue;
+          ctx.fillStyle = `rgba(${fall > 0.35 ? rgbC : rgbA},${a.toFixed(3)})`;
+          ctx.fillText(chars[idx] ? "1" : "0", px, py);
         }
       }
-      nRaf = requestAnimationFrame(draw);
+    }
+
+    function flipSome() {
+      const n = chars.length;
+      const flips = Math.max(20, Math.round(n * 0.06));
+      for (let i = 0; i < flips; i++) {
+        const idx = Math.floor(Math.random() * n);
+        chars[idx] = chars[idx] ? 0 : 1;
+      }
+    }
+
+    function loop(now: number) {
+      if (!visible) {
+        raf = 0;
+        return;
+      }
+      const moving = Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3;
+      if (moving) {
+        cx += (tx - cx) * 0.25;
+        cy += (ty - cy) * 0.25;
+      } else {
+        cx = tx;
+        cy = ty;
+      }
+      const doFlick = now - lastFlick >= 70;
+      if (doFlick) {
+        lastFlick = now;
+        if (!reduce) flipSome();
+      }
+      if (moving || doFlick) draw();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function show(x: number, y: number) {
+      tx = x;
+      ty = y;
+      if (!visible) {
+        visible = true;
+        cx = x;
+        cy = y;
+        lastFlick = performance.now();
+        canvas.classList.add("is-on");
+        draw();
+        if (!reduce) raf = requestAnimationFrame(loop);
+      }
+    }
+
+    function move(e: PointerEvent) {
+      if (e.pointerType === "touch") return;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      show(x, y);
+      if (reduce) {
+        cx = x;
+        cy = y;
+        draw();
+      }
+    }
+
+    function hide() {
+      visible = false;
+      canvas.classList.remove("is-on");
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+
+    function resize() {
+      const r = hero.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = `${W}px`;
+      canvas.style.height = `${H}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+      if (visible) draw();
+    }
+
+    document.fonts.ready.then(() => {
+      build();
+      if (visible) draw();
+    });
+    window.addEventListener("resize", resize);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(hero);
+    hero.addEventListener("pointermove", move, { passive: true });
+    hero.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", hide);
+    window.addEventListener("myne:themechange", () => {
+      if (visible) draw();
+    });
+    resize();
+  })();
+
+  // ---- manifesto: highlight, then encrypt, pinned for 300vh -------------
+  (function () {
+    const manFound = document.querySelector<HTMLElement>("[data-manifesto]");
+    const wordsEl = document.querySelector<HTMLElement>("[data-words]");
+    if (!manFound || !wordsEl) return;
+    const man: HTMLElement = manFound;
+    const text = (wordsEl.textContent || "").trim();
+    wordsEl.setAttribute("aria-label", text);
+    const sentences = text.split(/\.\s+/);
+    wordsEl.textContent = "";
+    const spans: HTMLSpanElement[] = [];
+    const hex = "0123456789abcdef";
+    const cipherFor = (word: string, seed: number) => {
+      let out = "";
+      for (let i = 0; i < word.length; i++) {
+        if (word[i] === " ") {
+          out += " ";
+          continue;
+        }
+        const h = Math.sin((seed + 1) * 97.13 + i * 43.77) * 43758.5453;
+        out += hex[Math.floor((h - Math.floor(h)) * 16)];
+      }
+      return out;
+    };
+    let wi = 0;
+    sentences.forEach((sentence, si) => {
+      if (si < sentences.length - 1) sentence += ".";
+      const words = sentence.split(/\s+/);
+      words.forEach((w, index) => {
+        const trailing = index < words.length - 1 ? " " : "";
+        const orig = w + trailing;
+        const sp = document.createElement("span");
+        sp.textContent = orig;
+        sp.dataset.orig = orig;
+        sp.dataset.cipher = cipherFor(orig, wi);
+        sp.setAttribute("aria-hidden", "true");
+        sp.style.opacity = "0.5";
+        sp.style.transition = reduce ? "none" : "opacity 260ms ease";
+        wordsEl.appendChild(sp);
+        spans.push(sp);
+        wi++;
+      });
+      if (si < sentences.length - 1) wordsEl.appendChild(document.createElement("br"));
+    });
+    const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const render = (p: number, now: number) => {
+      const n = spans.length;
+      const lit = clamp((p - 0.04) / 0.55, 0, 1) * n;
+      const enc = clamp((p - 0.32) / 0.62, 0, 1) * n;
+      let mid = false;
+      for (let i = 0; i < n; i++) {
+        const sp = spans[i];
+        const h = clamp(lit - i, 0, 1);
+        const e = clamp(enc - i, 0, 1);
+        sp.style.opacity = (0.5 + 0.5 * h - 0.14 * e).toFixed(3);
+        const orig = sp.dataset.orig || "";
+        const cipher = sp.dataset.cipher || "";
+        if (e <= 0) {
+          if (sp.textContent !== orig) sp.textContent = orig;
+          continue;
+        }
+        if (e >= 1) {
+          if (sp.textContent !== cipher) sp.textContent = cipher;
+          continue;
+        }
+        mid = true;
+        const lock = e * orig.length;
+        let out = "";
+        for (let j = 0; j < orig.length; j++) {
+          if (orig[j] === " ") {
+            out += " ";
+            continue;
+          }
+          if (j < Math.floor(lock)) out += cipher[j];
+          else if (j < Math.ceil(lock)) {
+            const h2 = Math.sin((i + 1) * 57.3 + j * 31.7 + Math.floor(now / 60)) * 43758.5453;
+            out += hex[Math.floor((h2 - Math.floor(h2)) * 16)];
+          } else out += orig[j];
+        }
+        if (sp.textContent !== out) sp.textContent = out;
+      }
+      return mid;
     };
     if (reduce) {
-      // Force one full paint: draw() only renders on a flicker tick, and
-      // t=0 with flickerLast=0 would skip it, leaving the field blank.
-      flickerLast = -1000;
-      draw(0);
-      cancelAnimationFrame(nRaf);
-    } else nRaf = requestAnimationFrame(draw);
-  }
-
-  // ---------- page-wide cursor glow ----------
-  // A soft light that eases toward the pointer across the whole page. The
-  // hero is excluded, its 01 field already carries the cursor glow, so the
-  // binary characters stay hero-only while the glow follows everywhere else.
-  const glow = $("[data-cursorglow]") as HTMLElement | null;
-  if (glow && !reduce) {
-    let gx = -9999,
-      gy = -9999,
-      tx = -9999,
-      ty = -9999,
-      started = false,
-      inWindow = false;
-    let heroBottom = 0;
-    const measureHero = () => {
-      const h = document.getElementById("top");
-      heroBottom = h ? h.offsetHeight : window.innerHeight;
-    };
-    measureHero();
-    window.addEventListener("resize", measureHero);
-    window.addEventListener(
-      "mousemove",
-      (e) => {
-        tx = e.clientX;
-        ty = e.clientY;
-        if (!started) {
-          gx = tx;
-          gy = ty;
-          started = true;
-        }
-        inWindow = true;
-      },
-      { passive: true },
-    );
-    window.addEventListener("mouseout", (e) => {
-      if (!(e as MouseEvent).relatedTarget) inWindow = false;
-    });
-    const tick = () => {
-      gx += (tx - gx) * 0.16;
-      gy += (ty - gy) * 0.16;
-      glow.style.transform =
-        "translate3d(" + gx + "px," + gy + "px,0) translate(-50%,-50%)";
-      // Hide over the hero (its 01 field already glows) and when the pointer
-      // has left the window.
-      const overHero = window.scrollY + ty < heroBottom;
-      glow.style.opacity = inWindow && started && !overHero ? "1" : "0";
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  // ---------- FAQ ----------
-  const faq = $("[data-faq]") as HTMLElement | null;
-  if (faq) {
-    const items: [string, string][] = [
-      [
-        "What if I lose my password?",
-        "With your 24-word recovery phrase you re-derive your key and you’re back in. Lose both and the data is gone — there is no reset link, because a reset link is a backdoor.",
-      ],
-      [
-        "Can you read my notes?",
-        "No. Encryption happens on your device with a key we never receive. The sync server stores and routes ciphertext only.",
-      ],
-      [
-        "Is it actually open source?",
-        "Client, server, and protocol spec are all open — AGPL-3.0-only for code, CC-BY-4.0 for docs. No open core, no proprietary build.",
-      ],
-      [
-        "What if Myne shuts down?",
-        "Your notes are plain markdown after decryption, so they open in any editor. And the server is open source — keep syncing by self-hosting.",
-      ],
-      [
-        "Is it ready to use?",
-        "It works, and it is not ready for you. Myne is in alpha: the spec and the threat model are public and still in draft, the installers are on the download page with a signed checksum list so you can verify the bytes you run, and the thing to expect is breakage rather than polish.",
-      ],
-    ];
-    // Accordion: only one panel stays open at a time. Each entry registers a
-    // close() that the others call when one is expanded.
-    const panels: { open: boolean; expand: (v: boolean) => void }[] = [];
-    items.forEach(([q, a], i) => {
-      const row = document.createElement("div");
-      row.style.cssText =
-        "border-bottom:1px solid rgb(var(--line-rgb) / 0.1);" +
-        (i === 0 ? "border-top:1px solid rgb(var(--line-rgb) / 0.1);" : "");
-      const head = document.createElement("button");
-      head.style.cssText =
-        "width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 16px;background:rgb(var(--line-rgb) / 0.02);border:0;cursor:pointer;text-align:left;font-family:inherit;margin:8px 0;border-radius:8px;";
-      head.innerHTML =
-        '<span style="font-size:15px;font-weight:500;color:var(--ink-1);">' +
-        q +
-        '</span><span class="mono" data-plus style="font-size:18px;color:' +
-        accent +
-        ';transition:transform .3s ease;">+</span>';
-      const body = document.createElement("div");
-      body.style.cssText =
-        "overflow:hidden;max-height:0;transition:max-height .35s ease;";
-      body.innerHTML =
-        '<p style="padding:0 16px 18px;max-width:60ch;font-size:13.5px;line-height:1.65;color:var(--ink-3);">' +
-        a +
-        "</p>";
-      const plus = head.querySelector("[data-plus]") as HTMLElement;
-      const panel = {
-        open: false,
-        expand(v: boolean) {
-          this.open = v;
-          body.style.maxHeight = v ? body.scrollHeight + 30 + "px" : "0px";
-          plus.style.transform = v ? "rotate(45deg)" : "rotate(0deg)";
-        },
-      };
-      panels.push(panel);
-      head.addEventListener("click", () => {
-        const next = !panel.open;
-        panels.forEach((p) => p !== panel && p.open && p.expand(false));
-        panel.expand(next);
+      spans.forEach((sp) => {
+        sp.textContent = sp.dataset.orig || "";
+        sp.style.opacity = "1";
       });
-      row.appendChild(head);
-      row.appendChild(body);
-      faq.appendChild(row);
-    });
-  }
+      return;
+    }
+    let lastP = 0;
+    let raf = 0;
+    function frame(now: number) {
+      raf = 0;
+      if (render(lastP, now)) raf = requestAnimationFrame(frame);
+    }
+    function check() {
+      const total = man.offsetHeight - window.innerHeight;
+      const r = man.getBoundingClientRect();
+      lastP = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+      const mid = render(lastP, performance.now());
+      if (mid && !raf) raf = requestAnimationFrame(frame);
+      else if (!mid && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check, { passive: true });
+    check();
+  })();
 
-  // ---------- hero "Sealed" wordmark: decrypt reveal ----------
-  // Plays once on load (scrambled -> resolved, left to right) and replays on
-  // hover. Deliberately one-shot, no idle loop, so it never nags the reader.
-  // Mono glyphs (set in CSS) keep the line from reflowing as chars churn.
-  const sealed = $("[data-sealed]") as HTMLElement | null;
-  if (sealed && !reduce) {
-    const target = (sealed.textContent || "Sealed").trim();
-    const cs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%@&$/?";
-    let running = false;
-    const play = () => {
-      if (running) return;
-      running = true;
-      const L = target.length;
-      const per = 78; // ms before each successive char locks in
-      const lead = 200; // initial all-scrambled beat
-      let start = -1;
-      const tick = (now: number) => {
-        if (start < 0) start = now;
+  // ---- hero "Sealed." decrypt reveal -----------------------------------
+  (function () {
+    const elFound = document.getElementById("sealed");
+    if (!elFound) return;
+    const el: HTMLElement = elFound;
+    const target = "Sealed.";
+    const glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%@&$/?";
+    let busy = false;
+    function play() {
+      if (busy || reduce) return;
+      busy = true;
+      const w = el.getBoundingClientRect().width;
+      el.style.width = `${w}px`;
+      el.style.textAlign = "center";
+      const lead = 180;
+      const per = 64;
+      let start: number | null = null;
+      function tick(now: number) {
+        if (start === null) start = now;
         const t = now - start;
         let out = "";
         let done = true;
-        for (let i = 0; i < L; i++) {
-          if (t >= lead + i * per) {
-            out += target[i];
-          } else {
+        for (let i = 0; i < target.length; i++) {
+          if (t >= lead + i * per) out += target.charAt(i);
+          else {
             done = false;
-            out += cs[(Math.random() * cs.length) | 0];
+            out += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
           }
         }
-        sealed.textContent = out;
-        if (done) {
-          sealed.textContent = target;
-          running = false;
+        el.textContent = out;
+        if (!done) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target;
+          el.style.width = "";
+          el.style.textAlign = "";
+          busy = false;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!reduce) document.fonts.ready.then(() => setTimeout(play, 120));
+    el.addEventListener("mouseenter", play);
+  })();
+</script>
+
+<script>
+  function initOssIll() {
+    document.querySelectorAll<HTMLElement>("[data-oss-ill]").forEach((root) => {
+      if (root.dataset.ossReady) return;
+      root.dataset.ossReady = "1";
+      const nodes = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-oss-node]"));
+      nodes.forEach((node) => {
+        node.addEventListener("click", () => {
+          nodes.forEach((n) => {
+            const on = n === node;
+            n.classList.toggle("is-active", on);
+            n.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        });
+      });
+    });
+  }
+  initOssIll();
+  document.addEventListener("astro:page-load", initOssIll);
+</script>
+
+<script>
+  function initFaq() {
+    const root = document.querySelector(".faq");
+    if (!root) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    root.querySelectorAll<HTMLDetailsElement>("details").forEach((d) => {
+      if (d.dataset.faqReady) return;
+      const summary = d.querySelector<HTMLElement>("summary");
+      const body = d.querySelector<HTMLElement>(".faq-body");
+      if (!summary || !body) return;
+      d.dataset.faqReady = "1";
+      body.style.height = d.open ? "auto" : "0px";
+      let busy = false;
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (busy) return;
+        if (reduce) {
+          d.open = !d.open;
+          body.style.height = d.open ? "auto" : "0px";
           return;
         }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    play();
-    sealed.addEventListener("mouseenter", play);
+        busy = true;
+        let done = false;
+        const finish = (fn: () => void) => {
+          if (done) return;
+          done = true;
+          fn();
+          busy = false;
+        };
+        const onEnd = (ev: TransitionEvent) => {
+          if (ev.propertyName !== "height") return;
+          body.removeEventListener("transitionend", onEnd);
+          finish(after);
+        };
+        let after: () => void = () => {};
+        if (d.open) {
+          body.style.height = `${body.scrollHeight}px`;
+          // Force the browser to resolve the pixel height before the next
+          // frame; without this the auto -> 0 change is not animatable and
+          // the card collapses instantly.
+          void body.offsetHeight;
+          after = () => {
+            d.open = false;
+            body.style.height = "0px";
+          };
+          body.addEventListener("transitionend", onEnd);
+          setTimeout(() => finish(after), 340);
+          requestAnimationFrame(() => {
+            body.style.height = "0px";
+          });
+        } else {
+          d.open = true;
+          body.style.height = "0px";
+          const h = body.scrollHeight;
+          void body.offsetHeight;
+          after = () => {
+            body.style.height = "auto";
+          };
+          body.addEventListener("transitionend", onEnd);
+          setTimeout(() => finish(after), 340);
+          requestAnimationFrame(() => {
+            body.style.height = `${h}px`;
+          });
+        }
+      });
+    });
   }
-
+  initFaq();
+  document.addEventListener("astro:page-load", initFaq);
 </script>

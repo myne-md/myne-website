@@ -40,9 +40,9 @@ test("the guard is not vacuous: it scans a real denominator", () => {
 
 test("the dark palette resolves through var() chains", () => {
   const palette = parseDarkPalette(tokensCss);
-  assert.equal(resolveValue("var(--paper-2)", palette), "#101010");
+  assert.equal(resolveValue("var(--paper-2)", palette), "#0d0d0c");
   assert.equal(resolveValue("var(--accent)", palette), "#8aa4d0");
-  assert.equal(resolveValue("var(--warning)", palette), "rgb(194 163 94)");
+  assert.equal(resolveValue("var(--warning)", palette), "rgb(216 183 106)");
   assert.equal(
     resolveValue("rgb(var(--line-rgb) / 0.18)", palette),
     "rgb(255 255 255 / 0.18)",
@@ -61,7 +61,7 @@ test("stripComments drops mentions but keeps code", () => {
 });
 
 test("a shifted dark token is caught by value preservation", () => {
-  const broken = tokensCss.replace("--ink-1:    #e6e6e4;", "--ink-1:    #d0d0d0;");
+  const broken = tokensCss.replace("--ink-1:    #ebebe7;", "--ink-1:    #d0d0d0;");
   assert.notEqual(broken, tokensCss, "fixture did not actually shift the palette");
   const findings = checkValuePreservation(broken);
   assert.ok(findings.length > 0);
@@ -94,10 +94,10 @@ test("an allowlisted literal is capped at its recorded occurrence count", () => 
   const extra = {
     ...files,
     "src/layouts/LandingLayout.astro":
-      files["src/layouts/LandingLayout.astro"] + `\n<div style="background:#0a0a0a"></div>`,
+      files["src/layouts/LandingLayout.astro"] + `\n<div style="background:#000000"></div>`,
   };
   assert.ok(
-    checkNoStrayLiterals(extra).some((f) => f.includes("#0a0a0a") && f.includes("times")),
+    checkNoStrayLiterals(extra).some((f) => f.includes("#000000") && f.includes("times")),
   );
 });
 

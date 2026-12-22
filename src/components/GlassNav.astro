@@ -48,7 +48,7 @@ const { active = "home", spy = false, guide = false } = Astro.props;
 
 const links = [
   { key: "home", label: "Home", href: "/#top", spy: "top" },
-  { key: "method", label: "Compare", href: "/#capab", spy: "capab" },
+  { key: "method", label: "Compare", href: "/#compare", spy: "compare" },
   /* Between Compare and Guide, where a reader who has just been told what the
      app is unlike now wants to know what it does. It carries no scroll-spy, so
      the landing keeps lighting Home as it scrolls past the grid. */
@@ -95,6 +95,7 @@ const links = [
             Guide contents →
           </button>
         )}
+        <a class="gnav-cta gnav-cta--mobile" href="/user-guide/getting-started/install/">Get started</a>
       </div>
 
       {/* Guide pane — the full guide nav, the default pane on guide pages, with
@@ -144,6 +145,7 @@ const links = [
         </svg>
       </button>
       <ThemeToggle />
+      <a class="gnav-cta" href="/user-guide/getting-started/install/">Get started</a>
     </div>
 
     {/* The desktop actions cluster is hidden under 920px, so the switch needs
@@ -197,32 +199,9 @@ const links = [
     left: 0;
     right: 0;
     z-index: 80;
-    /* The gutter lives on the full-width bar (not the inner box) so the inner
-       column mirrors the page sections exactly: outer padding + a pure
-       max-width token-centred inner. That lands the brand on the same edge as
-       the hero/section content at every width. */
     padding: 0 var(--gutter);
-    /* The tint is the bar's body and the blur is decoration painted over it, so
-       a browser that cannot blur still shows a bar. Do NOT add a
-       `-webkit-backdrop-filter` twin: astro's CSS minifier (lightningcss)
-       treats a prefixed property and its standard twin as ONE property and
-       keeps the last of the pair, so writing the `-webkit-` form after this
-       line leaves the stylesheet with the prefixed name alone — which Chromium
-       and Firefox do not implement. They applied no blur, an 18% wash of the
-       page colour had almost nothing to darken, and the hero ran straight
-       through the bar. That is how the background went missing. */
-    background: rgb(var(--paper-rgb) / 0.88);
-    backdrop-filter: blur(16px) saturate(140%);
-  }
-
-  /* The designed look — a thin tint whose body IS the blur. Kept behind
-     @supports so the solid bar above stays the fallback for anything without an
-     unprefixed `backdrop-filter` (Safari below 18, and any browser where the
-     effect is disabled). */
-  @supports (backdrop-filter: blur(16px) saturate(140%)) {
-    .gnav {
-      background: rgb(var(--paper-rgb) / 0.18);
-    }
+    background: var(--bg);
+    border-bottom: 1px solid var(--line-soft);
   }
 
   /* ONE height for the bar, on every route. It used to be whatever the
@@ -250,27 +229,44 @@ const links = [
     align-items: center;
     gap: 9px;
     text-decoration: none;
-    color: var(--ink-1);
+    color: var(--text);
     flex-shrink: 0;
   }
+  .gnav-brand svg { width: 21px; height: 21px; }
   .gnav-word {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   .gnav-links {
     display: flex;
-    gap: 22px;
-    font-size: 10.5px;
-    color: var(--ink-3);
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-2);
   }
   .gnav-link {
+    position: relative;
     color: inherit;
     text-decoration: none;
+    transition: color 160ms var(--ease-standard);
+  }
+  .gnav-link:hover {
+    color: var(--text);
   }
   .gnav-link.is-active {
-    color: var(--ink-1);
+    color: var(--text);
+  }
+  .gnav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
   }
 
   /* Panes: on desktop the site links sit inline (the wrapper is transparent to
@@ -289,11 +285,28 @@ const links = [
   .gnav-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
-    font-size: 10.5px;
-    color: var(--ink-3);
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-2);
     flex-shrink: 0;
   }
+  .gnav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-on);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    transition: background-color 180ms var(--ease-standard);
+  }
+  .gnav-cta:hover { background: var(--accent-hover); }
+  .gnav-cta--mobile { display: none; }
   /* Icon-only search trigger, guide pages only (opens the full-content
      search palette). The desktop copy lives inside .gnav-actions; a mobile
      twin sits in the bar next to the burger. */
@@ -301,20 +314,21 @@ const links = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     background: transparent;
-    border: 1px solid rgb(var(--line-rgb) / 0.16);
-    border-radius: 6px;
-    color: var(--ink-2);
+    border: 1px solid var(--ghost-line);
+    border-radius: 999px;
+    color: var(--text-2);
     cursor: pointer;
     flex-shrink: 0;
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
   }
   .gnav-search:hover {
-    color: var(--ink-1);
-    border-color: rgb(var(--line-rgb) / 0.3);
-    background: rgb(var(--line-rgb) / 0.04);
+    color: var(--text);
+    border-color: var(--muted);
+    background: var(--surface);
   }
   .gnav-search--mobile {
     display: none;
@@ -374,9 +388,9 @@ const links = [
        inner row carries the inset instead. */
     .gnav {
       padding: 0;
-      background: var(--paper);
+      background: var(--bg);
       backdrop-filter: none;
-      border-bottom: 1px solid rgb(var(--line-rgb) / 0.08);
+      border-bottom: 1px solid var(--line-soft);
     }
     /* The mobile gutter matches the page sections so the brand/burger line up
        with the mobile content edges. The bar keeps the token's height rather
@@ -395,12 +409,17 @@ const links = [
       flex-direction: column;
       gap: 0;
       padding: 0 var(--gutter);
-      background: var(--paper);
-      border-bottom: 1px solid rgb(var(--line-rgb) / 0.08);
-      font-size: 12px;
-      max-height: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 14px;
+      height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: height 0.3s ease;
+    }
+    .gnav-cta--mobile {
+      display: inline-flex;
+      margin: 14px 0 18px;
+      align-self: flex-start;
     }
     .gnav-link {
       padding: 13px 0;
@@ -408,6 +427,9 @@ const links = [
     }
     .gnav-link:first-child {
       border-top: none;
+    }
+    .gnav-link.is-active::after {
+      display: none;
     }
 
     /* Two panes (site links ↔ guide nav). Only one shows at a time, switched
@@ -498,8 +520,8 @@ const links = [
 
     /* Open state, a near-full-height sheet below the bar. */
     .gnav-toggle:checked ~ .gnav-links {
-      max-height: calc(100vh - var(--nav-h));
-      max-height: calc(100dvh - var(--nav-h));
+      height: calc(100vh - var(--nav-h));
+      height: calc(100dvh - var(--nav-h));
       overflow-y: auto;
     }
 
@@ -576,7 +598,13 @@ const links = [
         raf = 0;
         const y = window.scrollY + header.offsetHeight + 8;
         let active = targets[0];
-        for (const t of targets) if (t.el.offsetTop <= y) active = t;
+        for (const t of targets) {
+          // Anchor jumps land a section at its scroll-margin-top, not at the
+          // very top of the viewport. Count it as active once its top reaches
+          // that margin, so clicking a nav link lights that link immediately.
+          const margin = parseFloat(getComputedStyle(t.el).scrollMarginTop) || 0;
+          if (t.el.offsetTop - margin <= y) active = t;
+        }
         // Pin the last section to the bottom-most link when the page is
         // scrolled to the very end (short final sections never cross the line).
         if (

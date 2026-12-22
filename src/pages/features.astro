@@ -404,7 +404,7 @@ const sections: Section[] = [
         </div>
 
         <div class="feat-hero__window" data-feat-deck>
-          <ShotFrame ratio="1400 / 885">            <div class="feat-stage">
+          <ShotFrame ratio="1400 / 916">            <div class="feat-stage">
               {
                 sections.map((s, i) => (
                   <div
@@ -423,7 +423,7 @@ const sections: Section[] = [
                           class="shot__img"
                           src="/app/p-encryption.webp"
                           width="1400"
-                          height="885"
+                          height="916"
                           loading="lazy"
                           decoding="async"
                           alt={s.shot.alt}
@@ -435,7 +435,7 @@ const sections: Section[] = [
                             src={`/app/p-${s.id}.webp`}
                             data-shot="dark"
                             width="1400"
-                            height="885"
+                            height="916"
                             loading={i === 0 ? "eager" : "lazy"}
                             fetchpriority={i === 0 ? "high" : undefined}
                             decoding="async"
@@ -446,7 +446,7 @@ const sections: Section[] = [
                             src={`/app/p-${s.id}-light.webp`}
                             data-shot="light"
                             width="1400"
-                            height="885"
+                            height="916"
                             loading={i === 0 ? "eager" : "lazy"}
                             fetchpriority={i === 0 ? "high" : undefined}
                             decoding="async"
@@ -534,7 +534,7 @@ const sections: Section[] = [
                     light={s.id === "encryption" ? undefined : `/app/p-${s.id}-light.webp`}
                     alt={s.shot.alt}
                     w={1400}
-                    h={885}
+                    h={916}
                   />
                 )}
                 {!s.shot && s.drawn && <FeaturesDrawn variant={s.drawn} />}
@@ -603,7 +603,7 @@ const sections: Section[] = [
      opposite of a claim: the two columns are 1fr/1fr, so the right half LOOKED
      narrower than the left by exactly the capped remainder, and the hero read
      as an off-centre layout rather than as a split. The grid is the thing that
-     decides the width now; the capture keeps its own 1400×885 ratio and simply
+     decides the width now; the capture keeps its own 1400×916 ratio and simply
      fills what it is given. */
   .feat-hero__window {
     width: 100%;
@@ -617,22 +617,25 @@ const sections: Section[] = [
   }
   .feat-eyebrow {
     display: block;
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--accent);
   }
   .feat-h1 {
     margin-top: 18px;
     font-size: clamp(36px, 4.6vw, 62px);
     line-height: 0.98;
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--text);
   }
   .feat-lede {
     margin-top: 20px;
     max-width: 46ch;
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--ink-3);
+    font-size: 17px;
+    line-height: 1.62;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
   }
 
   /* ---- the chips ------------------------------------------------------
@@ -669,11 +672,11 @@ const sections: Section[] = [
     grid-template-columns: 26px minmax(0, 1fr) auto;
     align-items: center;
     gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid rgb(var(--line-rgb) / 0.13);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--ink-2);
+    padding: 10px 13px;
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-2);
     text-align: left;
     text-decoration: none;
     cursor: pointer;
@@ -695,7 +698,7 @@ const sections: Section[] = [
     justify-content: center;
     width: 26px;
     height: 26px;
-    color: var(--ink-3);
+    color: var(--text-2);
   }
   .feat-chip__icon svg {
     width: 15px;
@@ -711,16 +714,15 @@ const sections: Section[] = [
     text-overflow: ellipsis;
   }
   .feat-chip__index {
-    font-size: 9px;
-    letter-spacing: 0.08em;
-    color: var(--ink-4);
+    font-size: 11px;
+    letter-spacing: 0;
+    color: var(--muted);
   }
   /* The eighth cell is a link, not a section, and it must not read as an
      eighth feature: dashed edge, and it keeps the same flat stock. */
   .feat-chip--link {
-    border-style: dashed;
-    border-color: rgb(var(--line-rgb) / 0.16);
-    color: var(--ink-3);
+    border-color: var(--line-soft);
+    color: var(--muted);
   }
   .feat-chip--link:hover {
     border-color: rgb(var(--line-rgb) / 0.34);
@@ -749,7 +751,7 @@ const sections: Section[] = [
      `.shot__img` rule does NOT reach into this page: a scoped style is only
      applied inside its own component. Without it the image kept its natural
      1400px width inside a 598px frame and `overflow: hidden` cropped the right
-     half of the app away, measured as a rendered box of 1400×885 against a
+     half of the app away, measured as a rendered box of 1400×916 against a
      598×378 surface, with `object-fit` still at its default `fill`. */
   .feat-slide img {
     display: block;
@@ -769,7 +771,7 @@ const sections: Section[] = [
     justify-content: flex-end;
     gap: 12px;
     padding: 30px;
-    background: var(--paper-2);
+    background: var(--surface);
   }
   .feat-slide__kicker {
     font-size: 10px;
@@ -778,10 +780,10 @@ const sections: Section[] = [
   .feat-slide__title {
     font-size: clamp(19px, 2.1vw, 27px);
     line-height: 1.14;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     max-width: 24ch;
-    color: var(--ink-1);
+    color: var(--text);
   }
   @keyframes feat-slide-in {
     from {
@@ -838,7 +840,7 @@ const sections: Section[] = [
        would stick within is the centring gap). */
     align-items: start;
     padding-top: 34px;
-    border-top: 1px solid rgb(var(--line-rgb) / 0.12);
+    border-top: 1px solid var(--line-soft);
   }
   /* The evidence stays with the claim.
      ── What changed and why ────────────────────────────────────────────────
@@ -914,7 +916,7 @@ const sections: Section[] = [
     max-width: 56ch;
     font-size: 14px;
     line-height: 1.7;
-    color: var(--ink-3);
+    color: var(--text-2);
   }
   .feat-points {
     margin: 26px 0 0;
@@ -930,7 +932,7 @@ const sections: Section[] = [
     padding-left: 24px;
     font-size: 13px;
     line-height: 1.7;
-    color: var(--ink-3);
+    color: var(--text-2);
   }
   .feat-points b {
     color: var(--ink-1);
@@ -959,17 +961,17 @@ const sections: Section[] = [
     gap: 9px;
     margin-top: 26px;
     max-width: 58ch;
-    padding: 16px 18px;
-    border: 1px solid rgb(var(--line-rgb) / 0.1);
-    border-left: 2px solid rgb(var(--warning-rgb) / 0.5);
-    border-radius: var(--radius-2);
-    background: rgb(var(--line-rgb) / 0.02);
-    font-size: 12.5px;
-    line-height: 1.7;
-    color: var(--ink-3);
+    padding: 18px 20px;
+    border: 1px solid var(--card-line);
+    border-radius: var(--radius-3);
+    background: var(--surface);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-2);
   }
   .feat-limits span:first-child {
-    font-size: 9.5px;
+    font-size: 12px;
+    font-weight: 600;
     color: var(--warning);
   }
   .feat-guide {
@@ -1001,21 +1003,24 @@ const sections: Section[] = [
   }
   .feat-close__inner {
     padding: 48px;
-    border: 1px dashed rgb(var(--line-rgb) / 0.2);
+    border: 1px solid var(--card-line);
+    border-radius: 24px;
+    background: var(--surface);
   }
   .feat-close__inner h2 {
     max-width: 26ch;
     font-size: clamp(24px, 3.2vw, 40px);
     line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text);
   }
   .feat-close__inner p {
     margin-top: 16px;
     max-width: 58ch;
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.7;
-    color: var(--ink-3);
+    color: var(--text-2);
   }
   .feat-close__cta {
     display: flex;
@@ -1024,19 +1029,30 @@ const sections: Section[] = [
     margin-top: 28px;
   }
   .feat-btn {
-    padding: 13px 22px;
-    font-size: 11px;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
     text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
   .feat-btn--solid {
-    background: var(--ink-1);
-    color: var(--paper);
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
   }
+  .feat-btn--solid:hover { background: var(--text-2); border-color: var(--text-2); }
   .feat-btn--ghost {
-    color: var(--ink-1);
-    border: 1px solid rgb(var(--line-rgb) / 0.2);
+    color: var(--text);
+    border-color: var(--ghost-line);
   }
+  .feat-btn--ghost:hover { background: var(--surface-2); border-color: var(--muted); }
 
   /* ---- narrow ----------------------------------------------------------
      The hero stacks at 1080 (where the frame stops being a column and starts

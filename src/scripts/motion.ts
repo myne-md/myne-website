@@ -131,23 +131,6 @@ window.addEventListener("scroll", onViewportChange, { passive: true });
 window.addEventListener("resize", onViewportChange, { passive: true });
 window.addEventListener("load", onViewportChange);
 
-/** The spotlight: a card that follows the pointer. */
-function bindSpotlights(root: ParentNode = document) {
-  root.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((el) => {
-    if (el.dataset.spotlightBound === "1") return;
-    el.dataset.spotlightBound = "1";
-    el.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--my", `${e.clientY - r.top}px`);
-      },
-      { passive: true },
-    );
-  });
-}
-
 /** The top-edge progress rail. */
 function bindRail() {
   const rail = document.querySelector<HTMLElement>("[data-scroll-rail]");
@@ -245,7 +228,6 @@ function boot() {
   // rather than an empty one.
   document.documentElement.classList.add("motion-ready");
   scanReveals();
-  bindSpotlights();
   bindRail();
   choreograph();
 }
@@ -266,6 +248,5 @@ document.addEventListener("astro:page-load", () => {
   if (prefersReduced()) return;
   document.documentElement.classList.add("motion-ready");
   scanReveals();
-  bindSpotlights();
   bindRail();
 });

@@ -29,7 +29,7 @@ export const THEME_EVENT = "myne:themechange";
 export const THEMES = ["dark", "light"];
 
 /** Browser UI chrome colour per theme (the <meta name="theme-color">). */
-export const THEME_COLOR = { dark: "#0a0a0a", light: "#fbfbfa" };
+export const THEME_COLOR = { dark: "#000000", light: "#ffffff" };
 
 /**
  * Coerce any input to a valid theme name. Anything that is not exactly

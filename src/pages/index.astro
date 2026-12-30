@@ -272,76 +272,6 @@ const cmpRows: [string, string, string, string, string, string][] = [
         </div>
       </section>
 
-      <section class="faq" id="faq" aria-label="Questions and answers">
-        <div class="wrap">
-          <div class="faq-inner">
-            <div class="sec-head">
-              <h2>Questions, answered.</h2>
-              <p>
-                No vault is worth much if you can't understand it. Straight answers, including
-                the uncomfortable ones.
-              </p>
-            </div>
-            <div class="faq-list">
-              <details open>
-                <summary>
-                  What if I lose my password?
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
-                <div class="faq-body"><p class="answer">
-                  With your 24-word recovery phrase you re-derive your key and you're back in.
-                  Lose both and the data is gone. There is no reset link, because a reset link
-                  is a backdoor.
-                </p></div>
-              </details>
-              <details>
-                <summary>
-                  Can you read my notes?
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
-                <div class="faq-body"><p class="answer">
-                  No. Encryption happens on your device with a key we never receive. The sync
-                  server stores and routes ciphertext only.
-                </p></div>
-              </details>
-              <details>
-                <summary>
-                  Is it actually open source?
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
-                <div class="faq-body"><p class="answer">
-                  Client, server and protocol spec are all open. AGPL-3.0-only for code,
-                  CC-BY-4.0 for docs. No open core, no proprietary build.
-                </p></div>
-              </details>
-              <details>
-                <summary>
-                  What if Myne shuts down?
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
-                <div class="faq-body"><p class="answer">
-                  Your notes are plain markdown after decryption, so they open in any editor.
-                  The server is open source too, so you can keep syncing by hosting it yourself.
-                </p></div>
-              </details>
-              <details>
-                <summary>
-                  Is it ready to use?
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
-                <div class="faq-body"><p class="answer">
-                  It works, and it is not ready for you. Myne is in alpha: the spec and the
-                  threat model are public and still in draft. Expect breakage rather than polish.
-                </p></div>
-              </details>
-            </div>
-            <p class="faq-foot">
-              Still have a question? <a href="mailto:info@myne.md">info@myne.md</a>
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section class="open" id="open" aria-label="Open source">
         <div class="wrap open-inner">
           <div class="open-copy">
@@ -740,94 +670,6 @@ const cmpRows: [string, string, string, string, string, string][] = [
     max-width: 98ch;
   }
 
-  /* ---- FAQ ------------------------------------------------------------- */
-  .faq { padding: 20px 0 112px; scroll-margin-top: 86px; }
-  .faq-inner { max-width: 820px; margin: 0 auto; }
-  .faq-list { margin-top: 44px; }
-  .faq details {
-    margin-top: 10px;
-    border-radius: 16px;
-    background: var(--surface);
-    border: 1px solid var(--card-line);
-    transition: border-color 180ms ease, background-color 180ms ease;
-  }
-  .faq details:first-child { margin-top: 0; }
-  .faq details:hover { border-color: var(--line-2); }
-  .faq details[open] { border-color: var(--line-2); }
-  .faq summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 20px 24px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--text);
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .plus {
-    position: relative;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    display: block;
-    border-radius: 50%;
-    border: 1px solid var(--line-2);
-    color: var(--accent);
-    font-size: 0;
-    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease;
-  }
-  .plus::before,
-  .plus::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 12px;
-    height: 1.6px;
-    border-radius: 2px;
-    background: currentColor;
-    transform: translate(-50%, -50%);
-  }
-  .plus::after {
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
-  .faq details[open] .plus {
-    transform: rotate(45deg);
-    background: var(--accent-soft);
-  }
-  .faq details[data-faq-ready] .faq-body {
-    height: 0;
-    overflow: hidden;
-    transition: height 260ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .faq details[data-faq-ready] .faq-body { transition: none; }
-  }
-  .faq .answer {
-    padding: 0 24px 22px;
-    margin: 0;
-    max-width: 68ch;
-    font-size: 15px;
-    line-height: 1.68;
-    color: var(--text-2);
-  }
-  .faq-foot {
-    margin-top: 34px;
-    text-align: center;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .faq-foot a {
-    color: var(--accent);
-    font-weight: 500;
-    text-decoration: none;
-  }
-  .faq-foot a:hover { color: var(--accent-hover); }
-
   /* ---- merged open source + closing ----------------------------------- */
   .open { padding: 24px 0 124px; scroll-margin-top: 86px; }
   .open-inner {
@@ -987,7 +829,6 @@ const cmpRows: [string, string, string, string, string, string][] = [
     .open-inner { grid-template-columns: 1fr; gap: 40px; }
     .oss-ill { justify-self: start; max-width: 600px; }
     .compare { padding-bottom: 82px; }
-    .faq { padding-bottom: 82px; }
   }
   @media (max-width: 560px) {
     .hero-title { font-size: clamp(42px, 12vw, 58px); }
@@ -996,12 +837,9 @@ const cmpRows: [string, string, string, string, string, string][] = [
     .phone-frame { width: min(300px, 78vw); }
     .account { white-space: normal; word-break: break-word; }
     .quote { font-size: clamp(30px, 8.8vw, 42px); }
-    .faq summary { padding: 18px; }
-    .faq .answer { padding: 0 18px 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .landing .link svg,
-    .plus { transition: none; }
+    .landing .link svg { transition: none; }
   }
 </style>
 
@@ -1360,75 +1198,4 @@ const cmpRows: [string, string, string, string, string, string][] = [
   }
   initOssIll();
   document.addEventListener("astro:page-load", initOssIll);
-</script>
-
-<script>
-  function initFaq() {
-    const root = document.querySelector(".faq");
-    if (!root) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    root.querySelectorAll<HTMLDetailsElement>("details").forEach((d) => {
-      if (d.dataset.faqReady) return;
-      const summary = d.querySelector<HTMLElement>("summary");
-      const body = d.querySelector<HTMLElement>(".faq-body");
-      if (!summary || !body) return;
-      d.dataset.faqReady = "1";
-      body.style.height = d.open ? "auto" : "0px";
-      let busy = false;
-      summary.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (busy) return;
-        if (reduce) {
-          d.open = !d.open;
-          body.style.height = d.open ? "auto" : "0px";
-          return;
-        }
-        busy = true;
-        let done = false;
-        const finish = (fn: () => void) => {
-          if (done) return;
-          done = true;
-          fn();
-          busy = false;
-        };
-        const onEnd = (ev: TransitionEvent) => {
-          if (ev.propertyName !== "height") return;
-          body.removeEventListener("transitionend", onEnd);
-          finish(after);
-        };
-        let after: () => void = () => {};
-        if (d.open) {
-          body.style.height = `${body.scrollHeight}px`;
-          // Force the browser to resolve the pixel height before the next
-          // frame; without this the auto -> 0 change is not animatable and
-          // the card collapses instantly.
-          void body.offsetHeight;
-          after = () => {
-            d.open = false;
-            body.style.height = "0px";
-          };
-          body.addEventListener("transitionend", onEnd);
-          setTimeout(() => finish(after), 340);
-          requestAnimationFrame(() => {
-            body.style.height = "0px";
-          });
-        } else {
-          d.open = true;
-          body.style.height = "0px";
-          const h = body.scrollHeight;
-          void body.offsetHeight;
-          after = () => {
-            body.style.height = "auto";
-          };
-          body.addEventListener("transitionend", onEnd);
-          setTimeout(() => finish(after), 340);
-          requestAnimationFrame(() => {
-            body.style.height = `${h}px`;
-          });
-        }
-      });
-    });
-  }
-  initFaq();
-  document.addEventListener("astro:page-load", initFaq);
 </script>

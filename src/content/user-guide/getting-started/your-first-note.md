@@ -1,7 +1,7 @@
 ---
 title: "Your first note"
 category: "getting-started"
-updated: 2026-10-16
+updated: 2027-01-01
 summary: "The example notes a new vault is seeded with, how to create a note of your own and name it, how Myne autosaves as you type, how each note is encrypted, and what the bottom bar's save status tells you."
 tags: ["notes", "editor", "basics"]
 ---
@@ -16,7 +16,7 @@ They are ordinary notes with no special handling: edit them, rename them, or del
 
 ## Create a note
 
-When you want a note of your own, use the **+** button at the top of the sidebar's Notes list and choose **New note** — the same menu also holds a new note from a template, a new drawing, and a new folder. Myne creates the note and puts the cursor in its name in the sidebar, so you type the title first and press Enter. A note you never name shows as **Untitled** until you rename it, either from the sidebar or from the note's properties.
+When you want a note of your own, use the **New note** button at the top of the sidebar, beside the **New folder** and **New drawing** buttons. **New note from template…** is not among them; it stays in the command palette. Myne creates the note and puts the caret in the note's own title field, so you type the title first and press Enter. A note you never name shows as **Untitled** until you rename it, either from the sidebar or from the note's properties.
 
 Pressing `⌘T` / `Ctrl T` opens a new tab on a chooser card instead: search your notes to open one, pick from **Recent**, or create a new note or drawing from there. The command palette (`⌘K` / `Ctrl K`) reaches the same actions.
 

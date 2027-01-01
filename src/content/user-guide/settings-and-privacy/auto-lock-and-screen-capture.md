@@ -1,7 +1,7 @@
 ---
 title: "Auto-lock and screen-capture protection"
 category: "settings-and-privacy"
-updated: 2026-10-16
+updated: 2027-01-01
 summary: "How auto-lock closes your vault after a period of inactivity, the durations you can choose, and what screen-capture protection actually reaches: it is effective on recent Windows, and nothing is claimed for it on macOS, on Linux, or in a browser."
 tags: ["security", "privacy", "settings"]
 ---
@@ -22,29 +22,29 @@ What auto-lock does is **narrow the window** in which an unattended, unlocked va
 
 ### Getting back in after a re-lock
 
-When auto-lock fires it returns you to the Unlock screen, where your master password always reopens the vault. If you have set up [quick unlock](/user-guide/settings-and-privacy/quick-unlock/), a PIN field or a Touch ID button leads the screen, with the master-password form one **Use password instead** link away, so you can reverse the re-lock with a fast credential instead of retyping the full password. Quick unlock layers on top of the auto-lock-on-idle envelope; it does not change when the timer fires, only how quickly you get back in.
+When auto-lock fires it returns you to the Unlock screen, where your master password always reopens the vault. If you have set up [quick unlock](/user-guide/settings-and-privacy/quick-unlock/), a PIN field, a Touch ID button on macOS, or a fingerprint button on Linux leads the screen, with the master-password form one **Use password instead** link away, so you can reverse the re-lock with a fast credential instead of retyping the full password. Quick unlock layers on top of the auto-lock-on-idle envelope; it does not change when the timer fires, only how quickly you get back in.
 
-Two ceilings apply. Quick unlock allows **five consecutive failed attempts**; on the fifth, the stored credential is wiped and the vault falls back to the master password. And a configured **PIN** is unavailable on a **cold start** — after you quit and reopen Myne, the first unlock of the session always takes the full master password, after which the PIN option returns. A configured **Touch ID** credential is the exception: because macOS's own biometric prompt already guards it, it stays available on a cold start. The full details, including how the credential is stored, live in the [quick unlock](/user-guide/settings-and-privacy/quick-unlock/) article.
+Two ceilings apply. Quick unlock allows **five consecutive failed attempts**; on the fifth, the stored credential is wiped and the vault falls back to the master password. And a configured **PIN** is unavailable on a **cold start** — after you quit and reopen Myne, the first unlock of the session always takes the full master password, after which the PIN option returns. A configured **Touch ID** credential is the exception: because macOS's own biometric prompt already guards it, it stays available on a cold start. A **Linux fingerprint** credential is session-scoped, so it too waits for one master-password unlock after a restart. The full details, including how each credential is stored, live in the [quick unlock](/user-guide/settings-and-privacy/quick-unlock/) article.
 
 ## Screen-capture protection
 
 Screen-capture protection asks your operating system to keep the Myne window out of screenshots and screen recordings. It is applied before the window is first painted, and it is **on by default**.
 
-You can toggle it in the Privacy panel, and the toggle governs what happens **after** you unlock: the Welcome and Unlock screens are protected whatever the setting says, because that setting lives inside your vault and cannot be read until the vault is open. The panel says so when the toggle is off: "Protection always applies before unlock. After unlock, follows this preference." Turning it off is what you do to take a screenshot of your own notes. If protection before unlock is what is in your way, see [If the window looks black](#if-the-window-looks-black) below.
+You control it in **Settings → Privacy → Access**, under **Screen-capture protection**. One switch writes both halves: the vault preference and a device-local settings file that can be read before unlock, so it governs protection both before you unlock and after. When it is on, the helper reads: "Blocks screenshots and screen recording of this window on Windows 10 (May 2020 Update) and later. On macOS the call is made, but the system guarantees no exclusion." When it is off it reads: "Off on this device, before you unlock and after. Turn it back on here, or from the lock screen with the keyboard." Turning it off is what you do to take a screenshot of your own notes; if the lock screen is the thing in your way, see [If the window looks black](#if-the-window-looks-black) below.
 
 Be clear about its reach:
 
 - It is effective on **Windows 10 (the May 2020 Update, build 19041) and later**, and there only. The panel says so under the switch: "Effective on Windows 10 (May 2020 Update) and later. macOS and Linux have no system API for this, so it cannot block capture there." On older Windows builds the request quietly degrades, and the window is blacked out in a capture rather than left out of it.
 - On **macOS**, nothing is claimed. Myne still makes the call that used to do this, but Apple documents the constant behind it as one macOS no longer uses, and tells developers not to rely on it to keep content out of a capture. The call is kept because it still has an effect on some capture paths and costs nothing to keep. Treat a Mac as unprotected here, remote-control screen sharing included.
-- On **Linux**, no display server lets an application ask to be left out of a capture, so there is nothing for Myne to call. That is how the display servers work rather than a feature Myne has not written yet. On X11 any client can read the screen, so there is nowhere to put the check. On Wayland the compositor decides, and two of them let you set it yourself, per window: KWin's **Hide from Screencast** (Plasma 6.6, kept as a window rule from 6.7) and Hyprland's `no_screen_share` window rule. Set it there if you need it; Myne cannot ask for it on your behalf.
-- In a **browser**, a page cannot ask a compositor for this at all, so the setting governs nothing there.
+- On **Linux**, no display server lets an application ask to be left out of a capture, so there is nothing for Myne to call. The Privacy row is left out on Linux rather than offering a switch that changes nothing. That is how the display servers work rather than a feature Myne has not written yet. On X11 any client can read the screen, so there is nowhere to put the check. On Wayland the compositor decides, and two of them let you set it yourself, per window: KWin's **Hide from Screencast** (Plasma 6.6, kept as a window rule from 6.7) and Hyprland's `no_screen_share` window rule. Set it there if you need it; Myne cannot ask for it on your behalf.
+- In a **browser**, a page cannot ask a compositor for this at all, so the control is left out there rather than shown greyed.
 - Where it does work it uses the operating system's own content-protection feature, so it is only as strong as that feature, and it is **not anti-malware**. It stops a cooperating screen recorder from catching the window; it cannot stop software that has already compromised your machine from reading what's on screen.
 
 ### If the window looks black
 
 On Windows, protection works by asking the compositor to leave the Myne window out of every capture. Some software you might *want* to see the window is on the other side of that: remote-desktop tools, screen sharing in a meeting, and screen magnifiers such as ZoomText all read the screen the same way a recorder does. To them, Myne is a black rectangle.
 
-That matters most before you unlock, because the setting above cannot help you there: it lives inside your vault, and your vault is closed. Behind that black rectangle are the screens you least want to be locked out of: your account number, the 24-word recovery phrase you are asked to write down when you create a vault, and the QR code for adding a device.
+That matters most before you unlock, because Settings lives inside the vault and your vault is closed. Behind that black rectangle are the screens you least want to be locked out of: your identity phrase when it is shown, your account number, and the QR code for adding a device.
 
 So there is a way out that does not need an open vault. On any screen before unlock:
 
@@ -52,7 +52,7 @@ So there is a way out that does not need an open vault. On any screen before unl
 2. Press **Enter**. A dialog explains what turning it off means before anything is saved.
 3. Confirm. The window becomes visible to whatever was seeing black.
 
-This is **per device**, not per vault. It applies before you unlock and after, it is not synced to your other devices, and it stays set until you turn it back on. The same switch is in the Privacy panel afterwards, as **Allow screen capture on this device**, and while it is on, the toggle above it is greyed out and says why. Two switches quietly fighting over one window is worse than one switch that tells you which one is winning.
+This escape writes the **device-local** half, per device rather than per vault: it applies before you unlock and after, is not synced to your other devices, and stays set until you turn protection back on. The Privacy panel afterwards reads the effective state rather than the old preference, so its **Screen-capture protection** switch shows off with the helper "Off on this device, before you unlock and after. Turn it back on here, or from the lock screen with the keyboard." Turning it on there writes both halves again. There is no second, separate override row to reconcile.
 
 If you cannot reach the keyboard control at all (you are talking someone through it over the phone, say), the Myne app also accepts a command-line flag. Start the app itself with it, not the `myne` terminal command, which does something else entirely and will answer `unknown command`:
 

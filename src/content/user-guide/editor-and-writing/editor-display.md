@@ -1,7 +1,7 @@
 ---
 title: "Editor display and typography"
 category: "editor-and-writing"
-updated: 2026-10-16
+updated: 2027-01-01
 summary: "Tune the editor's reading surface: text size, line spacing, content width, font, and an optional line-number gutter, plus how dates and times are printed. All controls live in Settings, apply live, and store in your encrypted vault prefs. Mixed-direction text needs no setting at all."
 tags: ["editor", "settings"]
 ---
@@ -33,11 +33,11 @@ On the **Editor** panel's **Editing** tab, three controls decide how Myne prints
 
 - **Date format** — helper text: "How a date is written wherever Myne shows one." The options are **Match language**, which follows the interface language you chose, plus one option per layout, each labelled with the same worked example date so you can see what you are picking.
 - **Time format** — **Match language**, **24-hour**, or **12-hour**. Helper text: "Whether times are shown on a 24-hour or 12-hour clock."
-- **Time zone**, helper text: "Which zone decides what counts as today, and so which note your daily, weekly and monthly notes open. Leave empty to follow this device. The choice settles per device: no other device overwrites it, so an override can put this device on a different day from your others. Times you write in a note are never changed; 09:00 stays 09:00 everywhere."
+- **Time zone**, helper text: "Leave empty to follow this device. The choice settles per device: no other device overwrites it, so an override can put this device on a different day from your others. Times you write in a note are never changed; 09:00 stays 09:00 everywhere." The row explains what the choice does: "Which zone decides what counts as today, so which daily note opens, and which clock the calendar counts its hours in."
 
-The first two change what you see wherever Myne prints a date, including a due date on a task line inside a note; they never change the note itself. **Time zone** decides two things: what Myne counts as today, so a task due today stays due today when you travel, and so does which note [this week's or this month's note](/user-guide/notes-and-organization/periodic-notes/) opens. The command line is the exception: it uses the clock of the machine it runs on and says so. Type a zone name like `Europe/Berlin`; a name Myne cannot use is refused rather than stored, with "Myne doesn't know that time zone. Use a name like Europe/Berlin."
+The first two change what you see wherever Myne prints a date, including a due date on a task line inside a note; they never change the note itself. **Time zone** decides what Myne counts as today, so a task due today stays due today when you travel, and which note [this week's or this month's note](/user-guide/notes-and-organization/periodic-notes/) opens, and it sets the hours the calendar axis counts; a timed calendar event keeps its own stored zone and is drawn converted onto that axis. The command line is the exception: it uses the clock of the machine it runs on and says so. Choose a zone by searching a city or offset; a name Myne cannot use is refused rather than stored.
 
-A time you type into a note is never rewritten by any of this. Myne stores note times as plain wall-clock text, so `09:00` stays `09:00` everywhere, and no zone name is written into a note.
+A time you type into a note is never rewritten by any of this. Myne stores task and note times as plain wall-clock text, so `09:00` stays `09:00` everywhere. A timed calendar event is the deliberate exception: it stores its own IANA `timezone` beside its wall clock, so the event is the same instant on every device.
 
 [Dates and times](/user-guide/settings-and-privacy/dates-and-times/) covers the rest: which of the three travel with your vault and which stay on the device, what the phone shows, and what happens when you search a note for a date the way you read it.
 

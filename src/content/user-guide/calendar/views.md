@@ -1,7 +1,7 @@
 ---
 title: "Month, week, day and agenda"
 category: "calendar"
-updated: 2026-11-29
+updated: 2027-01-01
 summary: "The desktop calendar's four views and the phone's three, how to move between them, the gestures that create, move and resize an event on the hour axis, and where a hidden calendar goes when you untick it."
 tags: ["calendar", "notes"]
 ---
@@ -16,7 +16,7 @@ The phone's month view is a dot grid instead: a dot marks a day with events, and
 
 ## Week and day
 
-**Week** and **Day** draw an hour axis with the day's hours down the left and the current time as a line across it. All-day events sit in a band above the axis rather than at midnight, so an all-day event never looks like a 00:00 appointment.
+**Week** and **Day** draw an hour axis with the day's hours down the left and the current time as a line across it. The axis counts the display zone — the **Time zone** under Settings → Editor → Editing, or this device when that is empty — and when that differs from the device's own zone a second, smaller clock sits under each hour. A timed event is drawn at the instant its own stored zone names, converted onto that axis, and a block whose zone differs from the axis names its zone on the block. All-day events sit in a band above the axis rather than at midnight, so an all-day event never looks like a 00:00 appointment.
 
 Three gestures work on the axis, and each has a keyboard or form equivalent, because a drag is never the only way to do something:
 

@@ -1,7 +1,7 @@
 ---
 title: "Run your own sync server"
 category: "sync-and-devices"
-updated: 2026-10-19
+updated: 2027-01-01
 summary: "Bring up the Myne sync server on a machine you control: a pinned source tag, a compose file, and a domain. Covers the TLS edge, the policy knobs, the operator panel, sizing, backup, and what operating the server makes you responsible for."
 tags: ["sync", "security", "privacy"]
 ---
@@ -179,7 +179,7 @@ curl https://your.domain/readyz     # {"status":"ready"} once migrations finish
 
 Open **Settings → Sync → Connection** on a desktop client, enter `https://your.domain` under **Sync server**, and choose **Connect**. Myne checks the server's certificate against the public authorities and checks the server name, automatically, on the first connection and every one after it. There is nothing to compare or paste. [Server certificates](/user-guide/sync-and-devices/server-certificates/) covers what the check does and does not prove.
 
-The first device on an account approves itself, and it also has to accept the beta terms before it will sync. Every device added after that waits for approval. [Turn on sync](/user-guide/sync-and-devices/turn-on-sync/) walks the whole flow.
+The first device on an account approves itself, and it also has to accept the beta terms before it will sync. A further device added through the approval flow waits for approval, though the server cannot enforce that declaration against a device holding the identity phrase: that device can declare the recovery path and self-approve. [Turn on sync](/user-guide/sync-and-devices/turn-on-sync/) walks the whole flow.
 
 ## The policy knobs
 
@@ -384,7 +384,7 @@ Two properties of the server itself are worth knowing, and both are the same on 
 
 **The compose file on this page is the runnable copy.** The same stack file exists in Myne's operations repository, and the two can drift. If a line here contradicts what you were given elsewhere, the operations repository is the one that is deployed. [Myne in a browser](/user-guide/getting-started/myne-in-your-browser/) covers the client-side half.
 
-**Myne's source is not published, which is why things cannot be rebuilt — not why they cannot be run.** The sync server and the browser client are both built from source, which is what makes the rest of this page followable, and the browser client bundles its own security headers so a self-hosted instance is not a weaker copy. What nobody outside the project can do is rebuild a release and compare it byte for byte, and the desktop installers carry no signature for your operating system to check. Serving the bundle to other people is a different matter, and the honest position is in [Myne in a browser](/user-guide/getting-started/myne-in-your-browser/): an instance you run is yours to serve, and it removes an outside operator from the path for your own use, but not for anyone else using it.
+**The source is published, but a release build still cannot be compared byte for byte.** The sync server and the browser client are built from source, which is what makes the rest of this page followable, and the browser client bundles its own security headers so a self-hosted instance is not a weaker copy. What nobody outside the project can do is rebuild a release and match its hash exactly, and the local build is not signed by a publisher. Serving the bundle to other people is a different matter, and the honest position is in [Myne in a browser](/user-guide/getting-started/myne-in-your-browser/): an instance you run is yours to serve, and it removes an outside operator from the path for your own use, but not for anyone else using it.
 
 **Running the server does not make it trustworthy, and no server is.** A server operator can see that a device connected, the connection's IP for as long as it lasts, how many devices the account has, and the size and count of the encrypted blobs. It cannot read a note. What changes when you self-host is which person can do that, not whether they can.
 

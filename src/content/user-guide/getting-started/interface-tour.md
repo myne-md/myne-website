@@ -1,7 +1,7 @@
 ---
 title: "A tour of the interface"
 category: "getting-started"
-updated: 2026-10-15
+updated: 2027-01-01
 summary: "A guided tour of the main Myne window: the note sidebar with its search row and create buttons, the tab strip and editor with its note-actions menu, the multi-tab right panel, the command palette, and the status bar along the bottom."
 tags: ["basics", "editor", "sidebar"]
 ---
@@ -57,7 +57,7 @@ The status bar along the bottom carries small, persistent controls and readouts.
 - **Tags**: opens the [tag browser](/user-guide/find-and-connect/tags/) for the vault.
 - **Views**: opens the [saved views](/user-guide/editor-and-writing/saved-views/) surface.
 - **Graph**: opens the graph view of your notes and their links (also `⌘⇧G`).
-- **Settings**: the gear opens settings (also `⌘,`). Its panels cover your account and vault, privacy, sync, the editor, files, transcription, hotkeys, appearance, storage, and an about page. See [Settings & privacy](/user-guide/settings-and-privacy/overview/).
+- **Settings**: the gear opens settings (also `⌘,`). Its panels cover your account and vault, privacy, sync, connections, the editor, files, transcription, hotkeys, appearance, storage, about and diagnostics. See [Settings & privacy](/user-guide/settings-and-privacy/overview/).
 - **Lock**: locks the vault immediately and returns to the Unlock screen. The command palette lists the same action as **Lock vault**.
 - **Vim mode**: when Vim keyboard mode is on, shows the current mode (Normal, Insert, Visual, or Replace).
 - **Word count**: the [document-statistics](/user-guide/editor-and-writing/document-statistics/) readout for the current note (words and characters, with the full breakdown on hover); it follows your selection when you have one.
@@ -68,7 +68,7 @@ Right-click anywhere on the bottom bar to hide or show individual items, right-c
 
 ## Panels that are hidden until you ask for them
 
-Some controls are not missing, just kept out of the way. Turning on **Developer mode** in Settings → About adds a **Developer** group at the bottom of the settings list — **AI**, **Network** (Tor routing) and **CLI** (terminal access) — and reveals the **Vim keyboard mode** setting in the Editor panel. Turning it back off hides those controls again without switching off anything already running. If you are looking for a panel this tour does not name, that is where it is; see [Developer mode](/user-guide/settings-and-privacy/developer-mode/).
+Some controls are not missing, just kept out of the way. Turning on **Developer mode** in Settings → About adds a **Developer** group at the bottom of the settings list — **AI** and **Network** (Tor routing) — reveals the **Terminal access** section inside the **Connections** panel, and reveals the **Vim keyboard mode** setting in the Editor panel. Turning it back off hides those controls again without switching off anything already running. If you are looking for a panel this tour does not name, that is where it is; see [Developer mode](/user-guide/settings-and-privacy/developer-mode/).
 
 ## The command palette
 

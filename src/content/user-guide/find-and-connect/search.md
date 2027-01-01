@@ -1,12 +1,12 @@
 ---
 title: "Search"
 category: "find-and-connect"
-updated: 2026-08-13
+updated: 2027-01-01
 summary: "How to search across every note in your vault from the command palette, the operators and boolean syntax that turn a search into a filter, what a result row shows including its match-context line, and how attachment text is folded into search where available."
 tags: ["search", "attachments"]
 ---
 
-Search lives in the command palette. Press `⌘K` (or its alias `⌘P`) to open it: it shows commands first, and as you type it searches the full text of every note in your vault.
+Search lives in the command palette. Press `⌘K` (or its alias `⌘P`) to open it: it shows commands first, and as you type it searches the full text of every note in your vault. Once your query is two characters or longer, a **Files** section also lists attachments whose filename matches; each row says which note uses it or **not used in a note**. Choosing a used file opens that note, and an unused one opens the attachments library where you can act on it.
 
 ![The command palette open with a search term entered and matching note results listed.](./search.png)
 
@@ -68,7 +68,7 @@ Each result shows the note's **title**. A result from an [archived](/user-guide/
 
 A body match also shows one line of context under the title, with the matched words highlighted, so you can see why a note is in the list. Myne builds that line on your device by decrypting the notes already shown to you — a handful per search, never the whole vault — and the search index itself holds only what it needs to rank matches, not a readable copy of your content. Nothing is decrypted for a note that is not already on the list in front of you. When a note matched in its body and Myne could not quote the matching words — a stem-only match, where the word in the note is not the word you typed — the row falls back to a small **↳ matched in body** hint instead.
 
-Notes in the Trash and notes marked as templates are hidden from the sidebar and never appear in search results.
+Notes in the Trash and notes marked as templates are hidden from the sidebar and never appear in search results. The **Files** section matches filenames only, not a file's contents; content inside an attachment is found through the note that embeds it, with the paperclip **in attachment** badge described above.
 
 ## Private by design
 

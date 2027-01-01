@@ -1,7 +1,7 @@
 ---
 title: "Upgrade your vault format"
 category: "safety-and-recovery"
-updated: 2026-10-30
+updated: 2027-01-01
 summary: "Myne has two upgrades: the storage-format upgrade that re-encrypts a v0.1 vault, and the one-way change that retires a vault's own recovery phrase so the vault opens with its password alone. Which one you see, what each asks for, what cannot be undone, and what changes afterwards."
 tags: ["vault", "recovery", "backup", "sync"]
 ---
@@ -54,7 +54,7 @@ After you unlock again, the same block says your vault was upgraded and that the
 
 ## The upgrade that retires a vault phrase
 
-This is the upgrade that removes a vault's own recovery phrase. It does **not** replace that phrase with anything: after it runs, the vault opens with its master password and nothing else. Your identity phrase is not a way into the vault either, before or after, because it recovers who you are rather than the notes.
+This is the upgrade that removes a vault's own recovery phrase. It does **not** replace that phrase with anything: after it runs, the vault opens with its master password and nothing else. For a vault that carries its own recovery phrase rather than a legacy identity wrap, your identity phrase is not a way into the vault before or after, because it recovers who you are rather than the notes.
 
 **This is the irreversible part, and it happens on the confirming press.** Your saved vault recovery phrase stops opening this vault, and there is no credential behind it. Myne says both warnings on screen before you confirm: the phrase will stop working, and every device you use must be updated first, because an older version of Myne cannot open the vault once this change syncs. There is no undo, no "put it back" button, and a backup restore is the only way back to the older shape.
 
@@ -89,7 +89,7 @@ If it refuses, the message names why and nothing was changed: the identity is lo
 
 ## The upgrade you never see
 
-Unlocking a vault also moves it forward, silently, and there is nothing to press. A vault written before 2026-10-30 carries a second wrapped copy of its key, sealed to its owner's identity; unlocking it once removes that copy and leaves the password wrap. The vault opens with your password exactly as it did a second earlier, nothing on screen mentions it, and the only way to notice is afterwards: the unlock screen no longer offers a phrase door for that vault.
+Unlocking a vault also moves it forward, silently, and there is nothing to press. A vault written before 2026-10-30 carries a second wrapped copy of its key, sealed to its owner's identity; until that first unlock the identity phrase still opens that legacy vault, and a backup of it taken while the wrap is present still opens with the identity phrase too. Unlocking it once removes that copy and leaves the password wrap. The vault opens with your password exactly as it did a second earlier, nothing on screen mentions it, and the only way to notice is afterwards: the unlock screen no longer offers a phrase door for that vault.
 
 If it cannot complete, the vault is left as it was and the next unlock tries again. Nothing is lost, and there is no state you have to repair.
 

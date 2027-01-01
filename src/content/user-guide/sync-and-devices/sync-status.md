@@ -16,7 +16,7 @@ Under **Settings → Sync → Connection**, in **Sync status**, a coloured dot a
 
 - **Sync off** — no server is configured. Nothing syncs.
 - **Not enrolled** — a server is set, but this device is not yet a member of the account. Add it (see [Add a device](/user-guide/sync-and-devices/add-a-device/)).
-- **Awaiting approval** — this device is connected but waiting for an existing device to approve it.
+- **Awaiting approval** — this device is connected and the app is waiting for an existing device to approve it. That approval is client posture: the server cannot enforce the declaration against a device holding the identity phrase, which self-approves on the recovery path.
 - **Synced** — this device is up to date.
 - **Syncing…** — a sync is in progress.
 - **Sync error** — the last sync did not complete, for a reason Myne could not name.

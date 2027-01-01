@@ -1,12 +1,12 @@
 ---
 title: "Account"
 category: "settings-and-privacy"
-updated: 2026-10-23
+updated: 2027-01-01
 summary: "The Account panel names the account that groups the vaults on this device, lists those vaults with their state and grouping actions, and shows your identity's account number. This page also explains the two kinds of account number and which one your vault has."
 tags: ["settings", "devices", "security"]
 ---
 
-The **Account** panel is the account-level surface: it names the account this device groups vaults under and lists the vaults in that group. The browser clipper has its own panel: see [Browser clipper](/user-guide/attachments-and-import/browser-clipper/). It sits first in the settings rail. It shows your identity's account number when this device holds an identity, and it never shows a vault's own number, which this page explains below.
+The **Account** panel is the account-level surface: it names the account this device groups vaults under and lists the vaults in that group. The browser clipper lives in the **Connections** panel: see [Browser clipper](/user-guide/attachments-and-import/browser-clipper/). It sits first in the settings rail. It shows your identity's account number when this device holds an identity, and it never shows a vault's own number, which this page explains below.
 
 ![The Account settings panel, here on a vault that stands on its own rather than in a group.](./account.png)
 
@@ -26,7 +26,7 @@ On a phone, the vault-scoped controls live in a **Vault** category of their own 
 
 The group heading and the vault's own name are two different things, and the split is deliberate: the heading is a per-device arrangement of vaults, built from their names, while the **vault** is the sealed container itself, whose label and icon live in the [Vault panel](/user-guide/settings-and-privacy/vault/) and travel with it. A vault keeps its label wherever it goes; the grouping describes only this device's own arrangement of them.
 
-In a browser the panel is shorter: browser extensions do not pair with a browser tab, so there is no clipper panel or extension list there, and the vault roster is what remains.
+In a browser the panel is shorter: browser extensions do not pair with a browser tab, so there is no clipper section or extension list there, and the vault roster is what remains.
 
 ## Your account number
 

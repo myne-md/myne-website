@@ -1,7 +1,7 @@
 ---
 title: "Ask your notes"
 category: "ai"
-updated: 2026-10-18
+updated: 2027-01-01
 summary: "The AI Chat tab has one composer, and every message you send starts an agent run. The run works on the notes in the scope you set and writes its answer into the transcript."
 tags: ["ai", "search"]
 ---
@@ -17,24 +17,24 @@ With AI on, the AI Chat tab lets you ask questions in plain language. There is o
 
 The AI Chat tab lives in the right sidebar alongside Backlinks, Unlinked mentions, and Outline. Select it from the right panel's tab strip, or run **Open AI Chat** from the command palette (in the **AI** category). If you have the right panel hidden, the palette command is the quickest way in.
 
-The header shows a status: **No provider**, **Not answering**, **Unavailable**, or **Ready**, replaced by the provider's name when a provider is the thing answering. Below it, when the tab is ready, Myne shows a one-line reminder that answers may be wrong and that you should check the notes it cites. That chip is the only place the tab names where a request goes. Individual answers in the transcript carry no such label, so read the chip before you send rather than the turn afterwards.
+The header carries a status chip naming the state the panel is actually in — for example **Off**, **No provider**, **No model**, **No API key**, **Consent needed**, **Not answering**, **Unavailable** or **Ready** — replaced by the provider's name when a provider is the thing answering. Below it, when the tab is ready, Myne shows a one-line reminder that answers may be wrong and that you should check the notes it cites. Each answer in the transcript also carries its own quiet line naming the backend that produced it: **Answered on this device**, **Answered by <runtime>, on this computer**, or **Answered by <provider>. Your notes were sent there.** The line is written when the answer is finished and keeps that attribution even if you change what answers later.
 
 ## Asking a question
 
-1. Check what the run may touch. The control under the box is marked **Working on** and reads **All notes** for a new conversation, or a folder you attached, or **This note** when the sidebar has a note open beside the box. Press it to pick a different one.
-2. Type your question in the box marked **Ask the AI to change these notes**. The same box takes questions and change requests; there is no mode to choose.
+1. Check what the run may touch. The dropdown under the box is labelled **Working on** and shows the current scope: **This note** when a note is open, **All notes** when none is, or a folder you picked. Open it to pick a different scope; the list offers **All notes**, **This note** when there is one, and the vault's folders.
+2. Type your question in the composer, whose placeholder reads **Ask the AI…**. The same box takes questions and change requests; there is no mode to choose.
 3. Press Enter to send, or Shift+Enter to start a new line.
 4. Your turn appears in the transcript with the scope it was sent under, followed by the assistant's turn.
 5. The answer arrives whole rather than a word at a time, so a long question is a wait with nothing on screen changing. The run's own line in the transcript says it is working, and **Stop** sits under the box. Stopping ends the run; there is no partial answer to keep.
 6. The same line reports what the run cost when it stops. Open it for the three figures: how many requests it made, how many notes it read, and roughly how many characters of your notes were sent to the provider, or **nothing left this device** when the run stayed here. See [The agent hub](/user-guide/ai/the-agent-hub/) for that line.
 
-**A new conversation starts on the whole vault**, minus any folder you excluded from AI. That is the default because "ask about my notes" is the ordinary question; attaching a folder or leaving **This note** makes it narrower. Next to the count of notes in scope, the panel also says how many your excluded folders took out, including when that number is zero, so a number you did not expect is explainable where you are looking rather than in another article.
+**A note open beside the box makes that note the default scope; with no note open the default is the whole vault**, always minus any folder you excluded from AI. Picking a folder narrows it further. Next to the count of notes in scope, the panel also says how many your excluded folders took out, including when that number is zero, so a number you did not expect is explainable where you are looking rather than in another article.
 
 When there is genuinely nothing to work on (the vault is empty, or every note in it sits in an excluded folder) the box refuses what you type and the scope control is outlined, so the block is on screen before you have written a paragraph. Notes at the top level of your vault are not offered as a folder: the list holds the folders your notes are actually in.
 
 A run that proposes changes opens a review card when it stops. A run that only answered you does not: the answer stays in the transcript. See [Let the AI change your notes](/user-guide/ai/agent-runs/).
 
-Each message is its own run. Earlier turns stay on screen so you can read back what you asked, but they are not sent to the model, so a follow-up like "shorter" has nothing to shorten. Say the whole thing again in each message.
+Each message is its own run, but the recent part of the conversation travels with it: your earlier messages and the assistant's replies, bounded by length rather than by how far back it goes, so a follow-up like "shorter" has something to shorten. The bound is the **Conversation carried into each request** setting under Settings → Developer → AI → Limits; a single message too long for it arrives shortened and marked as shortened. Notes read during an earlier run are not carried, and **New chat** clears this memory along with the transcript.
 
 **New chat** in the tab header clears the transcript and stops a run that is still working. If a run had finished and its changes were waiting on the review card, that proposal goes with the conversation and nothing is written, the same outcome as locking your vault mid-run. What it does not clear is the offer to undo the last run that *did* write, because that run already changed your notes; with the turn cleared, that revert control appears in the panel's own controls.
 
@@ -54,11 +54,7 @@ Conversations persist as vault content: the full turn list is sealed into the va
 
 ## When the chat cannot answer
 
-The tab names why it cannot answer, because each reason has a different fix.
-
-- **No provider**: nothing is set up to answer, so chat, summaries and rewriting have nothing to run on. Settings → Developer → AI is where you set one up.
-- **Not answering**: what you set up is not responding, either a runtime that is not running or a provider that is unreachable. Check it, then send again.
-- **Unavailable**: this build of Myne was compiled without local AI, so nothing here can run. No setting changes that.
+The tab names why it cannot answer, because each reason has a different fix. The full state list is in [Turning on AI](/user-guide/ai/turning-on-ai/#what-ready-means); the common ones are **No provider** (nothing is set up to answer; set one up in Settings → Developer → AI), **No model** or **No API key** (a provider is named but something it needs is missing), **Consent needed** (this device has not accepted sending to that provider), **Not answering** (the runtime or provider is unreachable), and **Unavailable** (this build was compiled without local AI, so no setting changes that).
 
 When a provider refuses a single request, Myne repeats the reason it gave: a key it rejected, credit you are out of, a request it did not answer in time. A refused request is not sent again on its own.
 

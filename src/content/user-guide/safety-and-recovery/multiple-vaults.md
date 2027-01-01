@@ -1,7 +1,7 @@
 ---
 title: "Multiple vaults"
 category: "safety-and-recovery"
-updated: 2026-10-22
+updated: 2027-01-01
 summary: "How to keep more than one vault, how to switch between them, how to give each a name and icon, what you can see before a vault is unlocked, and how vaults stay independent of one another."
 tags: ["vault", "privacy"]
 ---
@@ -30,7 +30,7 @@ On macOS and iOS, a vault this device has unlocked before is listed by its real 
 
 When you have more than one vault, Myne groups them under an **account** so the picker reads as your vaults rather than a list of strangers. The group has no name you type: its heading is built from the names of the vaults inside it, which is also what keeps two groups from carrying one invented label. The grouping lives only on this device: it is not synced, and it does not change how your vaults are encrypted or how the server sees them.
 
-Each vault keeps its own password and its own key. What a vault carries beyond that depends on how it was created. A vault created from your **identity** has no recovery phrase and no account number of its own, because the identity is both: that is what makes a second vault cost one password and nothing else to write down. A vault that still has its own recovery phrase and account number (created before identities existed, or created in a browser) keeps them, and its kit still has to be stored as before.
+Each vault keeps its own password and its own key. What a vault carries beyond that depends on how it was created. A vault created from your **identity** has no recovery phrase and no account number of its own, because the identity supplies both the account and the recovery of who you are, while the vault itself needs only its password: that is what makes a second vault cost one password and nothing else to write down. A vault that still has its own recovery phrase and account number (created before identities existed, or by an older version) keeps them, and its kit still has to be stored as before.
 
 The grouping is automatic. On upgrade, the vaults already on this device are placed into one account. A new vault joins the account you most recently unlocked, or a fresh account if this is your first vault. On a device with no keychain (Windows, Linux, and Android today), there is nowhere to seal the account record, so vaults stay listed individually with no grouping and no error.
 
@@ -48,13 +48,13 @@ Like the vault's contents, its name and icon live inside the vault's encrypted p
 
 ## Vaults are independent
 
-Each vault is its own world: its own notes, folders, settings, key and backups. A backup is of one specific vault and restores only that vault. Changing your password in one vault does nothing to another. Nothing moves between them on its own. What they may share is a recovery credential: every vault owned by one identity opens with that identity's phrase, while each still needs its own password on each device.
+Each vault is its own world: its own notes, folders, settings, key and backups. A backup is of one specific vault and restores only that vault. Changing your password in one vault does nothing to another. Nothing moves between them on its own. A vault created from your identity opens with its own password alone; your identity phrase identifies you across the vaults the account owns and decrypts none of those password-only vaults. It does open a legacy identity-wrapped vault and the backups that still carry that wrap until an unlock or the format upgrade removes it, and a holder can accept or rejoin shared vaults addressed to the identity with a new device password. A vault that still carries its own recovery phrase keeps that phrase as a separate credential for that vault until its format is upgraded.
 
 The one way anything crosses is if you ask for it: [importing notes from another vault](/user-guide/attachments-and-import/combine-two-vaults/) copies notes and their attachments into the vault you have open. It is one-directional, it runs once, and the vault you import from is not changed.
 
 ## Managing the list
 
-From the picker you can open an existing vault, **create another vault**, **restore from backup**, or **add this device to an account** you already sync (see [Add a device](/user-guide/sync-and-devices/add-a-device/)). The vault switcher in the sidebar carries the create and add-a-device entries too, so you can reach them without locking up first. Removing a vault from the list means **deleting** it: there is no "remove from the list but keep the files" option, and Myne doesn't pretend there is. Deleting a vault is permanent (see what that entails in [Delete a vault](/user-guide/settings-and-privacy/delete-a-vault/)).
+From the picker you can open an existing vault, **create another vault**, or **restore from backup**. The vault switcher in the sidebar carries **Create another vault** and an invitations row when this identity has invitations waiting, so you can reach them without locking up first. Adding a device is covered in [Add a device](/user-guide/sync-and-devices/add-a-device/). Removing a vault from the list means **deleting** it: there is no "remove from the list but keep the files" option, and Myne doesn't pretend there is. Deleting a vault is permanent (see what that entails in [Delete a vault](/user-guide/settings-and-privacy/delete-a-vault/)).
 
 ## Limits
 

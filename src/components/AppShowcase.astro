@@ -61,7 +61,7 @@ interface Props {
 const { dark, light, alt, phone, eager = false, w = 2200, h = 1390 } = Astro.props;
 ---
 
-<div class="shot-wrap">
+<div class:list={["shot-wrap", phone && "shot-wrap--phone"]}>
   <ShotFrame ratio={`${w} / ${h}`}>
     <img
       class="shot__img"
@@ -124,6 +124,9 @@ const { dark, light, alt, phone, eager = false, w = 2200, h = 1390 } = Astro.pro
   .shot-wrap {
     position: relative;
     width: 100%;
+    padding: 0;
+  }
+  .shot-wrap--phone {
     padding: 0 0 46px 0;
   }
   .shot__img {
@@ -176,10 +179,8 @@ const { dark, light, alt, phone, eager = false, w = 2200, h = 1390 } = Astro.pro
      already below the size where the phone reads as a phone, and a second
      unreadable rectangle costs the reader attention and the page bytes. */
   @media (max-width: 1079px) {
-    .shot-wrap {
+    .shot-wrap--phone {
       padding-bottom: 0;
-      max-width: 720px;
-      margin: 0 auto;
     }
     .shot__phone {
       display: none;

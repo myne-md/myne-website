@@ -169,24 +169,30 @@
   .ug-prevnext-card--right { text-align: left; }
 }
 
-/* Recommended reading — rendered between body and prev/next per Penpot rev 1. */
+/* Recommended reading — rendered between body and prev/next per Penpot rev 1.
+   Rows use the same rounded, separated card language as Prev/Next, and each
+   card is one link: the anchor's ::after covers the row so tags stay labels. */
 .ug-recommended__list {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line-1);
-}
-.ug-recommended__list { margin: 0 -16px; }
-.ug-recommended__row {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+}
+.ug-recommended__row {
+  position: relative;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line-1);
-  transition: background-color 120ms ease-out;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-2);
+  transition: border-color 160ms ease;
 }
-.ug-recommended__row:hover { background: var(--paper-2); }
+.ug-recommended__row:hover { border-color: var(--line-2); }
 .ug-recommended__link {
   display: flex;
   flex-direction: column;
@@ -194,6 +200,17 @@
   text-decoration: none;
   flex: 1;
   min-width: 0;
+}
+.ug-recommended__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2);
+}
+.ug-recommended__link:focus-visible { outline: none; }
+.ug-recommended__link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .ug-recommended__cat {
   font-size: 11px;
@@ -219,14 +236,14 @@
 }
 .ug-recommended__chip {
   font-size: 13px;
-  color: var(--ink-3);
-  background: var(--paper-2);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.12);
   border-radius: var(--radius-1);
   padding: 1px 6px;
 }
 .ug-recommended__chip--more {
   background: transparent;
-  color: var(--ink-3);
+  color: var(--accent);
   font-weight: 500;
 }
 
@@ -234,7 +251,7 @@
   .ug-recommended__row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 10px;
   }
 }
 
@@ -788,10 +805,10 @@ body[data-userguide-sidebar="open"] .ug-mobile-toggle__icon--close { display: bl
 }
 .ug-root .ug-sidebar__cat-count {
   flex: none;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
-  color: var(--ink-4);
-  opacity: 0.75;
+  color: var(--muted);
+  opacity: 1;
   font-variant-numeric: tabular-nums;
 }
 .ug-root .ug-sidebar__cat-link:hover {
@@ -805,7 +822,7 @@ body[data-userguide-sidebar="open"] .ug-mobile-toggle__icon--close { display: bl
   color: var(--ink-0);
 }
 .ug-root .ug-sidebar__cat-link.active .ug-sidebar__cat-count {
-  color: var(--ink-3);
+  color: var(--text-2);
   opacity: 1;
 }
 /* Only the open category's list is painted; every list is in the DOM so the
@@ -866,11 +883,12 @@ body[data-userguide-sidebar="open"] .ug-mobile-toggle__icon--close { display: bl
   padding: 0;
 }
 .ug-root .ug-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--ink-4);
+  font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink-2);
   margin: 0 0 14px;
 }
 
@@ -961,6 +979,11 @@ body[data-userguide-sidebar="open"] .ug-mobile-toggle__icon--close { display: bl
 .ug-root .ledger-prose pre {
   background: var(--paper-2);
   border: 1px solid rgb(var(--line-rgb) / 0.1);
+}
+.ug-root .ledger-prose pre code {
+  background: transparent;
+  border: 0;
+  color: inherit;
 }
 .ug-root .ledger-prose blockquote {
   border-left: 2px solid var(--accent);

@@ -56,18 +56,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     padding: 0;
-    /* No margin. The bar is a fixed `--nav-h` tall and centres its children,
-       so the switch no longer has to pretend to be a 19px row: its own
-       negative margin is what made the bar 55px on most routes and 68px on
-       the guide, which moved the page under it on every navigation. */
     margin: 0;
     background: transparent;
-    border: 1px solid rgb(var(--line-rgb) / 0.16);
-    border-radius: 6px;
-    color: var(--ink-2);
+    border: 1px solid var(--ghost-line);
+    border-radius: 999px;
+    color: var(--text-2);
     cursor: pointer;
     flex-shrink: 0;
     transition:
@@ -76,9 +72,9 @@
       background var(--duration-fast) var(--ease-standard);
   }
   .theme-toggle:hover {
-    color: var(--ink-1);
-    border-color: rgb(var(--line-rgb) / 0.3);
-    background: rgb(var(--line-rgb) / 0.04);
+    color: var(--text);
+    border-color: var(--muted);
+    background: var(--surface);
   }
   .theme-toggle:focus-visible {
     /* The canon's focus idiom (2px accent + 1px paper offset), same as
@@ -175,7 +171,11 @@
   // the toggle node on every swap; the stored choice must be re-applied or a
   // light reader flashes dark for a frame. `paint` also re-fires the redraw
   // event the canvas listens for.
-  document.addEventListener("astro:after-swap", () => paint(readTheme()));
+  document.addEventListener("astro:after-swap", () => {
+    // A page that pins itself dark (the theme builder) must ignore the stored
+    // light choice even when the reader arrives via a client-side swap.
+    paint(root.dataset.themeLock === "dark" ? "dark" : readTheme());
+  });
   document.addEventListener("astro:page-load", () => syncToggleUI());
 
   syncToggleUI();

@@ -8,7 +8,7 @@
  * is what makes "every page ends the same way" true by construction rather
  * than by nine copies staying in sync.
  *
- * The section links are absolute (`/#capab`, not `#capab`) so they work from a
+ * The section links are absolute (`/#compare`, not `#compare`) so they work from a
  * legal page as well as from the landing page, where the browser treats them
  * as a same-document fragment navigation and just scrolls. GlassNav's links
  * are absolute for the same reason.
@@ -40,7 +40,7 @@
  * operates no such server (the 0696 decision entry in the main repo). The last
  * four were removed rather than unlinked, because a page describing a mechanism
  * that does not exist is not a quieter version of the page — it is a claim; the
- * "never have" inventory moved to `docs/self-host-policy.md`, where the reader
+ * "never have" inventory moved to `self-host-policy.md`, where the reader
  * is the operator. The privacy policy DOES stay linked: it is still a live
  * document (the app stores require one), it still covers the app and the
  * download origin, and it is the page a reader is likeliest to want. Terms and
@@ -60,11 +60,10 @@ import VersionBadge from "./VersionBadge.astro";
   <div style="max-width:var(--content-max);margin:0 auto;">
     <div
       class="mono up foot-nav"
-      style="display:grid;grid-template-columns:repeat(6,1fr);gap:18px;font-size:11px;color:var(--ink-3);border-top:1px solid rgb(var(--line-rgb) / 0.1);border-bottom:1px solid rgb(var(--line-rgb) / 0.1);padding:22px 0;"
+      style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;font-size:11px;color:var(--ink-3);border-top:1px solid rgb(var(--line-rgb) / 0.1);border-bottom:1px solid rgb(var(--line-rgb) / 0.1);padding:22px 0;"
     >
       <a href="/features/" style="color:inherit;text-decoration:none;">Features</a>
-      <a href="/#capab" style="color:inherit;text-decoration:none;">Compare</a>
-      <a href="/#commit" style="color:inherit;text-decoration:none;">FAQ</a>
+      <a href="/#compare" style="color:inherit;text-decoration:none;">Compare</a>
       <a
         href="/user-guide/getting-started/welcome/"
         style="color:inherit;text-decoration:none;">Guide</a
@@ -161,6 +160,16 @@ import VersionBadge from "./VersionBadge.astro";
 </footer>
 
 <style is:global>
+  /* The redesign's LandingLayout neutralises the global .up (and turns
+     .mono.up into a sentence-case sans label); the old footer's rows still
+     rely on the original mono-uppercase treatment, so scope it back here. */
+  footer .mono.up {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-feature-settings: "zero" 1, "ss02" 1, "calt" 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: inherit;
+  }
   /* Footer link grid: seven across is too tight on a phone. */
   @media (max-width: 760px) {
     .foot-nav {

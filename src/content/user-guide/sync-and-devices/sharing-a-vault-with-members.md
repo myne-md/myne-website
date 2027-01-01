@@ -72,7 +72,7 @@ Your identity is still needed for the things that belong to you rather than to t
 
 On a device with no stored signing key, the sync status reads **Unlock your identity to sync** with an action that opens the **Identity** block's recovery-phrase entry, and it asks again after every lock until a device key is stored. That is the state of a device whose operating system refused to store the key, and of any device before its first identity unlock.
 
-You only do this once per device. The first time you unlock the identity, the vault remembers it in a device-local file sealed with the vault's own key, so a later unlock of that vault installs it for you. To drop it, use **Lock member identity** in the **Vault members** panel (which stands it down until you unlock again) or **Forget this identity** (which erases the remembered copy). The remembered copy is never synced and never leaves the device.
+You only do this once per device. The first time you unlock the identity, the vault remembers it in a device-local file sealed with the vault's own key, so a later unlock of that vault installs it for you. To stand it down, use **Lock member identity** in the **Vault members** panel; it stays down until you unlock the identity again. To erase the remembered copy, [delete the vault](/user-guide/settings-and-privacy/delete-a-vault/) on this device. The remembered copy is never synced and never leaves the device.
 
 Because that copy is sealed with the vault's own key, anyone who can unlock the vault on that device (your master password, or a quick-unlock PIN or biometric) can also act as your identity there. Myne records this trade-off in its threat model, and a later release will decouple the identity from the vault credential.
 

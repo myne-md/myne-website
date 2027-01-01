@@ -34,8 +34,8 @@ status feed.
 Only changes to:
 
 - the threat model (`docs/threat-model.md`)
-- the protocol (`docs/spec/protocol.md`, `docs/spec/account-number.md`)
-- the spec layer (`docs/glossary.md` and the internal decision log)
+- the protocol (`docs/spec/protocol.md`, `account-number.md`)
+- the spec layer (`glossary.md` and the internal decision log)
 - public-facing behavior (recovery flow, account-number rendering, sync
   semantics)
 

@@ -14,6 +14,7 @@
 import { ClientRouter } from "astro:transitions";
 import "../styles/fonts.css";
 import "../styles/tokens.css";
+import "../styles/ui.css";
 import "../styles/motion.css";
 import "../styles/panel.css";
 
@@ -93,7 +94,7 @@ const canonicalUrl =
       })();
     </script>
     {clientRouter && <ClientRouter />}
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     {robots && <meta name="robots" content={robots} />}
@@ -199,8 +200,17 @@ const canonicalUrl =
         font-feature-settings: "zero" 1, "ss02" 1, "calt" 1;
       }
       .up {
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
+        text-transform: none;
+        letter-spacing: normal;
+      }
+      /* The old mono-uppercase eyebrows are sentence-case Inter labels in the
+         redesign. Keeping the override here updates every legacy page at once. */
+      .mono.up {
+        font-family: var(--font-sans);
+        font-feature-settings: normal;
+        letter-spacing: 0;
+        text-transform: none;
+        font-weight: 600;
       }
       /* The mirror problem at the top edge is solved per page (spec.astro
          carries scroll-margin-top for the fixed nav). No bottom reserve is

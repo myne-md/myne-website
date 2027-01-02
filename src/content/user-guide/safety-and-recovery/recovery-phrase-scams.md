@@ -35,16 +35,16 @@ This comes before the advice, because it is what the advice is for. What the wor
 
 **Shared vaults addressed to the identity are exposed.** A phrase holder can accept or rejoin a shared vault that is addressed to the identity, set a device password for that device, and read that vault's notes. The identity phrase is therefore not harmless merely because your own password-only vaults stay shut.
 
-**On a legacy identity-wrapped vault (`NTV7`), the identity phrase can still open the vault and any backup taken before its wrap was removed.** The wrap is removed by an unlock or the format upgrade; until then a phrase holder can open the vault from anywhere with the account's identity material, and keep it open:
+**On a legacy identity-wrapped vault (`NTV7`), the identity phrase can still open the vault and every backup of it.** The current app does not remove that legacy identity wrap; a phrase holder can open the vault from anywhere with the account's identity material, and keep it open:
 
 - **Your device is not involved.** They do not need a machine of yours, and nothing on your side approves the access or notices it.
 - **Changing your password does not help.** The phrase is a separate wrapped copy of that older vault's key, and a password change rewrites only the password's copy. The words keep working.
 - **There is no revoke and no rotate.** Myne cannot cancel an identity phrase or a vault recovery phrase, replace either with a new one, or recover either for you, because it never held a copy. See [Your recovery phrase](/user-guide/getting-started/your-recovery-phrase/).
-- **It reaches backwards too.** A backup of a legacy identity-wrapped vault taken before the identity wrap was removed still opens with the identity phrase, including the history it holds.
+- **It reaches backwards too.** Every backup of a legacy identity-wrapped vault still opens with the identity phrase, including the history it holds.
 
 **A vault recovery phrase is a different credential, and it opens its own vault and every backup ever made of that vault.** The bullets above apply to it too: your device is not involved, changing your password does not help, and there is no revoke or rotate. It belongs to one older vault rather than to the identity.
 
-If you have already typed your phrase into a page you are not sure about, treat the phrase as exposed. Because it cannot be changed, no setting revokes it. On a password-only vault the phrase still impersonates the identity and exposes shared vaults addressed to it; on a legacy identity-wrapped vault or backup whose wrap is still present, the phrase can open it; on a vault whose own recovery phrase is exposed, the phrase can open that vault and its backups. To contain an exposed vault recovery phrase or legacy identity wrap, run the unlock or format upgrade that removes the old wrap, move the notes into a vault created under a new identity and password, and replace old backups with new ones taken after that removal; an exposed identity phrase cannot be revoked, so stop using that identity for new shares.
+If you have already typed your phrase into a page you are not sure about, treat the phrase as exposed. Because it cannot be changed, no setting revokes it. On a password-only vault the phrase still impersonates the identity and exposes shared vaults addressed to it; on a legacy identity-wrapped vault or backup, the phrase can open it; on a vault whose own recovery phrase is exposed, the phrase can open that vault and its backups. To contain an exposed vault recovery phrase or legacy identity wrap, create a new vault under a new identity and password, move the notes into it, and replace old backups with new ones taken from the new vault; the current app does not remove a legacy identity wrap, so that old vault and its backups keep opening with the exposed phrase. An exposed identity phrase cannot be revoked, so stop using that identity for new shares.
 
 ## Before you type the words
 

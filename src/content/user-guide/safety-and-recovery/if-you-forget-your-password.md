@@ -12,7 +12,7 @@ A vault created today opens with its master password and with nothing else. If y
 
 **A vault created from your identity since 2026-10-30 has no recovery credential.** Its key is wrapped once, under your master password. There is no recovery phrase for the vault, no reset email, no support request that recovers it, and no backdoor. Myne never holds a copy of your keys, which is exactly the property that keeps your notes private.
 
-Your **identity phrase** does not change this. It recovers your identity, which is a different thing: the keypair, the account number, and the list of vaults that account owns. It decrypts no notes on a password-only vault created today. It can, however, let its holder accept or rejoin a shared vault addressed to the identity with a new device password, and it still opens a legacy identity-wrapped vault and the backups that carry that old wrap until an unlock or the format upgrade removes it. A device that still has the vault's files and a password you remember is a working vault; a forgotten password with no backup is a lost one.
+Your **identity phrase** does not change this. It recovers your identity, which is a different thing: the keypair, the account number, and the list of vaults that account owns. It decrypts no notes on a password-only vault created today. It can, however, let its holder accept or rejoin a shared vault addressed to the identity with a new device password, and it still opens a legacy identity-wrapped vault and the backups that carry that old wrap; the current app does not remove a legacy identity wrap. A device that still has the vault's files and a password you remember is a working vault; a forgotten password with no backup is a lost one.
 
 That is why the backup is the answer, and it is worth taking seriously before you need it: [Back up your vault](/user-guide/safety-and-recovery/back-up-your-vault/).
 
@@ -58,7 +58,7 @@ A browser extension you have granted access to the site can read what is on the 
 
 ## On a new computer
 
-A phrase unlocks things; it does not fetch them. On a fresh machine with no vault yet, the identity phrase alone decrypts no password-only vault: it recovers the identity, and the vaults appear once this device is admitted to the account (see [Add a device](/user-guide/sync-and-devices/add-a-device/)) or once you restore a [backup](/user-guide/safety-and-recovery/restore-from-a-backup/). Each password-only vault still asks for its own password; a shared vault addressed to the identity can be accepted or rejoined with a new device password, and a legacy identity-wrapped vault or backup still opens with the phrase until an unlock or the format upgrade removes its wrap.
+A phrase unlocks things; it does not fetch them. On a fresh machine with no vault yet, the identity phrase alone decrypts no password-only vault: it recovers the identity, and the vaults appear once this device is admitted to the account (see [Add a device](/user-guide/sync-and-devices/add-a-device/)) or once you restore a [backup](/user-guide/safety-and-recovery/restore-from-a-backup/). Each password-only vault still asks for its own password; a shared vault addressed to the identity can be accepted or rejoined with a new device password, and a legacy identity-wrapped vault or backup still opens with the phrase; the current app does not remove that legacy wrap.
 
 ## Starting over
 

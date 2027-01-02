@@ -1,7 +1,7 @@
 ---
 title: "Dates and times"
 category: "settings-and-privacy"
-updated: 2026-08-30
+updated: 2027-01-01
 summary: "How to choose the way Myne writes dates and times, which of those choices travel with your vault and which stay on the device, and what the time zone setting does and deliberately does not do to the times you write in a note."
 tags: ["settings"]
 ---
@@ -32,9 +32,9 @@ The choice applies wherever Myne prints a date: a due date on a task line inside
 
 This setting is narrower than it looks, and the narrowness is the point.
 
-It decides two things. What counts as **today**, which is what puts a task in the Today bucket and what the daily note action opens. And how a real moment is printed, such as the date an attachment was added, which is a fixed point in time that genuinely reads differently in different zones.
+It decides what counts as **today**, which is what puts a task in the Today bucket and what the daily note action opens, and it decides which clock the calendar's hour axis counts. When it differs from the device's zone, the calendar shows the device's time as a second, smaller clock under each hour.
 
-It changes nothing about a time you write in a note. A reminder written for 09:00 is 09:00 wherever you are. Myne never converts it, never stores an offset, and never stores a zone alongside it.
+It changes nothing about a time you write in a note. A reminder written for 09:00 is 09:00 wherever you are. Myne never converts it, never stores an offset, and never stores a zone alongside it. A calendar event is the deliberate exception: a timed event carries its own IANA `timezone` on the note, because an appointment at 09:00 in one place is a different instant from 09:00 in another; the display zone only decides how that instant is drawn on your axis.
 
 ## What travels and what stays
 

@@ -1,7 +1,7 @@
 ---
 title: "Custom theme reference"
 category: "settings-and-privacy"
-updated: 2026-10-16
+updated: 2027-01-01
 summary: "The complete reference for writing a custom theme: the JSON file format, every required color key, the ornament, tint and measure tokens a theme may also set, which value formats are accepted, what gets rejected and why, and how you import, export, and store them."
 tags: ["settings"]
 ---
@@ -118,3 +118,7 @@ Two further checks run at import.
 **Reserved names.** Keys beginning `--_` belong to Myne's own ornament layer and are refused. Rename the key; nothing you can legitimately set needs that prefix.
 
 Both checks run when you import. A theme that arrives from another device through sync is still listed and can still be deleted, so a palette that fails a floor never leaves you with an empty picker.
+
+## Limits
+
+Validation is an allowlist guard over values a CSS custom property can hold in Myne's own renderer, not a sandbox and not a security audit of a theme's origin. A theme that passes can still be ugly or unreadable in a way the five contrast pairs do not measure, such as a texture behind text; one that fails the palette check is rejected at import rather than repaired. The palette is encrypted vault content and travels with sync and backups when present, but the active custom theme is a per-device choice, and a custom theme replaces the Light, Dark, AMOLED or System selection until you switch back. Nothing in a theme file can read a note or change what Myne encrypts.

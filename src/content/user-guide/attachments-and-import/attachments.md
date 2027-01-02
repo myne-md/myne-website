@@ -1,7 +1,7 @@
 ---
 title: "Attachments"
 category: "attachments-and-import"
-updated: 2026-10-18
+updated: 2027-01-01
 summary: "How to attach files to your notes, which file types render in place and which are kept as an export-only card, the size limits, and how attachments are stored inside the encrypted vault."
 tags: ["attachments", "notes"]
 ---
@@ -81,7 +81,7 @@ Attachments are not removed automatically. When you remove a note, the files it 
 
 An attachment's name, contents, and type are encrypted; what a copy of the vault folder can still reveal is how many attachments there are and how big each one is.
 
-Attachments live as encrypted files inside the vault; the app is the only thing that reads them there. There is no attachments-only export, but [Export vault as Markdown](/user-guide/editor-and-writing/export-notes/#exporting-the-whole-vault) writes every attachment the exported notes embed into an `attachments/` folder beside them, decrypted, with the embeds rewritten to point at the files. An attachment no note embeds is not carried out that way — export those one at a time from the library.
+Attachments live as encrypted files inside the vault; the app is the only thing that reads them there. There is no attachments-only export, but the whole-vault Markdown export writes every attachment the exported notes embed into an `attachments/` folder beside them, decrypted. An attachment no note embeds is not carried out that way — export those one at a time from the library. See [Exporting notes and your vault](/user-guide/editor-and-writing/export-notes/#exporting-the-whole-vault).
 
 ## Limits
 

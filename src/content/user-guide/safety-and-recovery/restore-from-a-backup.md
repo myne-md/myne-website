@@ -1,7 +1,7 @@
 ---
 title: "Restore from a backup"
 category: "safety-and-recovery"
-updated: 2026-10-18
+updated: 2027-01-01
 summary: "How to restore your vault from a backup file, where you can start a restore from, what happens when a copy of the same vault already exists on this device, and how a damaged backup is handled."
 tags: ["backup", "recovery"]
 ---
@@ -16,7 +16,7 @@ You can start a restore from five places: the **Restore from backup** door on th
 
 All five are desktop app controls. In a browser there is no restore at all: the backup controls are omitted rather than shown greyed out, so **Settings → Storage** there only tells you where your notes live in that browser, and that clearing the site's data means signing in again to download them back. A browser's local copy comes from the sync server, so what a restore would do for it, syncing already does. On a phone or tablet the restore screen exists and says so: **Not available on mobile yet**, and it points you at creating a vault or unlocking with your recovery phrase instead. The screen Myne shows on a phone when it cannot open a damaged vault also offers that route, as a **Restore from a backup** button that opens the same not-available screen; the variant shown when the vault could not be read at all, an I/O error rather than damage, carries no restore button and reads **Try again, or reopen Myne.**
 
-Restoring does not ask for your password, because the backup is encrypted bytes and copying them back needs no key. The restored vault arrives **locked**; you open it afterward with its password or recovery phrase, the same as any vault.
+Restoring does not ask for your password, because the backup is encrypted bytes and copying them back needs no key. The restored vault arrives **locked**; you open it afterward with its password, or with a vault recovery phrase if it still carries one, or with the identity phrase if it is a legacy identity-wrapped vault, the same as any vault.
 
 A restore **places a vault**; it does not merge one into another. If what you want is to bring notes from one vault into a vault you already have open, that is a different flow: see [Combine two Myne vaults](/user-guide/attachments-and-import/combine-two-vaults/).
 

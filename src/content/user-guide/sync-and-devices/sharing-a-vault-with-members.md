@@ -1,14 +1,14 @@
 ---
 title: "Sharing a vault with members"
 category: "sync-and-devices"
-updated: 2026-10-30
-summary: "Invite other people into one shared vault. Each member joins with their own identity and sets a password for their own device; your master password stays yours, and the recovery phrase recovers your identity rather than the notes. Covers roles, inviting, names, and removal."
+updated: 2027-01-01
+summary: "Invite other people into one shared vault. Each member joins with their own identity and sets a password for their own device; your master password stays yours, and the recovery phrase recovers your identity and can rejoin shared vaults with a new device password. Covers roles, inviting, names, and removal."
 tags: ["devices", "sync", "security"]
 ---
 
 A Myne vault can be shared with the people you work with. Each member joins the vault with their own identity and sets their own password for it on their own device. Your master password stays yours: nobody you invite ever needs it, and no vault key is handed across when you invite someone.
 
-A shared vault has no vault password of its own to share. It opens, on each member's device, with the password that member set there. That is a change from earlier versions, where the recovery phrase opened a shared vault on any device; it no longer does.
+A shared vault has no vault password of its own to share. It opens, on each member's device, with the password that member set there. That is a change from earlier versions, where the recovery phrase opened a shared vault directly on any device; the phrase is no longer an unlock on an already-joined device, though a member's new device still uses the identity phrase to fetch the sealed package and set its own device password.
 
 ## What sharing is
 
@@ -23,7 +23,7 @@ A shared vault has exactly one owner, the person who created it, and zero or mor
 
 ## Invite someone
 
-1. Open **Settings → Sync**. At the top, under **Identity**, choose **Unlock** and enter your recovery phrase if the identity is locked. Once unlocked on a device, the vault remembers the identity there (sealed with the vault's own key), so a later unlock of that vault installs it automatically and you are not asked for the phrase again. **Lock member identity**, in the **Vault members** panel below, stands it down until you unlock it again.
+1. Open **Settings → Sync**. At the top, under **Identity**, choose **Unlock** and enter your recovery phrase if the identity is locked. Once unlocked on a device, the vault remembers the identity there (sealed with the vault's own key), so a later unlock of that vault installs it automatically and you are not asked for the phrase again. **Lock identity**, in the **Vault members** panel below, stands it down until you unlock it again.
 2. Share your own **identity code**, shown in the **Vault members** panel, with the person you are inviting. It contains only public information, never your phrase.
 3. Ask them for their identity code and paste it into the invite field. Nothing leaves your device yet.
 4. Choose **Invite member**. On a vault that is not shared yet, Myne first states that sharing it is permanent and asks you to confirm; then your device seals the invite and posts it to the relay, and the recipient is told when an invite is waiting. There is no fingerprint to compare before sending.
@@ -35,7 +35,7 @@ A shared vault has exactly one owner, the person who created it, and zero or mor
 1. Open Myne. At zero vaults, an identity-only home shows the invites addressed to you, each named by the vault's account hash.
 2. Open the invite. Myne asks for the owner's identity code, so paste the code they shared with you. It is checked against the invite when you accept, and a code that does not match is refused. There is no out-of-band fingerprint comparison in this flow, and no owner name to confirm.
 3. Enter your own recovery phrase. This is your phrase, not the vault owner's.
-4. Choose a password for this vault **on this device**. It is separate from the owner's password and from your recovery phrase: it is what opens this shared vault here, and it is the only credential that does. Myne checks it against its minimum strength as you type, and on the desktop the field labels how strong it is, from **Too weak** to **Strong**. You can put a PIN or a device biometric in front of it later under **Settings → Privacy**, in the **Shared vault unlock** row under **Locking and unlocking**.
+4. Choose a password for this vault **on this device**. It is separate from the owner's password and from your recovery phrase: it is what opens this shared vault here, and it is the only credential that does. Myne checks it against its minimum strength as you type, and on the desktop the field labels how strong it is, from **Too weak** to **Strong**. You can put a PIN or a device biometric in front of it later under **Settings → Vault**, in the **Shared vault unlock** row.
 5. Choose a display name. This is what the other members see beside your fingerprint in the member list. Myne asks for it before the accepted vault reaches the editor, and skips the question when the vault's list already holds a verified name for you, as it does if you were invited to a vault you are already named in.
 
 The shared vault then unlocks as a member. You keep your own credentials, and you are never shown an owner-only control.
@@ -60,9 +60,9 @@ When you and another member have the same note open at the same time, you see ea
 
 The password you chose when you accepted is stored on this device only, and it is not the owner's password. On a later start the Unlock screen says the vault is shared with you and asks for the password you set here.
 
-That password is the only way into a shared vault on this device. Your recovery phrase does not open it, and it cannot: the phrase recovers your identity and fetches the sealed package the owner addressed to you, which is what a **new** device needs to join. Once a device has joined, its own password is the door, so a device whose password is gone needs a fresh invite from the owner rather than a phrase. Myne offers no phrase arm on a shared vault's unlock screen at all, and a device with no credential says so instead of showing a grid that cannot open it.
+That password is the only everyday unlock of a shared vault on a device that has already joined. Your identity phrase does not replace it there: the phrase recovers your identity and fetches the sealed package the owner addressed to you, which is what a **new** device needs to join, and then that device sets its own password. A device whose password is gone can join again from the identity phrase and choose a new password while the membership still names that identity; if the owner has removed the member, it needs a fresh invite. Myne offers no phrase arm on a shared vault's unlock screen at all, and a device with no credential says so instead of showing a grid that cannot open it. **A leaked identity phrase exposes every shared vault addressed to that identity**, because its holder can join a new device, set a device password, and read those notes.
 
-To change that password, or replace it with a PIN or a device biometric, use **Settings → Privacy → Locking and unlocking → Shared vault unlock**. Removing the credential there leaves the vault closed on this device until the owner invites it again. The stored copy also carries your identity, so a leaked shared-vault password would open your identity in your other vaults too; leave it off if a stolen device is part of your threat model.
+To change that password, or put a PIN or device biometric in front of it, use **Settings → Vault → Shared vault unlock**. The row requires a password before a fast slot can be added, and **Turn off fast unlock** returns it to the password alone. A device with no local credential for the vault needs either a fresh invite from the owner or a new-device join from the identity phrase while the membership still names that identity. The stored copy also carries your identity, so a leaked shared-vault password would open your identity in your other vaults too; leave it off if a stolen device is part of your threat model.
 
 ## Unlocking your identity on a device
 
@@ -72,7 +72,7 @@ Your identity is still needed for the things that belong to you rather than to t
 
 On a device with no stored signing key, the sync status reads **Unlock your identity to sync** with an action that opens the **Identity** block's recovery-phrase entry, and it asks again after every lock until a device key is stored. That is the state of a device whose operating system refused to store the key, and of any device before its first identity unlock.
 
-You only do this once per device. The first time you unlock the identity, the vault remembers it in a device-local file sealed with the vault's own key, so a later unlock of that vault installs it for you. To stand it down, use **Lock member identity** in the **Vault members** panel; it stays down until you unlock the identity again. To erase the remembered copy, [delete the vault](/user-guide/settings-and-privacy/delete-a-vault/) on this device. The remembered copy is never synced and never leaves the device.
+You only do this once per device. The first time you unlock the identity, the vault remembers it in a device-local file sealed with the vault's own key, so a later unlock of that vault installs it for you. To stand it down, use **Lock identity** in the **Vault members** panel; it stays down until you unlock the identity again. To erase the remembered copy, [delete the vault](/user-guide/settings-and-privacy/delete-a-vault/) on this device. The remembered copy is never synced and never leaves the device.
 
 Because that copy is sealed with the vault's own key, anyone who can unlock the vault on that device (your master password, or a quick-unlock PIN or biometric) can also act as your identity there. Myne records this trade-off in its threat model, and a later release will decouple the identity from the vault credential.
 

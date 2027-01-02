@@ -1,7 +1,7 @@
 ---
 title: "If you forget your password"
 category: "safety-and-recovery"
-updated: 2026-10-30
+updated: 2027-01-01
 summary: "What happens when a vault's master password is forgotten, why a current vault has no second way in, which vaults still have a recovery phrase, what a vault shared with you offers instead, and what to do before you are in that position."
 tags: ["recovery", "security"]
 ---
@@ -12,7 +12,7 @@ A vault created today opens with its master password and with nothing else. If y
 
 **A vault created from your identity since 2026-10-30 has no recovery credential.** Its key is wrapped once, under your master password. There is no recovery phrase for the vault, no reset email, no support request that recovers it, and no backdoor. Myne never holds a copy of your keys, which is exactly the property that keeps your notes private.
 
-Your **identity phrase** does not change this. It recovers your identity, which is a different thing: the keypair, the account number, and the list of vaults that account owns. It opens no notes. A device that still has the vault's files and a password you remember is a working vault; a forgotten password with no backup is a lost one.
+Your **identity phrase** does not change this. It recovers your identity, which is a different thing: the keypair, the account number, and the list of vaults that account owns. It decrypts no notes on a password-only vault created today. It can, however, let its holder accept or rejoin a shared vault addressed to the identity with a new device password, and it still opens a legacy identity-wrapped vault and the backups that carry that old wrap; the current app does not remove a legacy identity wrap. A device that still has the vault's files and a password you remember is a working vault; a forgotten password with no backup is a lost one.
 
 That is why the backup is the answer, and it is worth taking seriously before you need it: [Back up your vault](/user-guide/safety-and-recovery/back-up-your-vault/).
 
@@ -33,15 +33,15 @@ With such a vault:
 
 If the vault belongs to an account that holds other vaults, Myne tells you how many more there are and offers **Recover another vault**, so you do not silently leave a sibling behind. The count is a number only; it says nothing about the other vaults beyond what the picker already shows.
 
-Setting a new password this way also turns quick unlock off on that device. The PIN or Touch ID credential is deleted as part of the reset, without a prompt, so that anyone who knew the old PIN loses access along with the old password. Set it up again from **Settings → Privacy → Locking and unlocking** when you want it back.
+Setting a new password this way also turns quick unlock off on that device. The PIN, Touch ID or fingerprint credential is deleted as part of the reset, without a prompt, so that anyone who knew the old PIN loses access along with the old password. Set it up again from **Settings → Privacy → Locking** when you want it back.
 
 ### A vault someone shared with you
 
 A vault you were invited into does not use the owner's password, and the owner cannot reset yours. The password is the one you chose when you accepted the invite, stored on that device only.
 
-Forgetting it is not the end of the vault, and the way back is the owner rather than a phrase. Ask for a **fresh invite**, or for the owner to admit this device again. Accepting it gives you a new password on this device and leaves the notes, the other members and your access untouched. Myne offers no recovery-phrase arm for a shared vault at all: there is no toggle and no 24-word grid, and a device with no credential shows a sentence naming the fresh invite as the only way in.
+Forgetting it is not the end of the vault. On this device the quickest way back is the owner: ask for a **fresh invite**, or for the owner to admit this device again. Accepting it gives you a new password on this device and leaves the notes, the other members and your access untouched. A holder of your identity phrase can also join a new device or rejoin the shared vault and set a new device password while the membership still names your identity, so the phrase opens that way too and exposes the shared vault to whoever holds it. Myne offers no recovery-phrase arm for a shared vault at all: there is no toggle and no 24-word grid, and a device with no credential shows a sentence naming the fresh invite as the way in on that screen.
 
-Your identity phrase still matters here, but for a different job: it is what makes you the same member to everyone else. Losing it does not lock you out of a vault that this device already holds a credential for, and it does not cost you your notes. What it costs is appearing as yourself anywhere new: the owner cannot reissue your identity, and inviting you again with a fresh phrase makes you a new member with a new fingerprint. See [Sharing a vault with members](/user-guide/sync-and-devices/sharing-a-vault-with-members/) for what a member's credentials are.
+Your identity phrase still matters here, but for a different job: it is what makes you the same member to everyone else. Losing it does not lock you out of a vault that this device already holds a credential for, and it does not cost you the notes already on this device. What it costs is appearing as yourself anywhere new: the owner cannot reissue your identity, and inviting you again with a fresh phrase makes you a new member with a new fingerprint. And because a holder of your identity phrase can accept or rejoin shared vaults addressed to it with a new device password, a leaked phrase exposes those shared vaults too. See [Sharing a vault with members](/user-guide/sync-and-devices/sharing-a-vault-with-members/) for what a member's credentials are.
 
 ## What a phrase can still be asked for
 
@@ -58,7 +58,7 @@ A browser extension you have granted access to the site can read what is on the 
 
 ## On a new computer
 
-A phrase unlocks things; it does not fetch them. On a fresh machine with no vault yet, the identity phrase alone restores nothing to read: it recovers the identity, and the vaults appear once this device is admitted to the account (see [Add a device](/user-guide/sync-and-devices/add-a-device/)) or once you restore a [backup](/user-guide/safety-and-recovery/restore-from-a-backup/). After that, each vault still asks for its own password.
+A phrase unlocks things; it does not fetch them. On a fresh machine with no vault yet, the identity phrase alone decrypts no password-only vault: it recovers the identity, and the vaults appear once this device is admitted to the account (see [Add a device](/user-guide/sync-and-devices/add-a-device/)) or once you restore a [backup](/user-guide/safety-and-recovery/restore-from-a-backup/). Each password-only vault still asks for its own password; a shared vault addressed to the identity can be accepted or rejoined with a new device password, and a legacy identity-wrapped vault or backup still opens with the phrase; the current app does not remove that legacy wrap.
 
 ## Starting over
 

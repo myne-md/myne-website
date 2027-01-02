@@ -1,7 +1,7 @@
 ---
 title: "Sync & devices"
 category: "sync-and-devices"
-updated: 2026-08-13
+updated: 2027-01-01
 summary: "An overview of Myne's multi-device sync: it keeps your encrypted notes in step across devices through a server it cannot read, uses no email, and connects a new device with an invitation rather than a login. This page is the map for the section."
 tags: ["sync", "devices", "privacy"]
 ---
@@ -10,16 +10,16 @@ Sync keeps your notes in step across the devices you own. Each device encrypts i
 
 ## What sync is
 
-- **Zero-knowledge by construction.** Your keys are derived from your password (or recovery phrase). The server stores encrypted blobs and cannot decrypt your notes, titles, folders, or tags. See [How sync works](/user-guide/sync-and-devices/how-sync-works/).
-- **No email, no account login.** A device joins because a device you already own invited it, and the two compare a short code. Nothing new to remember, nothing to reset by email.
+- **Zero-knowledge by construction.** Your vault key is derived from your password; an older vault may also carry its own recovery phrase. The server stores encrypted blobs and cannot decrypt your notes, titles, folders, or tags. See [How sync works](/user-guide/sync-and-devices/how-sync-works/).
+- **No email, no account login.** A device joins through an invitation or join code from a device you already own, and the two compare a short code. Nothing new to remember, nothing to reset by email.
 - **Conflict detection without reading content.** The server tracks changes with an opaque per-note version counter — a number, not your text. When two devices edit the same note, the copies are reconciled on your device after decryption: on the original vault format Myne keeps both copies for you to choose between, and on the upgraded format it merges the two sets of edits into one note.
-- **Any server sits outside the trust boundary.** Whoever operates it, the server gets the same access, which is to say none to your content. the server sits outside the trust boundary and gets the same access — which is to say, none to your content.
+- **Any server sits outside the trust boundary.** Whoever operates it, the server gets the same access, which is to say none to your content.
 
 ## What sync is not
 
 - It is not a backup. A [local backup](/user-guide/safety-and-recovery/back-up-your-vault/) is a separate, deliberate copy you keep. Sync propagates deletions between your devices; a backup does not.
 - It is not anonymity. Zero-knowledge protects your note content, not the fact that a device connected. A server operator can see connection metadata (see the limits in [How sync works](/user-guide/sync-and-devices/how-sync-works/)).
-- It is not always on. Sync does nothing until you configure a server, accept the beta terms on that device, and add it to your account.
+- It is not always on. Sync does nothing until you configure a server and accept the beta terms on that device.
 
 ## What's in this section
 

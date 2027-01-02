@@ -1,8 +1,8 @@
 ---
 title: "Where your AI runs"
 category: "ai"
-updated: 2026-11-01
-summary: "Myne never sends your notes anywhere you have not named, and it downloads a model only when you ask, from Myne's own origin. This page covers the three things you can name (a model file here, a runtime here, or a remote provider), what each means for where your notes go, and the consent screen and API key a provider adds."
+updated: 2027-01-01
+summary: "Myne never sends your notes anywhere you have not named, and it downloads a model only when you ask, from Myne's own origin. This page covers the three things you can name (a model file here, a runtime here, or a remote provider), the protocol a local runtime speaks, what each means for where your notes go, and the consent screen and API key a provider adds."
 tags: ["ai", "privacy", "security", "settings"]
 ---
 
@@ -18,7 +18,7 @@ Myne never sends your notes anywhere you have not named, and it downloads a mode
 One sentence never changes, whatever you have named: **Myne never sends your notes anywhere you have not named, and it downloads a model only when you ask, from Myne's own origin, which keeps no IP logs and no analytics.** Underneath it, the AI panel shows a second sentence that describes the state you are actually in.
 
 - **A model file on this computer.** The panel reads *"This model runs entirely on your device."* The model is a file here and no network connection is involved. This is the state you are in until you name something else.
-- **A model runtime on this computer.** The panel reads *"This runs on a program on your computer. Your notes stay on this device."* Your notes go to a separate program on the same machine. They do not leave the device, but that program is not part of Myne, and Myne cannot see what it does with them.
+- **A model runtime on this computer.** The panel reads *"This runs on a program on your computer."* Your notes go to a separate program on the same machine. That program is not part of Myne, and Myne cannot see what it does with them, including whether it sends them off this device. The state is still called local because Myne connects to it on this computer rather than to a named remote service.
 - **A remote provider.** The panel reads *"Your notes are sent to …, which Myne does not run."* The text of the notes involved in each request leaves this device, to a company Myne does not operate.
 
 Two readouts tell you which one is live. In the AI panel, a line reads **Answering now:** followed by the name, or **Nothing is set up to answer yet.** In the AI Chat tab, the status chip in the tab header carries the same fact: it shows the provider's name whenever a provider is answering, and **Ready** when the answer is coming from this computer, whether from a model file or from a runtime here.
@@ -29,12 +29,13 @@ Each answer also carries its own line in the transcript, directly under it, nami
 
 Under **Local model runtime** you can point Myne at a model runtime you already run on this machine, instead of picking model files. On a computer these fields show on the AI panel's **General** tab while **Choose provider** is set to **On this device**. The panel says so directly: "If you already run a model runtime on this computer, point Myne at it instead of picking model files. Leave this empty to use the model files set in Models."
 
-1. Enter the runtime's address. The field ships empty; the address shown in grey is a hint, not a stored value.
-2. Enter the model name in **Model to use there**. There is no default, and Myne will not choose one for you: "Until you name one, the address above is saved but unused."
+1. Pick the **API protocol**: **Ollama API** for Ollama's own API, or **OpenAI-compatible API** for a local runtime that serves `/v1/chat/completions`, such as a local model server or proxy. The OpenAI-compatible choice must accept requests without an API key; Myne does not send one to a loopback runtime.
+2. Enter the runtime's address. The field ships empty; the address shown in grey is a hint, not a stored value. It needs a scheme and an explicit port; the placeholder shows `http://127.0.0.1:11434` for Ollama or `http://127.0.0.1:11434/v1` for the OpenAI-compatible protocol.
+3. Enter the model name in **Model to use there**. There is no default, and Myne will not choose one for you: "Until you name one, the address above is saved but unused."
 
-The address must name this computer. If you enter one that does not, Myne refuses it and says why: "This address must be on this computer: localhost, 127.0.0.1 or ::1. To use a provider that runs somewhere else, name it under Provider instead." The check is on the address you typed, not on where a name happens to point today.
+The address must name this computer. If you enter one that does not, Myne refuses it and says why: "This address must be on this computer: localhost, 127.0.0.1 or ::1. To use a provider that runs somewhere else, name it under Provider instead." Only `http` and `https` addresses are accepted, and the check is on the address you typed, not on where a name happens to point today.
 
-Myne states the honest bound on the runtime itself: it "is a separate program with its own network behaviour, and Myne does not control it. Your notes are sent to it while it runs on this computer." The link the panel offers to that runtime's own site opens in your browser as an operating-system handoff: Myne fetches nothing.
+Myne states the honest bound on the runtime itself: the program "is a separate program with its own network behaviour, and Myne does not control it. Your notes are sent to it while it runs on this computer." For the OpenAI-compatible choice the panel names it generically as "The local runtime"; for Ollama it links to Ollama's own site, which opens in your browser as an operating-system handoff: Myne fetches nothing.
 
 ## Conversation titles are generated here, never by a provider
 
@@ -68,7 +69,7 @@ After you accept, the local runtime fields give way to the two rows the service 
 Some AI work is refused a remote provider in the code rather than by a setting, so it stays on your device even while a provider is named:
 
 - **Inline ghost-text completions.** They appear because you typed, not because you asked.
-- **Automatic tag suggestions.** Same reason, and they run on a model on this device, either fetched on demand from Myne's own origin or side-loaded by you. If no tag model is installed, Myne offers the download in Settings → AI before the switch can turn on.
+- **Automatic tag suggestions.** Same reason, and they run on a model on this device, either fetched on demand from Myne's own origin or side-loaded by you. If no tag model is installed, Myne offers the download on the **Models** tab in Settings → Developer → AI before the switch can turn on.
 - **Speech-to-text.** [Transcribing a voice note](/user-guide/attachments-and-import/voice-notes/#transcribing-a-voice-note) uses a model that ships with Myne, and no provider you name takes audio.
 
 If one of those is somehow asked to go to a provider, Myne refuses in the same words: "This kind of request never goes to a provider: it runs on this device or not at all." What a remote provider serves is the work you asked for: chat, summarize, rewrite, edit selection, [summarize a meeting](/user-guide/ai/meeting-summaries/), or [an agent run](/user-guide/ai/agent-runs/). A meeting summary is a bounded series of requests rather than one: the transcript is read in parts, so a long meeting sends several.
@@ -114,7 +115,7 @@ Removing the key propagates the way the other three do, which is what makes it r
 
 The connection to a provider is direct by default. On desktop, turning on Tor routing sends both your sync traffic and your provider requests through Tor, so the provider sees the exit node rather than this device; when the Tor proxy is not ready the request is refused rather than sent directly. Mobile has no Tor routing yet, so its provider requests always go direct.
 
-Myne can say what it sends and to whom. It cannot say what the far side keeps, how long it keeps it, or whether it passes your request onward, and it does not claim to. A runtime on your own computer keeps your notes on the device, but it is software Myne neither ships nor audits, and its listener generally accepts connections from any program running on that computer, which makes it a poor choice on a shared machine. Notes in [excluded folders](/user-guide/ai/turning-on-ai/#excluding-folders) are kept out of every one of these paths. None of this changes the fact that the model Myne runs in-process is not sandboxed from your decrypted notes and keys. See [AI privacy and limits](/user-guide/ai/ai-privacy-and-limits/) for that boundary.
+Myne can say what it sends and to whom. It cannot say what the far side keeps, how long it keeps it, or whether it passes your request onward, and it does not claim to. A runtime on your own computer is software Myne neither ships nor audits; it is not part of Myne, and its listener generally accepts connections from any program running on that computer, which makes it a poor choice on a shared machine. The endpoint check keeps Myne pointed at this computer, but it cannot promise what the runtime itself does with your notes. Notes in [excluded folders](/user-guide/ai/turning-on-ai/#excluding-folders) are kept out of every one of these paths. None of this changes the fact that the model Myne runs in-process is not sandboxed from your decrypted notes and keys. See [AI privacy and limits](/user-guide/ai/ai-privacy-and-limits/) for that boundary.
 
 ## Shortcuts
 

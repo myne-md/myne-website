@@ -1,7 +1,7 @@
 ---
 title: "Your recovery phrase"
 category: "getting-started"
-updated: 2026-10-30
+updated: 2027-01-01
 summary: "The 24-word phrase Myne shows you once, which phrase you were given and what it opens, the confirmation step that follows it, how the phrase screen protects the words while they are on display, and where to keep them."
 tags: ["recovery", "vault", "security"]
 ---
@@ -14,7 +14,7 @@ Your recovery phrase is 24 standard English words that prove who you are. You se
 
 Myne has two phrases that look and behave the same. They differ in what they open, and only one of them is created today.
 
-- **The identity phrase** is created first, on a fresh install, and it is the one most people have. It recovers your **identity**: it is how you prove the identity is yours, how you bring a new device into your account, and how you find the vaults that account owns. It opens **no vault**. The vaults you create under an identity open with their own password and with nothing else.
+- **The identity phrase** is created first, on a fresh install, and it is the one most people have. It recovers your **identity**: it is how you prove the identity is yours, how you bring a new device into your account, and how you find the vaults that account owns. It decrypts no password-only vault the account owns; those open with their own password alone. It does open a legacy identity-wrapped vault and the backups that still carry that old wrap (the current app does not remove a legacy identity wrap), and a phrase holder can accept or rejoin shared vaults addressed to the identity with a new device password.
 - **A vault recovery phrase** belonged to **one** vault. You have one of these if the vault was created before identities existed or by an older version of Myne. It arrived in a **recovery kit** together with that vault's account number. Myne no longer creates these, and the vaults that still have one keep it until their owner runs the format upgrade.
 
 If you are not sure which you have, open the vault's **Settings → Vault**. A **Vault format** block offering **Retire my vault phrase** means that vault still has a recovery phrase of its own. No block means there is nothing to retire. [Upgrade your vault format](/user-guide/safety-and-recovery/upgrade-your-vault-format/) covers what that upgrade does and what it removes.
@@ -66,7 +66,7 @@ Your password and your phrase are two different jobs, and only one of them gets 
 
 The two phrases protect different things, and it is worth being blunt about the difference.
 
-The **identity phrase** recovers who you are: the keypair, the account number, and the list of vaults that account owns. Anyone who has it can register as you, accept invitations addressed to you, and be treated as you on a device that has no other copy of your identity. It does not open a single note.
+The **identity phrase** recovers who you are: the keypair, the account number, and the list of vaults that account owns. Anyone who has it can register as you (self-approved at the server, with no existing device asked), accept invitations addressed to you, accept or rejoin shared vaults addressed to the identity with a new device password, and be treated as you on a device that has no other copy of your identity. On a password-only vault the identity owns, it decrypts no note; on a legacy identity-wrapped vault, and every backup of it, it can still open the vault and its history.
 
 A **vault recovery phrase** opened one vault and any backup ever made of it, without that vault's password. Vaults created today do not have one, and the format upgrade removes the ones that do, after which a forgotten password means a lost vault.
 

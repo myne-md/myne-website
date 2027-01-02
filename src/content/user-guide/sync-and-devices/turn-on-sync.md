@@ -1,7 +1,7 @@
 ---
 title: "Turn on sync"
 category: "sync-and-devices"
-updated: 2026-11-02
+updated: 2027-01-01
 summary: "Choose a sync server, accept the beta terms on this device, and connect your first device. Covers what puts the vault on the server without a separate step, what identifies your account instead of an email, how Myne checks the server's certificate automatically, the browser client's fixed server, and the first-device self-approval."
 tags: ["sync", "settings", "devices"]
 ---
@@ -15,14 +15,14 @@ Turning on sync has three parts: pointing Myne at a server, accepting the beta t
 - An unlocked vault.
 - A sync server address: the `https://` address of the server you run yourself. Myne operates no server of its own. If you do not have one yet, [Run your own sync server](/user-guide/sync-and-devices/run-your-own-sync-server/) brings one up on a machine you control.
 - The identity that owns the vault, unlocked, and registered with that server. A vault created from your identity is bound to it, and it can only reach a server under a registered identity. If the identity is not registered yet, the **Identity** block offers **Register this identity**.
-- Your account number, only if the vault still has its own. A vault created before identities existed, and a vault created in a browser, still carries a vault account number, and Myne asked you to save it once at creation. A vault created from your identity has no number of its own.
+- Your account number, only if the vault still has its own. A vault created before identities existed, or by an older version of Myne, may still carry a vault account number, and Myne asked you to save it once at creation. A vault created from your identity has no number of its own.
 
 ## What identifies your account
 
 Myne identifies you by an **account number**, not an email address. Which number, and whether you ever need to type one, depends on the vault.
 
-- **A vault created from your identity** is one binding under that identity. You do not type a number to connect a device: the joining device proves itself with the 24 words, and an existing device approves it. The server reads the person-to-vault binding when a device asks for a vault's metadata, and it authorises each request rather than handing out a standing credential.
-- **A vault that still has its own account number** (created before identities existed, or created in a browser) is addressed by that number. It was shown once when you created the vault, it starts with `MY-`, and Settings does not display it again. That vault's joining device fetches the vault's encrypted key file with the number before it can authenticate, so anyone holding the number can ask the server for that file, from anywhere, with no device of yours. The file reveals nothing by itself; what it hands someone is the material to start guessing that vault's master password. Treat that number like cash: fine to type into your own devices, not something to put in a screenshot or a support thread.
+- **A vault created from your identity** is one binding under that identity. You do not type a number to connect a device: the joining device proves itself with the 24 words. On the app's ordinary join path an existing device approves it, while a device that presents the phrase on the recovery path self-approves at the server. The server reads the person-to-vault binding when a device asks for a vault's metadata, and it authorises each request rather than handing out a standing credential.
+- **A vault that still has its own account number** (created before identities existed, or by an older version of Myne) is addressed by that number. It was shown once when you created the vault, it starts with `MY-`, and Settings does not display it again. That vault's joining device fetches the vault's encrypted key file with the number before it can authenticate, so anyone holding the number can ask the server for that file, from anywhere, with no device of yours. The file reveals nothing by itself; what it hands someone is the material to start guessing that vault's master password. Treat that number like cash: fine to type into your own devices, not something to put in a screenshot or a support thread.
 
 Neither number is an encryption key, and neither decrypts anything on its own. Because there is no email, there is also no email-based recovery; keep your [recovery phrase](/user-guide/getting-started/your-recovery-phrase/) somewhere safe.
 
@@ -73,7 +73,7 @@ Choose **I understand, turn on sync** to accept, or **Cancel** to close the dial
 
 ## The first device
 
-The first device on an account is the one you are setting up now, so there is nothing yet to approve it against: it self-approves. For a vault that reached the server from your identity, that is the device that put it there. From this point, sync status shows **Synced** when the device is up to date (see [Reading sync status](/user-guide/sync-and-devices/sync-status/)), and any further device you connect will wait for approval from a device that already has access.
+The first device on an account is the one you are setting up now, so there is nothing yet to approve it against: it self-approves. For a vault that reached the server from your identity, that is the device that put it there. From this point, sync status shows **Synced** when the device is up to date (see [Reading sync status](/user-guide/sync-and-devices/sync-status/)). A further device you add through the ordinary join flow waits for approval from a device that already has access, but the server cannot enforce that declaration: a device holding the identity phrase can declare the recovery path and self-approve with no existing device asked.
 
 ## Limits
 

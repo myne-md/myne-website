@@ -1,7 +1,7 @@
 ---
 title: "Run your own browser client"
 category: "getting-started"
-updated: 2026-10-16
+updated: 2027-01-01
 summary: "Serve the Myne browser client from an address you control: a source build, a domain, and a TLS terminator. Covers the required sync origin, what changes about the code-delivery trust boundary when you operate it, and why there is nothing to back up."
 tags: ["basics", "sync", "privacy", "security"]
 ---
@@ -146,7 +146,7 @@ curl -s https://notes.your.domain/version.json
 
 The commit and hash in that response have to match what you just deployed. If they do not, the container did not replace — every other check passes against the old build, which is the only reason the field exists.
 
-A browser that has already opened your instance may keep serving an older build for a while, because the page pins what it is running and updates it on its own schedule. Rolling back does not reach back and withdraw it. Publishing a replacement is a forward release, not an erasure.
+A browser tab that has already loaded your instance keeps running the build it loaded until it reloads or closes; no service worker ships today, so nothing pins a loaded bundle beyond that. Rolling back does not reach back and withdraw a tab someone still has open. Publishing a replacement is a forward release, not an erasure.
 
 ## If you would rather run on Kubernetes
 
@@ -192,7 +192,7 @@ Losing the container loses nothing. Recovery is `docker compose up -d`. The cost
 
 **The hash record is not public, so you can prepare to verify the build but not finish.** Myne records a hash of every released bundle before it is deployed, and the page shows you the hash of the build you are actually running under **Settings → About**. The record itself is not public today, so the comparison is one you can set up and not one you can complete alone. Any build from the published image carries the recorded hash, which is worth something: a substituted image would not. A build you compiled from source would carry a different hash, and that is expected rather than a warning sign, because the build machine's architecture reaches the compiled WebAssembly and any rebuild outside the reference environment differs for reasons that say nothing about the code.
 
-**The source is not published, so you cannot rebuild the image yourself.** Running a published image does not need it. Verifying that image against its source, and serving a bundle to other people with a source offer attached, do.
+**The source is published, so you can rebuild the image yourself.** The container builds from the public tag named above, and the application repository is public. What is not reproducible byte-for-byte is the bundle hash: a build machine and architecture reach the compiled WebAssembly, so a rebuild outside the reference environment differs for reasons that say nothing about the code. Verifying a release against its recorded hash is limited instead by the record not being public, as the first limit says.
 
 **Architecture is `linux/amd64`.** On an ARM host, emulation works and is slower. This is a property of the published images rather than of the client.
 

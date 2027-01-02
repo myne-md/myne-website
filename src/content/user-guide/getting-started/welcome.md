@@ -1,7 +1,7 @@
 ---
 title: "Welcome to Myne"
 category: "getting-started"
-updated: 2026-10-22
+updated: 2027-01-01
 summary: "An orientation to Myne, the local-first encrypted markdown notebook, and a map of the Getting started section: installing the app, creating your identity and your first vault, saving your recovery phrase, and finding your way around the editor."
 tags: ["basics", "vault"]
 ---
@@ -33,10 +33,10 @@ AI is the one other door out, and it is off until you turn it on. Myne never sen
 
 ## Already have a vault somewhere else?
 
-If you are not starting fresh, two of the Welcome screen's three doors are for you instead of this chapter. The third, **Create your identity and vault**, is the one this chapter describes.
+If you are not starting fresh, the other two doors on the Welcome screen are for you instead of this chapter. **Create your identity and vault** is the one this chapter describes.
 
-- **Restore from backup** takes a `.myne-backup` file from another machine and rebuilds the vault from it; follow [Restore from a backup](/user-guide/safety-and-recovery/restore-from-a-backup/).
-- **Add this device to an account** is for a vault that already exists on another device and syncs. The vault arrives over sync rather than from a file, and a device already signed in has to approve this one; follow [Add a device](/user-guide/sync-and-devices/add-a-device/).
+- **Restore** takes a `.myne-backup` file from another machine and rebuilds the vault from it; follow [Restore from a backup](/user-guide/safety-and-recovery/restore-from-a-backup/).
+- **I was invited to a vault** sets up the identity an invitation was addressed to and lands on the identity home, where you accept it; follow [Add a device](/user-guide/sync-and-devices/add-a-device/) and [Sharing a vault with members](/user-guide/sync-and-devices/sharing-a-vault-with-members/).
 
 Either way, come back here once your vault is open.
 

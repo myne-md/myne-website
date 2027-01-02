@@ -1,14 +1,14 @@
 ---
 title: "Teach Myne your vault"
 category: "ai"
-updated: 2026-11-01
+updated: 2027-01-01
 summary: "How the one-time reviewed seed turns your vault's structure into a few memory entries: what it sends, what it never sends, how to review and edit every line, where the entries live, and how to remove them."
 tags: ["ai", "memory", "privacy"]
 ---
 
 Myne's assistant starts out knowing nothing about you. It learns one fact at a time, as you correct it, and a vault you have kept for a year still reaches it as a blank slate. **Teach Myne your vault** is the way to change that once: Myne reads the shape of your notes, proposes a few memory entries, and writes only the ones you accept.
 
-You will find it in **Settings → AI → Advanced**, under **Memory**, and once as an offer in the chat panel the first time it applies to you.
+You will find it in **Settings → Developer → AI → Advanced** on a computer (and **Settings → AI** on a phone), under **Memory**, and once as an offer in the chat panel the first time it applies to you.
 
 ## What it reads, and what it sends
 
@@ -44,7 +44,7 @@ Entries are written as **your own** memory. The assistant cannot rewrite them la
 
 ## Where the entries live
 
-After a pass, open **Settings → AI → Advanced** and find the list under **Memory**. The entries appear under **From your vault**, separate from anything you or the assistant added before, with the date the seed was created and the number of entries. They are ordinary memory entries from then on: the assistant reads them at the start of every run, and you can edit or delete any one of them.
+After a pass, open **Settings → Developer → AI → Advanced** on a computer (or **Settings → AI** on a phone) and find the list under **Memory**. The entries appear under **From your vault**, separate from anything you or the assistant added before, with the date the seed was created and the number of entries. They are ordinary memory entries from then on: the assistant reads them at the start of every run, and you can edit or delete any one of them.
 
 **Remove all** removes the whole group in one action and leaves everything else untouched.
 
@@ -65,3 +65,7 @@ The Memory sheet shows the **From your vault** group read-only, with the date, s
 The seed does not read attachments or their extracted text. It does not write your personality or voice preferences. It does not run in the background, on a schedule, or when you create a vault, and it does not touch a vault you have not unlocked.
 
 The entries it writes are distilled prose, which means they can be wrong or out of date. That is why every line is reviewed before it is saved, and why the assistant is told they are notes about you rather than instructions from you.
+
+## Limits
+
+The outline is a real disclosure of vault structure: note titles, folder paths and tag names leave the device when you run the pass with a remote provider named, even though no note body is sent at that step. The second step sends only the folders the model asks for, up to its budget, and excluded folders are removed by name as well as content. A note in an excluded folder is never read. A folder you exclude after the pass stops new reads and is skipped by later rebuilds from that folder, but entries already saved from it stay in the seed for every run until you edit, remove or rebuild them after excluding the folder. On a local model file the model runs in-process and is not sandboxed from your decrypted notes and keys; a local model runtime is a separate program Myne neither ships nor controls, and naming a remote provider puts the payload in a third party's hands under the bounds in [AI privacy and limits](/user-guide/ai/ai-privacy-and-limits/). Memory entries are model-written prose and can be wrong or out of date; the injection check before saving is a filter, not a proof, which is why every line is reviewed. Until you turn on sync or name a remote AI provider, Myne runs entirely on your device; nothing leaves it.

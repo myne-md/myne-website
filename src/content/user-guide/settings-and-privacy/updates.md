@@ -1,7 +1,7 @@
 ---
 title: "App updates"
 category: "settings-and-privacy"
-updated: 2026-11-23
+updated: 2027-01-01
 summary: "Myne checks for new desktop releases and installs them for you. The About panel holds the update channel, one button that checks and then becomes the install, and the automatic check that is on by default. One install runs at a time, a finished install restarts the app on its own, and a verified download that refuses to install offers a way forward."
 tags: ["settings", "security", "privacy"]
 ---
@@ -19,7 +19,7 @@ Updates are a desktop feature. Myne checks whether a newer release exists, and w
 
 **Settings → About** holds the update controls:
 
-- An **update channel** line, reading **Stable** or **Beta**. The channel is fixed when the build was made, so this copy follows the channel it was built for and there is nothing to choose here.
+- An **update channel** line, reading **Stable**, **Beta** or **Nightly**. The channel is fixed when the build was made, so this copy follows the channel it was built for and there is nothing to choose here.
 - A **Check for updates** button, to check by hand. Once a check finds a newer version, the
   same button becomes **Restart to update**, so the row holds one control rather than two.
 - A **status line**, reporting what the last check found.
@@ -70,7 +70,7 @@ An install needs a connection, and it restarts the app when it finishes, so the 
 
 **There is one install at a time, and one flow for all of it.** The notice and the **Settings → About** row start the same install rather than two doors onto one command: pressing the row while a download is running does not start a second one, and the row shows the work that is already happening. When Myne cannot start the install from the row at all, it says so and installs nothing: **Myne could not start the update from here, so nothing was installed. Try again in a moment.**
 
-When a verified download refuses to install, the updating screen offers the way forward rather than a dead end: **Try again**, and, if that keeps failing, the download page so you can install the release by hand. The app you already have stays untouched either way, as the screen says: **If it keeps happening, download the new version from myne.md and install it by hand. The app you have now is untouched.**
+When a verified download refuses to install, the updating screen offers the way forward rather than a dead end: **Try again**, and, if that keeps failing, it points you at myne.md to install the release by hand. The app you already have stays untouched either way, as the screen says: **If it keeps happening, download the new version from myne.md and install it by hand. The app you have now is untouched.** For a source build, updating means pulling the source and rebuilding; see [Install Myne](/user-guide/getting-started/install/).
 
 ## Shortcuts
 

@@ -1,7 +1,7 @@
 ---
 title: "Import and export calendar files"
 category: "calendar"
-updated: 2026-11-28
+updated: 2027-01-01
 summary: "What an .ics file carries into your vault and what it cannot, why a re-import matches instead of duplicating, what the export writes and what it leaves out, and why neither direction is a backup."
 tags: ["calendar", "import", "backup"]
 ---
@@ -28,7 +28,7 @@ Import needs the desktop app. It takes a file path, and the browser client has n
 - **That file has an event with no start time**, and an event without a start is not a place on a calendar.
 - **That file has no events in it.**
 
-**A zone becomes this device's wall clock.** Myne stores wall-clock times and never a zone, so an event that arrives carrying a zone is converted once, at the import boundary, to the time it was in the zone it named as read by this device. After that it is a wall-clock event like any other.
+**A named zone is kept.** A timed event that arrives with a `TZID` the device knows keeps that name, and its `start` wall clock stays the file's clock in that zone; a UTC time arrives as `timezone: UTC`. A floating time with no zone takes the target calendar's zone, then the default zone. A `TZID` this device does not know refuses the whole file rather than guessing, and nothing is moved onto the device's clock behind your back.
 
 **Cancellations arrive as cancellations.** A series whose file excludes certain dates keeps those exclusions: importing, exporting and importing again does not resurrect the weeks you removed.
 
@@ -41,6 +41,6 @@ The export covers your calendar rather than the view you happen to be looking at
 ## Limits
 
 - **An `.ics` file is not a backup.** It holds events and their times, not notes: no body text, no attachments, no history, no snapshots, and nothing encrypted. The vault's own backup is [Back up your vault](/user-guide/safety-and-recovery/back-up-your-vault/); notes from another app come through [Import your notes](/user-guide/attachments-and-import/import-your-notes/).
-- **A file outside the vault is plaintext.** Whatever an `.ics` carries is readable by anything that can open it, including a mail attachment of it. That is the price of exchanging events with another app, and it is why export is something you do rather than something Myne does on a schedule.
+- **A file outside the vault is plaintext.** Whatever an `.ics` carries is readable by anything that can open it, including a mail attachment of it, and that includes the event's zone name. That is the price of exchanging events with another app, and it is why export is something you do rather than something Myne does on a schedule.
 - **Import only creates.** A file whose events were edited between two imports updates nothing, because the writer does not modify an event it did not write. The new values arrive only for events the vault does not already have.
 - **An event you typed has no imported identity.** If a file names an event that was created in Myne by hand, the vault cannot know the two describe the same meeting, so the import adds a second note. The alternative would be guessing by title and time, which is how an importer silently deletes the wrong thing.

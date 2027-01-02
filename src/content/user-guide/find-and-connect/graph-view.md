@@ -1,7 +1,7 @@
 ---
 title: "Graph view"
 category: "find-and-connect"
-updated: 2026-10-16
+updated: 2027-01-01
 summary: "How the graph view shows your notes and the links between them, the filters that focus it, the color groups that tint nodes by tag or folder, the settings panel that tunes the layout, the list view that makes the graph usable without a mouse, and where the arrangement you leave behind is saved."
 tags: ["links", "search", "tags"]
 ---
@@ -78,11 +78,11 @@ Color groups apply the same way in every view: the whole vault, a tag filter, an
 
 Color-group rules are stored as encrypted content in your vault, alongside your other preferences. Until you turn on sync or name a remote AI provider, Myne runs entirely on your device; nothing leaves it. With sync on, your rules travel to your other devices with the rest of your vault, and the server sees only that a preferences blob changed, never the rule names or the tags and folders they reference. The default by-tag coloring is NOT stored: it is derived as you look at it, and it becomes stored rules only when you press **Make these editable**.
 
-On a phone, the same rules are editable from **Settings → Appearance**, under **Color groups**, without opening the graph. Each existing rule's name, color and on/off switch can be changed, and the graph catches up at once. Creating, deleting or reordering a rule, and changing the tag or folder a rule matches, stay on the computer, because a rule's filter is built in the graph's own filter builder; a phone edits the rules that already exist, and says so when the vault has none.
+On a phone, open the graph and its **Graph settings** sheet from the gear in its header; **Color groups** is there. Each existing rule's name, color and on/off switch can be changed, and the graph catches up at once. Creating, deleting or reordering a rule, and changing the tag or folder a rule matches, stay on the computer, because a rule's filter is built in the graph's own filter builder; a phone edits the rules that already exist, and says so when the vault has none.
 
 ## Tuning the layout and appearance
 
-The same **Graph settings** panel holds controls for how the graph is drawn. It floats over the canvas instead of splitting the pane, so opening it never re-arranges the graph beneath it, and every control previews as you change it.
+On a computer, the same **Graph settings** panel holds controls for how the graph is drawn. It floats over the canvas instead of splitting the pane, so opening it never re-arranges the graph beneath it, and every control previews as you change it. The phone's settings sheet carries the colour groups and draws the layout at the shipped defaults.
 
 - **Direction arrows on hover** draws an arrowhead on the hovered note's own edges, pointing from the note that links out to the note it links to, so you can read which way a link runs rather than only that one exists. Arrows are hidden until you hover, and appear only once you have zoomed in far enough to read them.
 - **Appearance** groups **Label fade** (how far you zoom before labels appear), **Node size** (the base dot size), **Size by connections** (how much a note's dot grows with the number of links it has, so hubs stand out), and **Line thickness** (edge width).

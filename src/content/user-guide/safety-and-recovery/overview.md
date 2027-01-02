@@ -1,7 +1,7 @@
 ---
 title: "Safety & recovery"
 category: "safety-and-recovery"
-updated: 2026-08-24
+updated: 2027-01-01
 summary: "An overview of the features that keep your notes safe: recovering a forgotten password, backing up and restoring your vault, upgrading the vault format, note snapshots, cleaning up leftover files, and multiple vaults."
 tags: ["backup", "recovery"]
 ---
@@ -17,7 +17,7 @@ Three words in this section mean specific things, and Myne keeps them apart:
 
 ## What's in this section
 
-- **[If you forget your password](/user-guide/safety-and-recovery/if-you-forget-your-password/)**: using the recovery phrase, what happens if both are lost, and why quick unlock with a PIN or Touch ID is a convenience rather than a recovery path.
+- **[If you forget your password](/user-guide/safety-and-recovery/if-you-forget-your-password/)**: which older vaults still have a recovery phrase, what happens if both are lost, and why quick unlock is a convenience rather than a recovery path.
 - **[Back up your vault](/user-guide/safety-and-recovery/back-up-your-vault/)**: exporting an encrypted backup, scheduling automatic backups, and the habit worth building.
 - **[Restore from a backup](/user-guide/safety-and-recovery/restore-from-a-backup/)**: bringing a vault back from a backup file.
 - **[Upgrade your vault format](/user-guide/safety-and-recovery/upgrade-your-vault-format/)**: moving a vault to the new note format, why it asks for your recovery phrase, and how to finish it or put the old vault back.

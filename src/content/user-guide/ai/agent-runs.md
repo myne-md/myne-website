@@ -1,7 +1,7 @@
 ---
 title: "Let the AI change your notes"
 category: "ai"
-updated: 2026-10-22
+updated: 2027-01-01
 summary: "Ask the AI to make changes across a set of notes you choose. In the default mode it proposes every change as a diff and nothing is written until you approve it, one note at a time or all at once."
 tags: ["ai", "notes"]
 ---
@@ -16,9 +16,9 @@ The AI can do more than answer questions about your notes: it can propose change
 ## Starting a run
 
 1. Open the **AI Chat** tab. There is one composer and one mode: every message you send starts a run, whether you asked a question or asked for a change.
-2. Decide what the AI may touch. The line above the box reads **Working on** followed by **This note**, or the name of a folder. Press **Change** to open the list, which offers **This note** plus every folder your notes are in; picking one closes the list again.
+2. Decide what the AI may touch. The scope dropdown under the box is labelled **Working on** and shows **This note** when a note is open, **All notes** when none is, or the name of a folder you picked. Open it to choose among **All notes**, **This note** (when there is one), and the folders your notes are in; picking one closes the list again.
 3. With a folder attached, check the count beside it. Myne shows how many notes that folder holds, and, when the exclusion clamp removed any, how many are excluded from AI and stay out. If the count could not be worked out, Myne says that instead of showing nothing.
-4. Type what you want changed in the box marked **Ask the AI to change these notes** and send it. Enter sends; Shift+Enter starts a new line.
+4. Type what you want changed in the composer, whose placeholder reads **Ask the AI…**, and send it. Enter sends; Shift+Enter starts a new line.
 5. The AI reads the notes it needs and works. Its progress, the number of notes it can currently change, and a **Stop** button sit just above the composer for as long as it runs.
 
 The AI remembers the conversation. Ask something, then say "add that to the
@@ -258,7 +258,7 @@ The reason it is not simply made to last is worth one sentence. That record name
 
 To change a note, the model has to copy the existing text exactly and say what replaces it. Small models often get that slightly wrong, and a change that does not match exactly is discarded rather than guessed at.
 
-Myne checks this the first time you press **Send** in a session, not when you pick a model. While it checks, the button reads **Checking the model…** and then names the attempt it is on. Opening the tab costs nothing; the first send pays for the check, because on a remote provider the check is real requests to that provider. The answer is kept for the rest of the session and dropped when you lock the vault or switch to another one.
+Myne checks this the first time you press **Send** in a session, not when you pick a model. While it checks, the send button shows a spinner and reads **Checking**. Opening the tab costs nothing; the first send pays for the check, because on a remote provider the check is real requests to that provider. The answer is kept for the rest of the session and dropped when you lock the vault or switch to another one.
 
 Two different answers come back, and they are not the same problem.
 

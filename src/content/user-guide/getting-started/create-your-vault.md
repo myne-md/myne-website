@@ -1,7 +1,7 @@
 ---
 title: "Create your vault"
 category: "getting-started"
-updated: 2026-11-03
+updated: 2027-01-01
 summary: "The vault-creation flow after your identity exists: a short safety briefing, a name for the vault, a master password, and the vault opens. No vault recovery phrase and no account number, because the identity you just created is both."
 tags: ["vault", "basics"]
 ---
@@ -23,10 +23,10 @@ Creating a vault needs your identity to be unlocked. In the first run it is, bec
 The first time you create a vault, Myne opens with a short briefing — three plain facts about how your vault is protected, so nothing about the recovery model surprises you later:
 
 - **Your password unlocks your vault, and Myne does not store it.** There is no copy on any server to reset it from.
-- **Your recovery phrase is your only backup.** It is the one way back in if you forget the password. If you lose both your password and recovery phrase, your notes are unrecoverable. We cannot help.
+- **Your password is the only way into this vault.** Your identity phrase proves who you are on a new device; it does not open this vault. If you lose the password and have no backup, the notes are unrecoverable. We cannot help.
 - **There is no email recovery, and there never will be.** Myne never asks for your email, so there is no reset link.
 
-The phrase the second fact names is your **identity phrase**, which you saved a moment ago. Each fact has a **Why?** you can expand for the reasoning, and its own acknowledgement checkbox. **Continue to vault creation** stays disabled until all three are ticked; **Back** returns to the screen you came from without creating anything.
+Each fact has a **Why?** you can expand for the reasoning, and its own acknowledgement checkbox. **Continue to vault creation** stays disabled until all three are ticked; **Back** returns to the screen you came from without creating anything. A vault created on a device that has no identity instead carries a 24-word recovery phrase of its own, and the second fact tells you that phrase is the way back in.
 
 ## Step 1: Name your vault
 
@@ -34,11 +34,11 @@ Give the vault a name. You will see it on the lock screen and in your vault list
 
 ## Step 2: Set a master password
 
-Choose a password that protects this vault. Myne enforces a floor: at least 12 characters, and a strength the meter accepts. There is no email, no security question, and no reset link behind it. This password, and your identity phrase, are the two things that can open the vault.
+Choose a password that protects this vault. Myne enforces a floor: at least 12 characters, and a strength the meter accepts. There is no email, no security question, and no reset link behind it. This password is the only credential that opens a vault created under your identity.
 
 After you continue, Myne pauses for about a second. That pause is the key derivation: Myne deliberately makes turning your password into a key slow, so that guessing passwords is expensive for anyone who copies your files.
 
-> **This is the decision to understand.** Your vault has two credentials: this password and the identity phrase you saved a minute ago. Either one alone unlocks the vault. But if you lose **both**, the data is permanently unrecoverable. No support channel, no email, and no server can recover it or provide a partial way back.
+> **This is the decision to understand.** Your vault has one credential: this password. Your identity phrase recovers who you are and gets you onto a new device, but it does not open a vault created today. If you lose the password and have no backup, the data is permanently unrecoverable. No support channel, no email, and no server can recover it or provide a partial way back.
 
 ## Step 3: Create it
 
@@ -46,10 +46,7 @@ Choose **Create vault**. Myne encrypts the vault and opens it. If creation does 
 
 ## Your vault is ready
 
-When it finishes you see **Your vault is ready.** and a **Done** button that takes you straight into the [editor](/user-guide/editor-and-writing/overview/), with no second password prompt; the Unlock screen first appears the next time you launch Myne. Rather than an empty editor, your new vault opens on **Start here**, the first of five example notes Myne seeds under a single **Getting started** folder. They are ordinary notes (edit, rename or delete any of them), and right-clicking the folder and choosing **Delete** moves the whole set to Trash together, where you can still restore it. Two more things sit on that screen, on the desktop:
-
-- **Show vault folder** opens the directory on disk where Myne keeps this vault's encrypted files.
-- **Back up this vault now** writes an encrypted backup you can keep elsewhere. It is worth taking. How backups work and the habit worth building are in [Back up your vault](/user-guide/safety-and-recovery/back-up-your-vault/).
+When it finishes you see **Your vault is ready.** and an **Open vault** button that takes you straight into the [editor](/user-guide/editor-and-writing/overview/), with no second password prompt; the Unlock screen first appears the next time you launch Myne. Rather than an empty editor, your new vault opens on **Start here**, the first of five example notes Myne seeds under a single **Getting started** folder. They are ordinary notes (edit, rename or delete any of them), and right-clicking the folder and choosing **Delete** moves the whole set to Trash together, where you can still restore it. The ready screen carries no backup or folder controls: the standing backup schedule lives in **Settings → Storage** ([Back up your vault](/user-guide/safety-and-recovery/back-up-your-vault/)).
 
 When Myne has written the vault, this device publishes its own signing key: that is what lets it sync afterwards without asking for your phrase every time. It happens once per device, at creation, because that is the last moment your identity is open, which is why the ceremony asks for the phrase before the vault exists rather than after the first lock. A platform with no OS key store (a browser, or a Linux session with no keyring) cannot keep a key, so nothing is published there and the phrase is asked for once per session instead. See [Unlocking your vault](/user-guide/getting-started/unlocking-your-vault/#when-myne-asks-for-the-phrase).
 
@@ -57,7 +54,7 @@ Neither appears in a browser, and neither is missing by accident: there is no fo
 
 ## If your vault has its own recovery phrase
 
-A vault that carries its own recovery phrase still works exactly as it always did, and you will meet one if it was created before identities existed, or by an older version of Myne. A browser now creates vaults through the identity ceremony too, so a vault made there today does not take this shape. That older flow has more steps, and the middle three are the ones this article no longer has:
+A vault that carries its own recovery phrase still works exactly as it always did, and you will meet one if it was created before identities existed, or by an older version of Myne. A browser created through the identity ceremony does not take this shape either. That older flow has more steps, and the middle three are the ones this article no longer has:
 
 1. After the password, Myne shows a **recovery kit**: your 24-word vault phrase and the vault's **account number**, on one sheet you save or copy. The phrase is the second way into that vault; the number is what a second device needs to find it.
 2. Next it asks you to type back four of the phrase's words, one drawn from the last third of the list, to catch a copy that stopped early.
@@ -69,4 +66,4 @@ Keep that sheet. [Your recovery phrase](/user-guide/getting-started/your-recover
 
 The flow's protection is only as strong as the password and phrase you choose and keep. Myne enforces a password floor and shows the identity phrase once, but it cannot recover either for you, and it cannot stop someone who has written your phrase where others can read it. Treat both like keys to a safe.
 
-An identity phrase is the larger of the two: it opens every vault you own, not only this one. The password you set here opens this vault alone, which is why a different password per vault is worth the small inconvenience.
+An identity phrase is the larger of the two: it recovers your identity across every vault the account owns, and it can open shared vaults addressed to the identity by joining a new device with a new device password. It does not decrypt a password-only vault created today; a legacy identity-wrapped vault and its old backups can still open with it; the current app does not remove that legacy wrap. The password you set here opens this vault alone, which is why a different password per vault is worth the small inconvenience.

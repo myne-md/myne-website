@@ -1,8 +1,8 @@
 ---
 title: "Export a vault without the app"
 category: "command-line"
-updated: 2026-09-07
-summary: "The myne-decrypt command exports a vault to plain Markdown without the app installed, using your master password or recovery phrase. This article covers downloading it, running it, what it writes, and the one thing it cannot open."
+updated: 2027-01-01
+summary: "The myne-decrypt command exports a vault to plain Markdown without the app installed, using your master password or the vault's recovery phrase. This article covers building it from source, running it, what it writes, and the two device-local folders it cannot open."
 tags: ["backup", "recovery", "privacy", "notes"]
 ---
 
@@ -11,26 +11,30 @@ The `myne-decrypt` command reads a vault folder (or a `.myne-backup` file) and w
 ## Prerequisites
 
 - A vault folder on disk, or a `.myne-backup` file made by the app.
-- Your master password, or your recovery phrase.
-- macOS, Linux, or Windows. The command ships as a separate download for each.
+- Your master password, or the credential the vault uses: a vault that still carries its own recovery phrase accepts that phrase; an older vault wrapped to your identity accepts the identity phrase with `--identity`. A vault created today opens with its master password alone.
+- macOS, Linux, or Windows. The command is a crate in the application workspace, so you build it from source with the repository's Rust toolchain.
 
-## Downloading the command
+## Building the command
 
-`myne-decrypt` is published beside the app on the downloads page, signed the same way the app's release hashes are. Download the file for your operating system and verify its hash against the published list before running it.
+`myne-decrypt` is not distributed as a prebuilt download. It lives in `decrypt/` in the public application repository (`https://github.com/myne-md/myne`), alongside the `myne` CLI and the app. From a checkout of that repository, with the pinned Rust toolchain installed:
 
-The source of this tool is not yet public, so the binary cannot be independently verified. It exports your vault to plain Markdown without the app installed; it does not claim to work without us.
+```sh
+cargo build -p myne-decrypt --release
+```
+
+The binary is written to `target/release/myne-decrypt`. Nothing fetches it from a release page, and there is no publisher signature to check on a local build; the source you compiled is the trust anchor.
 
 ## Running it
 
 Open a terminal and run:
 
 ```
-myne-decrypt [--recovery] [--history] [--yes] <vault-or-backup> <out-dir>
+myne-decrypt [--recovery | --identity] [--history] [--yes] <vault-or-backup> <out-dir>
 ```
 
 `<vault-or-backup>` is the path to your vault folder or your `.myne-backup` file. `<out-dir>` is where the plain Markdown tree is written; it must not already exist.
 
-The command asks for your master password with the prompt hidden as you type. To unlock with your recovery phrase instead, add `--recovery`. For scripting, pipe the password or phrase on standard input; there is no `--password` flag and no environment variable, so the credential never appears in a process listing and typed entry never lands in shell history. A piped credential inherits the pipe's own exposure: `echo SECRET |` puts the secret in the invoking shell's history and in the echo process itself, so prefer a file-descriptor redirect or a file only your user can read.
+The command asks for your master password with the prompt hidden as you type. To unlock with a vault's own recovery phrase instead, add `--recovery`. For an older vault whose second credential is your identity phrase, add `--identity`; on a vault created today the identity phrase is not a vault credential, and the command says so rather than trying it. The two flags are different credentials and passing both is a usage error. For scripting, pipe the credential on standard input; there is no `--password` flag and no environment variable, so the credential never appears in a process listing and typed entry never lands in shell history. A piped credential inherits the pipe's own exposure: `echo SECRET |` puts the secret in the invoking shell's history and in the echo process itself, so prefer a file-descriptor redirect or a file only your user can read.
 
 ## What it writes
 

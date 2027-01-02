@@ -1,7 +1,7 @@
 ---
 title: "AI privacy and limits"
 category: "ai"
-updated: 2026-10-18
+updated: 2027-01-01
 summary: "The honest boundary of Myne's AI: nothing is sent until you name a provider, what leaves your device when you do, a model runtime that runs in-process and is not sandboxed from your notes, what an agent run learns about notes it cannot read, and what AI does not do."
 tags: ["ai", "privacy", "security"]
 ---
@@ -106,7 +106,7 @@ The requests are TLS, and the certificate is checked against a bundle compiled i
 
 ## Where models come from
 
-Myne fetches a model only when you ask it to, and only from its own origin (`downloads.myne.md`). The speech-to-text model and the image-text (OCR) model ship inside Myne, part of the same build as the rest of the app. The tag-suggestion model (about 337 MB) is fetched on demand: you click Download in Settings → AI, the bytes come from Myne's own origin, and each file is checked against a fingerprint built into the app before the model is registered, so a download that was tampered with or truncated is rejected rather than used. The request carries no note content; it reveals your IP address to Myne's own origin and nothing else, and that origin keeps no IP logs and no analytics. The text models for chat, summaries and writing you supply yourself: the AI settings panel links to recommended starting points that open in your own browser as an operating-system handoff, you download the files there and point Myne at them. A model file you pick is referenced from a location on your device outside your vault and is never copied into the vault. Because you chose it, its provenance and trustworthiness are yours to judge. See [In-process, not sandboxed](#in-process-not-sandboxed) above for why that judgement matters. A model that shipped with Myne narrows that particular question and nothing else: it still runs in the same process as your notes.
+Myne fetches a model only when you ask it to, and only from its own origin (`downloads.myne.md`). The speech-to-text model and the image-text (OCR) model ship inside Myne, part of the same build as the rest of the app. The tag-suggestion model (about 337 MB) is fetched on demand: you click Download on the **Models** tab in Settings → Developer → AI, the bytes come from Myne's own origin, and each file is checked against a fingerprint built into the app before the model is registered, so a download that was tampered with or truncated is rejected rather than used. The request carries no note content; it reveals your IP address to Myne's own origin and nothing else, and that origin keeps no IP logs and no analytics. The text models for chat, summaries and writing you supply yourself: the AI settings panel links to recommended starting points that open in your own browser as an operating-system handoff, you download the files there and point Myne at them. A model file you pick is referenced from a location on your device outside your vault and is never copied into the vault. Because you chose it, its provenance and trustworthiness are yours to judge. See [In-process, not sandboxed](#in-process-not-sandboxed) above for why that judgement matters. A model that shipped with Myne narrows that particular question and nothing else: it still runs in the same process as your notes.
 
 ## What AI does not do
 

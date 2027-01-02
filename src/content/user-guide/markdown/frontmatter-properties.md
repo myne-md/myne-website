@@ -1,7 +1,7 @@
 ---
 title: "Frontmatter and properties"
 category: "markdown"
-updated: 2026-11-29
+updated: 2027-01-01
 summary: "How YAML frontmatter at the top of a note defines properties, which properties Myne recognizes, and how they affect the note."
 tags: ["markdown", "notes"]
 ---
@@ -59,6 +59,7 @@ An event is a note whose `kind` is exactly `event` and whose `start` reads. The 
 |---|---|
 | `start` | the date the event starts, optionally followed by a wall-clock time (`2026-11-28 09:00`). A date with no time is an all-day event |
 | `end` | optional; the same shape as `start`, and it cannot precede the start |
+| `timezone` | the IANA zone a timed event's `start` and `end` wall clocks are in (`Europe/Berlin`). Required for a timed event written by the form; an all-day event carries none |
 | `calendar` | the calendar name that gives the event its colour and is the unit **Calendars shown** hides |
 | `uid` | the identity an imported `.ics` event arrived with; a hand-created event has none |
 | `repeat` | the recurrence rule, in the canonical English vocabulary; an unrecognised rule is reported, not rewritten |

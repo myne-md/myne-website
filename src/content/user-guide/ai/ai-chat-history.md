@@ -1,7 +1,7 @@
 ---
 title: "Chat history"
 category: "ai"
-updated: 2026-09-05
+updated: 2027-01-01
 summary: "Conversations with the AI persist across lock and sync to your other devices. Continue the last one, browse them all, rename them, or delete one everywhere."
 tags: ["ai", "notes", "sync"]
 ---
@@ -29,7 +29,7 @@ Deleting a conversation removes it from every device. The history marks it delet
 
 ## Excluded folders
 
-The AI never reads notes in excluded folders, and that same list withholds whole conversations from starting: sending on a note inside one is refused before anything leaves the device, with a message naming the list and where to change it. An empty list means the AI can see everything, and it is the same list the command-line client honors. Change it under Settings, AI, Excluded folders. Text already saved in a conversation stays as it is and keeps seeding new runs; Myne does not rewrite history to match the current list.
+The AI never reads notes in excluded folders, and that same list withholds whole conversations from starting: sending on a note inside one is refused before anything leaves the device, with a message naming the list and where to change it. An empty list means the AI can see everything, and it is the same list the command-line client honors. Change it under **Settings → Developer → AI → Limits → Excluded folders** on a computer (or **Settings → AI → Excluded folders** on a phone). Text already saved in a conversation stays as it is and keeps seeding new runs; Myne does not rewrite history to match the current list.
 
 ## How history syncs
 

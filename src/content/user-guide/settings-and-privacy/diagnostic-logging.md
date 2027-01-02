@@ -1,18 +1,18 @@
 ---
 title: "Diagnostic logging and bug reports"
 category: "settings-and-privacy"
-updated: 2026-11-01
+updated: 2027-01-01
 summary: "How to switch on the device-local diagnostic log, what it records and does not, and how to hand a report to us without Myne sending anything."
 tags: ["settings", "privacy", "security"]
 ---
 
 Myne can keep a diagnostic log on this computer, and a place to turn it into a report you can send. The log is off until you switch it on, it stays on this device, and nothing is ever sent anywhere: you copy the details or save a file, and you decide who gets it.
 
-![The About settings panel scrolled to the diagnostic log switch and the copyable diagnostics report.](./diagnostic-logging.png)
+![The Diagnostics settings panel showing the diagnostic log switch, the copyable report details, and the saved report controls.](./diagnostic-logging.png)
 
 ## Turn diagnostic logging on
 
-1. Open **Settings**, then **About**.
+1. Open **Settings**, then **Diagnostics**.
 2. Find **Diagnostic logging** and switch it on.
 3. Reproduce the problem. Myne starts recording straight away, so there is no need to restart.
 
@@ -22,7 +22,7 @@ Myne caps the file size and drops the oldest entries first, so leaving logging o
 
 ## Copy the details into a report
 
-1. Open **Settings**, then **About**.
+1. Open **Settings**, then **Diagnostics**.
 2. Under **Report details** you can read the exact block that will be copied. It names the build, the channel, the commit, the engine and whether Myne could read a failure code. The engine line names the web engine your build actually runs on, resolved from the version string the engine reports, so a report from a Mac, a Linux machine and the browser client each say which engine they were on. On desktop the block also carries a note about the two lines that read oddly there by design: the bundle hash is unknown because a desktop build has no served bundle to hash (the commit identifies it), and the storage figures measure the app window's own store rather than the vault on disk.
 3. Press **Copy diagnostics** and paste it wherever you are reporting the problem.
 
@@ -30,7 +30,7 @@ Nothing in that block identifies you, your vault or your notes. If the copy fail
 
 ## Save a report as a file
 
-1. Open **Settings**, then **About**.
+1. Open **Settings**, then **Diagnostics**.
 2. **Report file** tells you how many log files a report would contain and how big it would be. Press **Reveal logs folder** if you want to read the log yourself first.
 3. Press **Save report as file…** and choose where to put it.
 
@@ -40,7 +40,7 @@ The saved file holds three things: the same details block, every log file Myne i
 
 A crash is recorded even when diagnostic logging is switched off, because that is the case where a report is most needed and the most likely to be unrepeatable. The record holds the file and line where it happened, the Myne version and your platform. It never holds a crash message, and it never holds anything about your notes.
 
-Only the most recent crash is kept: the next one replaces it. When a crash record exists, **About** shows it with the date so you know it is there, and **Delete** removes it. Saving a report that includes it removes it too.
+Only the most recent crash is kept: the next one replaces it. When a crash record exists, **Diagnostics** shows it with the date so you know it is there, and **Delete** removes it. Saving a report that includes it removes it too.
 
 ## Limits
 

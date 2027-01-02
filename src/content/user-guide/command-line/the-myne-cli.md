@@ -1,8 +1,8 @@
 ---
 title: "The myne CLI"
 category: "command-line"
-updated: 2026-11-23
-summary: "The myne command reads, searches, and creates notes from a terminal by talking to the running, unlocked app over a local socket. This article covers turning on terminal access, getting your shell to find the command, the ten commands, the stable --json output, and what each refusal means."
+updated: 2027-01-01
+summary: "The myne command reads, searches, and creates notes from a terminal by talking to the running, unlocked app over a local socket. This article covers turning on terminal access, getting your shell to find the command, the commands, the stable --json output, and what each refusal means."
 tags: ["notes", "search", "settings", "privacy"]
 ---
 
@@ -20,8 +20,8 @@ The `myne` command reads, searches, and creates notes from a terminal by talking
 
 Terminal access is off by default, and its control stays hidden until you turn on Developer mode.
 
-1. Open **Settings → About** and turn on **Developer mode**. The terminal-access controls live in the **CLI** panel, which joins the rail's Developer section only once you do this. See [Developer mode](/user-guide/settings-and-privacy/developer-mode/).
-2. Open the **CLI** panel and turn on **Terminal access**.
+1. Open **Settings → About** and turn on **Developer mode**. The **CLI** section inside **Connections** appears only once you do this. See [Developer mode](/user-guide/settings-and-privacy/developer-mode/).
+2. Open **Settings → Connections**, find the **CLI** section, and turn on **Terminal access**.
 
 While terminal access is on, the same row shows when the door was last used: **Last used just now.**, a count in minutes, hours or days, or **Not used since this vault was unlocked.** Every command that reached the door counts, including ones it refused, so a script running quietly in the background shows up here. The figure is held in memory for the session only. Locking the vault clears it, and it is never written into your vault.
 
@@ -37,7 +37,7 @@ Terminal access is set per device. Turning it on here opens the door on this mac
 
 The `myne` command ships inside the Myne app. When the app starts it writes a small launcher to `~/.local/bin/myne` pointing at the copy inside the bundle. It never edits your shell profile, and it never replaces a `myne` command you installed yourself.
 
-On most Linux desktops `~/.local/bin` is already on your `PATH` and nothing more is needed. On macOS it usually is not, so the **CLI** panel shows the one line to add to your shell profile:
+On most Linux desktops `~/.local/bin` is already on your `PATH` and nothing more is needed. On macOS it usually is not, so the **CLI** section in **Connections** shows the one line to add to your shell profile:
 
 ```
 export PATH="$HOME/.local/bin:$PATH"
@@ -63,8 +63,11 @@ Run `myne --help` at any time to see the commands:
 | `myne weekly:append <text>` | Append a line to this week's note |
 | `myne monthly` | Print this month's note, creating it if needed |
 | `myne monthly:append <text>` | Append a line to this month's note |
+| `myne open <path>` | Open a local `.md` or `.markdown` file in the app's plain-file surface |
 
 Note ids are long, stable identifiers, so `list` and `search` are meant to be piped rather than read by eye — for example `myne list` into another command, or `myne search` to find the id you then pass to `myne show`.
+
+`myne open` is different from the note commands: it names a markdown file on disk that lives outside every vault and asks the running Myne window to open it in the [plain-file editor](/user-guide/editor-and-writing/plain-files/). The command itself never reads the file, and the app refuses it if the plain-file editor is switched off or the file is not a `.md` or `.markdown` file. The help text in the terminal cast below was captured from an older build and does not yet list `open`, `weekly` or `monthly`; the table above follows the current binary.
 
 A note you create or append to from the terminal appears in the open app straight away — Myne treats the terminal as another writer to the same vault. A note you are in the middle of typing is the exception: the app leaves your unsaved text alone rather than reloading over it.
 
